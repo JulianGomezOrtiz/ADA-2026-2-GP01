@@ -1,5 +1,14 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-04 — F2. Oráculo sintético
+
+- Commits `9170b5f` (simulador), `5352da5` (pruebas) y `docs(f2): registrar el cierre de la fase` (este registro). Etiqueta de cierre `fase-2` en `proyecto-final`.
+- `OraculoSintetico` funciona como un túnel de viento. Cada instancia exige que se cumplan todas sus familias. La evaluación usa un hash de la configuración, el ID, la semilla del simulador y la semilla de consulta para fijar cada muestreo. `Medidor` puede registrar los lotes y reutilizar las consultas confirmadas. El perfil real reproduce las dimensiones de búsqueda con datos generados y mantiene una lista de validación sintética con IDs distintos.
+- Si una familia acumula daño `d`, su probabilidad de cumplimiento es `exp(-d)`. Al multiplicar los factores de las familias se obtiene `exp(-suma de daños)` para la instancia. `precision_exacta` promedia esos valores en el lote de búsqueda. `optimo_exacto` examina todas las configuraciones en bloques vectorizados y devuelve una configuración óptima y su precisión esperada.
+- Con `gamma = 0`, cada ranura conserva el mismo orden de preferencia en todas las familias. Elegir su opción de menor daño maximiza la probabilidad de cada instancia para cualquier combinación de las demás ranuras. Un barrido de coordenadas alcanza así el óptimo global de la precisión esperada.
+- Con `gamma > 0`, cada par de ranuras donde solo una elige su opción preferida añade `gamma` al daño por familia. En la prueba con `m = 2`, `k = 2`, `n = 12`, `gamma = 1` y `semilla = 21`, cambiar una opción desde `(0, 0)` reduce el daño base en menos de `gamma` y activa esa penalización. Cambiar ambas a `(1, 1)` elimina la penalización y minimiza el daño base. La enumeración confirma el óptimo local estricto y el óptimo global.
+- Evidencia en CPU y sin red. `pytest -q tests/test_sintetico.py` aprobó 9 pruebas y `pytest -q` aprobó 31. F2 no requiere ejecutar celdas en Colab. Calibración y resultados con el oráculo real quedan PENDIENTE para la fase del notebook de búsqueda.
+
 ## 2026-12-04 — F1. Espacio, Medidor y bitácora
 
 - Commits `6fe14f7` (espacio), `b142fef` (medidor), `682158b` (pruebas) y `docs(f1): registrar el cierre de la fase` (este registro). Etiqueta de cierre `fase-1` en `proyecto-final`.

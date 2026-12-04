@@ -1,5 +1,14 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-04 — F1. Espacio, Medidor y bitácora
+
+- Commits `6fe14f7` (espacio), `b142fef` (medidor), `682158b` (pruebas) y `docs(f1): registrar el cierre de la fase` (este registro). Etiqueta de cierre `fase-1` en `proyecto-final`.
+- `Espacio` asigna un índice a cada configuración como un odómetro con una base por campo. Los subespacios conservan los índices de opción del catálogo y el muestreo usa el generador recibido.
+- `Medidor` registra cada consulta como un tiquete. Reserva el par configuración, instancia y semilla en `bitacora.jsonl` antes de evaluar, incluso si el oráculo puede responder desde su caché. Reutiliza los pares confirmados y reintenta las reservas pendientes con el mismo cargo.
+- Cada campaña usa su propia carpeta. La bitácora guarda los identificadores, aciertos, familias de fallo y segundos de cada lote ejecutado. `trazas.jsonl` guarda los fallos completos. Un corte de escritura se conserva marcado en el archivo y el medidor lo omite al reconstruir el estado.
+- Evidencia en CPU y sin red. `pytest -q tests/test_espacio.py` aprobó 10 pruebas, `pytest -q tests/test_medidor.py` aprobó 6 y `pytest -q` aprobó 22. Se comprobó la reanudación tras una excepción y después de una escritura interrumpida, además del tope compartido entre dos medidores.
+- F1 se verifica en CPU y no requiere celdas de Colab. Calibración y mediciones con el oráculo real: PENDIENTE para la fase que integre el notebook de búsqueda.
+
 ## 2026-12-04 — F0. Andamiaje y línea base
 
 - Rama `proyecto-final`. La etiqueta `entrega-1` apunta a `eb063d1`.

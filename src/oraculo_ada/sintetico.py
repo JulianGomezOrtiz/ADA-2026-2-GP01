@@ -80,27 +80,31 @@ class OraculoSintetico:
                                "familias": tuple(self.familias[j] for j in indices)})
         return instancias
 
-    def _opciones(self, config):
-        if not set(self.ranuras) <= config.keys() <= {*self.ranuras, "temperatura"}:
+    def _opciones(self, config, *, parcial=False):
+        presentes = [r for r in self.ranuras if r in config]
+        if config.keys() - {*self.ranuras, "temperatura"}:
+            raise ValueError("La configuración incluye campos desconocidos")
+        if not parcial and len(presentes) != len(self.ranuras):
             raise ValueError("La configuración debe incluir todas las ranuras del simulador")
-        opciones = tuple(index(config[ranura]) for ranura in self.ranuras)
-        if any(not 0 <= opcion < self.k for opcion in opciones):
+        opciones = {ranura: index(config[ranura]) for ranura in presentes}
+        if any(not 0 <= opcion < self.k for opcion in opciones.values()):
             raise ValueError("Opción fuera del espacio sintético")
-        return opciones
+        return tuple(opciones.get(r, -1) for r in self.ranuras)
 
     def _danos_totales(self, opciones):
         filas = np.arange(len(self.ranuras))
-        totales = self._danos[filas, opciones].sum(axis=1)
+        presentes = opciones >= 0
+        totales = (self._danos[filas, opciones] * presentes[:, :, None]).sum(axis=1)
         if self.gamma:
-            preferidas = self._preferidas[filas, opciones].sum(axis=1)
-            pares = preferidas * (len(self.ranuras) - preferidas)
+            preferidas = (self._preferidas[filas, opciones] & presentes).sum(axis=1)
+            pares = preferidas * (presentes.sum(axis=1) - preferidas)
             # A partir de este daño, la supervivencia ya redondea a cero.
             totales += min(self.gamma, 750.0) * pares[:, None]
         return totales
 
     def evaluar(self, config, instancias=None, semilla=1, *, desc="evaluando"):
-        """Muestrea aciertos por hash y registra la primera familia que falla."""
-        opciones = self._opciones(config)
+        """Compara daños con el mismo umbral aleatorio por instancia y semilla."""
+        opciones = self._opciones(config, parcial=True)
         temperatura = float(config.get("temperatura", 0.0)) or 0.0
         semilla = index(semilla)
         supervivencia = np.exp(-self._danos_totales(np.asarray([opciones]))[0])
@@ -108,7 +112,8 @@ class OraculoSintetico:
         n = 0
         for instancia in self.datos if instancias is None else instancias:
             n += 1
-            identidad = [opciones, temperatura, instancia["id"], self.semilla, semilla]
+            # Con el mismo umbral por familia, aumentar el daño no repara fallos.
+            identidad = [temperatura, instancia["id"], self.semilla, semilla]
             clave = json.dumps(identidad, separators=(",", ":"), allow_nan=False).encode()
             rng = Random(sha256(clave).digest())
             for familia in instancia["familias"]:

@@ -8,5 +8,5 @@
 - Se cotejó el árbol de carpetas con el §5 del plan. Los archivos de las fases siguientes se crearán cuando corresponda implementarlos.
 - `docs/DECISIONES.md` registra las discrepancias D1–D8 del §2 del plan y las decisiones vigentes del calendario.
 - `pytest -q tests/test_integridad.py` y `pytest -q` aprobaron seis pruebas cada uno, en CPU y sin red.
-- Etiqueta de cierre `fase-0`. Queda PENDIENTE la confirmación docente sobre la reducción complementaria (D6).
+- Etiqueta de cierre `fase-0`. D6 quedó resuelta para la fase del informe. Cobertura Máxima será la demostración principal y se reutilizará la prueba de 3-SAT con correcciones puntuales.
 - F0 se verifica en CPU. Las celdas de Colab corresponden a fases posteriores.

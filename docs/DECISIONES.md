@@ -11,7 +11,7 @@
 | D5 | El enunciado afirma que 3 840 × 2 × ⌈log₂(3 840)⌉ da 91 444 consultas. | ⌈log₂(3 840)⌉ = 12 y el producto da 92 160. Con n₀ = 2, el lote sin tope alcanza 128 en la ronda r = 6 y supera las 100 instancias disponibles. | Usar nᵣ = min(n₀·2ʳ, n) y Cᵣ₊₁ = ⌈Cᵣ/2⌉ para el número de candidatos por ronda. Documentar la diferencia entre el producto del enunciado y el conteo con tope y redondeo. |
 | D6 | El enunciado pide una reducción desde Cobertura Máxima. La guía de la primera entrega pedía una desde 3-SAT. | La primera entrega ya construyó la equivalencia de 3-SAT en ambos sentidos. La retroalimentación pidió precisar la representación y el costo del evaluador. | Desarrollar Cobertura Máxima como demostración principal. Reutilizar la prueba de 3-SAT como complemento breve con las correcciones puntuales. |
 | D7 | El informe anterior llamó «presupuesto de atención» a 32 millones de tokens². | Esa medida corresponde al límite de memoria indicado por lote × largo². | Expresar B en consultas y distinguirlo del parámetro `presupuesto` del oráculo. |
-| D8 | El enunciado pide elegir una variante en las primeras semanas. | El calendario fija la variante para esta entrega. | Analizar tres niveles de temperatura solo en teoría y usar UCB1 para el reparto adaptativo en el simulador. |
+| D8 | El enunciado pide elegir una variante y menciona 432 configuraciones con temperatura. | El catálogo de D1 con tres niveles da $3\cdot8^5=98\,304$ configuraciones. | Analizar la temperatura solo en teoría y usar UCB1 para el reparto adaptativo en el simulador. |
 
 La tabla se basa en el enunciado, la guía y la retroalimentación de `docs/fuentes/`, el §2 de `PLAN_CODEX.md` y `CALENDARIO_LUNES.md`.
 

@@ -1,0 +1,43 @@
+{
+  "tipo": "predicciones teoricas en CPU",
+  "k": 8,
+  "ranuras": 5,
+  "instancias": 100,
+  "halving": {
+    "256": {
+      "n0": 2,
+      "bruto": 3472,
+      "incremental": 1936
+    },
+    "3840": {
+      "n0": 2,
+      "bruto": 52080,
+      "incremental": 29040
+    },
+    "32768": {
+      "n0": 2,
+      "bruto": 444416,
+      "incremental": 247808
+    },
+    "98304": {
+      "n0": 2,
+      "bruto": 1333248,
+      "incremental": 743424
+    }
+  },
+  "producto_d5": 92160,
+  "valor_enunciado_d5": 91444,
+  "backtracking_sin_poda": {
+    "1": 3744900,
+    "3": 11234700
+  },
+  "coordenadas_una_pasada_un_arranque": {
+    "n0": 50,
+    "incremental": 2350,
+    "con_ranura_temperatura": 2550
+  },
+  "hoeffding": {
+    "delta": 0.05,
+    "eps": 0.13581015157406195
+  }
+}

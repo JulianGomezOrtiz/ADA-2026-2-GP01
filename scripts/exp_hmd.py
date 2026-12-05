@@ -79,6 +79,33 @@ def medir(destino, busqueda, B, semilla, abrir=abrir_oraculo):
         return medidas
 
 
+def resumir(filas):
+    """Cuenta aumentos de precisión agregada para cada longitud de prefijo."""
+    resumen = []
+    for profundidad in range(len(RANURAS)):
+        grupo = [r for r in filas if r["profundidad"] == profundidad]
+        violaciones = sum(r["violacion_hmd"] for r in grupo)
+        resumen.append(dict(profundidad=profundidad, comparaciones=len(grupo),
+                            violaciones=violaciones, tasa=violaciones / len(grupo)))
+    return resumen
+
+
+def dibujar(filas, resumen, carpeta):
+    """Distingue las reparaciones individuales de los aumentos de precisión."""
+    figura, eje, ruta = graficar(carpeta, "e6")
+    profundidades = [r["profundidad"] for r in resumen]
+    tasas_reparacion = [
+        sum(fila["reparadas"] > 0 for fila in filas if fila["profundidad"] == r["profundidad"])
+        / r["comparaciones"] for r in resumen
+    ]
+    eje.plot(profundidades, [r["tasa"] for r in resumen], "o-", label="Aumentó la precisión agregada")
+    eje.plot(profundidades, tasas_reparacion, "s-", label="Se reparó al menos una instancia")
+    eje.set(xlabel="Longitud del prefijo", ylabel="Fracción de comparaciones",
+            xticks=profundidades, ylim=(-0.06, 1.06))
+    eje.legend(loc="center")
+    figura.savefig(ruta, dpi=150)
+
+
 def main():
     parser = argumentos(__doc__)
     parser.set_defaults(salida=RAIZ / "resultados" / "f6-hmd")
@@ -88,18 +115,9 @@ def main():
     medidas = medir(args.salida, busqueda, args.presupuesto, args.semilla)
     filas = medidas["filas"]
     escribir_csv(args.salida / "e6.csv", filas)
-    resumen = []
-    for profundidad in range(len(RANURAS)):
-        grupo = [r for r in filas if r["profundidad"] == profundidad]
-        violaciones = sum(r["violacion_hmd"] for r in grupo)
-        resumen.append(dict(profundidad=profundidad, comparaciones=len(grupo),
-                            violaciones=violaciones, tasa=violaciones / len(grupo)))
+    resumen = resumir(filas)
     escribir_csv(args.salida / "e6_resumen.csv", resumen)
-    figura, eje, ruta = graficar(args.figuras, "e6")
-    eje.bar(range(len(RANURAS)), [r["tasa"] for r in resumen])
-    eje.set(xlabel="Longitud del prefijo", ylabel="Fracción de comparaciones que violan HMD",
-            xticks=range(len(RANURAS)), ylim=(0, 1))
-    figura.savefig(ruta, dpi=150)
+    dibujar(filas, resumen, args.figuras)
     print(f"E6: {medidas['consultas']}/{medidas['B']} consultas registradas")
 
 

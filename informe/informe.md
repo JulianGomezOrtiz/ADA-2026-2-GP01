@@ -51,3 +51,17 @@ Dada una fórmula de $v$ variables y $w$ cláusulas con hasta tres literales, se
 ### Consultas limitadas y muestreo
 
 La dureza demostrada corresponde al modelo generalizado con tabla exacta. El estudio del modelo real mantiene fijo el LLM y usa sus textos y verificadores observados. Para generalizar sobre solicitudes nuevas, supongamos que los aciertos de una configuración fijada de antemano son observaciones independientes en $[0,1]$ con media $a$. Hoeffding da $\Pr(|\widehat a-a|\ge\varepsilon)\le 2\exp(-2n\varepsilon^2)$. Al exigir que la derecha sea $\le\delta$, tomar logaritmos y despejar, se obtiene $n\ge\lceil\ln(2/\delta)/(2\varepsilon^2)\rceil$. Es la incertidumbre de una encuesta: ampliar la muestra mejora la resolución. Con $n=100$ y $\delta=0{,}05$, el radio para esa configuración fija es 0,135810. Para un conjunto fijo de $K$ candidatos se puede usar la unión de eventos con $\delta/K$ por candidato. Usar el radio individual como si cubriera una selección adaptativa exigiría un argumento adicional. [Cálculo](../resultados/f4-teoria/calculos.json) · [Derivación y supuestos](derivaciones/03-muestreo-y-asignacion.md).
+
+## 4. Algoritmos exactos y costo
+
+### Fuerza bruta
+
+Se recorre una configuración completa a la vez y se retiene la que logra más aciertos. Tras recorrer cualquier prefijo de la lista, la incumbente es un máximo sobre las hojas ya medidas. Por inducción, tras recorrer todas, es un máximo para ese lote y semilla. Con caché vacía, cada hoja usa $n$ consultas. Para $t$ temperaturas, hay $tk^m$ hojas y el costo exacto es $T(n)=ntk^m$. El tiempo secuencial de evaluación es $O(tk^m(h+ng))$.
+
+### Ramificación y poda
+
+Cada nivel fija una ranura adicional, como un índice que va de capítulos a apartados. A profundidad $d$ hay $k^d$ prefijos, incluida la raíz en profundidad cero. Por temperatura, $N=\sum_{d=0}^m k^d$. Restar $N$ de $kN$ cancela los términos intermedios, dejando $(k-1)N=k^{m+1}-1$. Para $k>1$, $N=(k^{m+1}-1)/(k-1)$. Para $k=1$, $N=m+1$. Si los catálogos son heterogéneos se reemplaza $k^d$ por $\prod_{i=1}^{d}k_i$.
+
+La hipótesis de monotonía del daño (HMD) por instancia exige $b_s(c,x)\le b_s(p,x)$ para toda completación $c$ de un prefijo $p$. Al sumar, los aciertos del prefijo son una cota superior para cualquier hoja descendiente en el mismo lote y semilla. Si esa cota es a lo sumo el puntaje de una hoja incumbente, toda hoja de la rama puede omitirse al buscar un máximo. Cada hoja se evalúa o queda bajo una cota válida que no supera la incumbente final. Esto prueba exactitud si se completa el recorrido certificado. Con presupuesto agotado se conserva la mejor hoja medida. E6 examina HMD con datos reales en la sección 6.
+
+La implementación evalúa $n$ instancias por nodo nuevo. Sin poda y con bitácora vacía, $T_{\rm bt}(n)=tnN$. Una incumbente precalculada dentro del árbol se reutiliza al visitar su hoja. Para $k\ge 2$, $N<k^m k/(k-1)\le 2k^m$, de donde $T_{\rm bt}(n)=O(tk^m n)$. Para $k=1$ queda $O(t(m+1)n)$. Con poda válida se cobra $n$ por nodo nuevo visitado. El tiempo secuencial de evaluación es $O(tN(h+ng))$ en el peor caso, más el ordenamiento de hijos y la gestión del recorrido. Con el catálogo real y lote de búsqueda fijo, el cálculo sin poda da 3.744.900 consultas para una temperatura y 11.234.700 para tres. [Cálculos](../resultados/f4-teoria/calculos.json) · [Derivación del árbol](derivaciones/01-entrada-y-backtracking.md).

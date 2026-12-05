@@ -1,4 +1,4 @@
-"""E6 opcional en T4. Contrasta HMD con cadenas prefijo → completado."""
+"""E6 opcional en T4. Contrasta HMD con prefijos y sus completados."""
 
 from hashlib import sha256
 from random import Random

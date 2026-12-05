@@ -1,4 +1,4 @@
-"""Mide E1 (tamaño de lote) y E2 (tamaño de catálogo) con halving."""
+"""Mide E1 (tamaño de lote) con halving y E2 (catálogo) con coordenadas."""
 
 from pathlib import Path
 from random import Random
@@ -10,24 +10,22 @@ from exp_comun import argumentos, escribir_csv, graficar
 
 import numpy as np
 
-from oraculo_ada.algoritmos import halving
-from oraculo_ada.espacio import Espacio
+from oraculo_ada.algoritmos import coordenadas, halving
+from oraculo_ada.espacio import RANURAS, Espacio
 from oraculo_ada.medidor import Medidor
 from oraculo_ada.sintetico import OraculoSintetico
-from oraculo_ada.teoria import T_halving
+from oraculo_ada.teoria import T_coordenadas, T_halving
 
 
-def medir(espacio, oraculo, n, n0, semilla, ruta):
-    C = espacio.tamano
-    incremental = T_halving(C, n0, n, "incremental")
-    bruto = T_halving(C, n0, n, "bruto")
+def medir(espacio, oraculo, escenario, semilla, ruta):
+    algoritmo, parametros, incremental, bruto = escenario
     medidor = Medidor(oraculo, incremental, ruta, semilla=semilla)
     inicio = perf_counter()
-    resultado = halving.buscar(medidor, espacio, oraculo.datos, {"n0": n0}, Random(semilla))
+    resultado = algoritmo.buscar(medidor, espacio, oraculo.datos, parametros, Random(semilla))
     segundos = perf_counter() - inicio
     medido_bruto = sum(r["n"] for r in resultado.historial)
     if resultado.consultas != incremental or medido_bruto != bruto:
-        raise RuntimeError("Halving discrepa del conteo exacto")
+        raise RuntimeError("La búsqueda discrepa del conteo exacto")
     return dict(consultas=resultado.consultas, teoricas=incremental,
                 evaluaciones_brutas=medido_bruto, teoricas_brutas=bruto, segundos=segundos)
 
@@ -38,11 +36,19 @@ def ejecutar(casos, semilla):
     for serie, k, m, n, n0, replicas in casos:
         oraculo = OraculoSintetico(5, k, n, semilla=semilla)
         espacio = Espacio((k,) * m + (1,) * (5 - m))
+        if serie == "n":
+            escenario = (halving, {"n0": n0},
+                         T_halving(espacio.tamano, n0, n, "incremental"),
+                         T_halving(espacio.tamano, n0, n, "bruto"))
+        else:
+            escenario = (coordenadas, dict(n0=n, I=1, orden=RANURAS[:m]),
+                         T_coordenadas(k, m, n, 1, True, n=n),
+                         T_coordenadas(k, m, n, 1, False, n=n))
         for repeticion in range(1, replicas + 1):
             clave = k, m, n, n0, repeticion
             if clave not in mediciones:
                 with TemporaryDirectory() as carpeta:
-                    mediciones[clave] = medir(espacio, oraculo, n, n0, semilla,
+                    mediciones[clave] = medir(espacio, oraculo, escenario, semilla,
                                               Path(carpeta) / "bitacora.jsonl")
             filas.append(dict(serie=serie, semilla=semilla, repeticion=repeticion,
                               k=k, m=m, n=n, n0=n0, C=espacio.tamano, **mediciones[clave]))
@@ -75,8 +81,8 @@ def main():
         casos = [("n", 2, 2, n, n // 2, 3) for n in (100, 300, 1000, 3000, 10000)]
         campo = "n"
     else:
-        casos = [("varía k", k, 5, 2, 1, 1) for k in range(2, 9)]
-        casos += [("varía m", 8, m, 2, 1, 1) for m in range(1, 6)]
+        casos = [("varía k", k, 5, 50, 50, 3) for k in range(2, 9)]
+        casos += [("varía m", 8, m, 50, 50, 3) for m in range(1, 6)]
         campo = "C"
     filas = ejecutar(casos, args.semilla)
     escribir_csv(args.salida / f"{nombre}.csv", filas)

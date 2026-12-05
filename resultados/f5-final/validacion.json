@@ -1,0 +1,18 @@
+{
+  "run_id": "f5-final",
+  "config": {
+    "rol": 5,
+    "estrategia": 0,
+    "formato": 0,
+    "estilo": 1,
+    "cierre": 3,
+    "temperatura": 0.0
+  },
+  "semilla": 1,
+  "n": 87,
+  "aciertos": 14,
+  "precision": 0.16091954022988506,
+  "consultas": 87,
+  "run_origen": "f3-coordenadas",
+  "seleccion_sha256": "4db1b11102581c97a42725469ec4e4d21ab146ebcd6d321cbd4c2386adfae8dc"
+}

@@ -1,0 +1,11 @@
+{
+  "consultas": 50,
+  "segundos": 154.15102138199995,
+  "segundos_por_consulta": 3.0830204276399993,
+  "B_coordenadas": 3736,
+  "cota_consultas": 9200,
+  "run_origen": "f3-coordenadas",
+  "vram_modelo_GB": 3.44,
+  "vram_pico_generacion_bytes": "PENDIENTE (run f5-final)",
+  "fuente_vram_modelo": "notebooks/ejecutados/Busqueda_Final.ipynb"
+}

@@ -1,0 +1,15 @@
+{
+  "run_id": "f5-final",
+  "coordenadas": 3736,
+  "validacion": 87,
+  "calibracion_reutilizada": 50,
+  "calibracion_gpu": "PENDIENTE (run f5-final)",
+  "halving": "PENDIENTE (run f5-final)",
+  "backtracking": "PENDIENTE (run f5-final)",
+  "reparto_simulador_por_metodo": 80,
+  "halving_pool_maximo": 256,
+  "halving_n0": 2,
+  "halving_cota_bruta": 3472,
+  "halving_cota_incremental": 1936,
+  "segundos_por_consulta_f3": 3.0830204276399993
+}

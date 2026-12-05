@@ -1,0 +1,15 @@
+{
+  "config": {
+    "rol": 5,
+    "estrategia": 0,
+    "formato": 0,
+    "estilo": 1,
+    "cierre": 3,
+    "temperatura": 0.0
+  },
+  "precision_busqueda": 0.17,
+  "consultas_busqueda": 3700,
+  "run_id": "f5-final",
+  "run_origen": "f3-coordenadas",
+  "sha256": "4db1b11102581c97a42725469ec4e4d21ab146ebcd6d321cbd4c2386adfae8dc"
+}

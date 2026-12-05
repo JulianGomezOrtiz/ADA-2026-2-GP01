@@ -1,0 +1,174 @@
+{
+  "consultas": 1488,
+  "B": 1500,
+  "comparaciones": 15,
+  "violaciones": 0,
+  "tasa_violacion": 0.0,
+  "filas": [
+    {
+      "semilla": 20261205,
+      "cadena": 1,
+      "profundidad": 0,
+      "n": 93,
+      "aciertos_prefijo": 12,
+      "aciertos_completado": 5,
+      "violacion_hmd": 0,
+      "reparadas": 1,
+      "deterioradas": 8
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 1,
+      "profundidad": 1,
+      "n": 93,
+      "aciertos_prefijo": 14,
+      "aciertos_completado": 5,
+      "violacion_hmd": 0,
+      "reparadas": 1,
+      "deterioradas": 10
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 1,
+      "profundidad": 2,
+      "n": 93,
+      "aciertos_prefijo": 8,
+      "aciertos_completado": 5,
+      "violacion_hmd": 0,
+      "reparadas": 3,
+      "deterioradas": 6
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 1,
+      "profundidad": 3,
+      "n": 93,
+      "aciertos_prefijo": 8,
+      "aciertos_completado": 5,
+      "violacion_hmd": 0,
+      "reparadas": 3,
+      "deterioradas": 6
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 1,
+      "profundidad": 4,
+      "n": 93,
+      "aciertos_prefijo": 7,
+      "aciertos_completado": 5,
+      "violacion_hmd": 0,
+      "reparadas": 2,
+      "deterioradas": 4
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 2,
+      "profundidad": 0,
+      "n": 93,
+      "aciertos_prefijo": 12,
+      "aciertos_completado": 5,
+      "violacion_hmd": 0,
+      "reparadas": 2,
+      "deterioradas": 9
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 2,
+      "profundidad": 1,
+      "n": 93,
+      "aciertos_prefijo": 13,
+      "aciertos_completado": 5,
+      "violacion_hmd": 0,
+      "reparadas": 3,
+      "deterioradas": 11
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 2,
+      "profundidad": 2,
+      "n": 93,
+      "aciertos_prefijo": 15,
+      "aciertos_completado": 5,
+      "violacion_hmd": 0,
+      "reparadas": 3,
+      "deterioradas": 13
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 2,
+      "profundidad": 3,
+      "n": 93,
+      "aciertos_prefijo": 6,
+      "aciertos_completado": 5,
+      "violacion_hmd": 0,
+      "reparadas": 3,
+      "deterioradas": 4
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 2,
+      "profundidad": 4,
+      "n": 93,
+      "aciertos_prefijo": 7,
+      "aciertos_completado": 5,
+      "violacion_hmd": 0,
+      "reparadas": 2,
+      "deterioradas": 4
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 3,
+      "profundidad": 0,
+      "n": 93,
+      "aciertos_prefijo": 12,
+      "aciertos_completado": 11,
+      "violacion_hmd": 0,
+      "reparadas": 3,
+      "deterioradas": 4
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 3,
+      "profundidad": 1,
+      "n": 93,
+      "aciertos_prefijo": 16,
+      "aciertos_completado": 11,
+      "violacion_hmd": 0,
+      "reparadas": 3,
+      "deterioradas": 8
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 3,
+      "profundidad": 2,
+      "n": 93,
+      "aciertos_prefijo": 12,
+      "aciertos_completado": 11,
+      "violacion_hmd": 0,
+      "reparadas": 4,
+      "deterioradas": 5
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 3,
+      "profundidad": 3,
+      "n": 93,
+      "aciertos_prefijo": 14,
+      "aciertos_completado": 11,
+      "violacion_hmd": 0,
+      "reparadas": 4,
+      "deterioradas": 7
+    },
+    {
+      "semilla": 20261205,
+      "cadena": 3,
+      "profundidad": 4,
+      "n": 93,
+      "aciertos_prefijo": 16,
+      "aciertos_completado": 11,
+      "violacion_hmd": 0,
+      "reparadas": 3,
+      "deterioradas": 8
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "run_id": "f3-coordenadas",
+  "config": {
+    "rol": 5,
+    "estrategia": 0,
+    "formato": 0,
+    "estilo": 1,
+    "cierre": 3,
+    "temperatura": 0.0
+  },
+  "semilla": 1,
+  "n": 87,
+  "aciertos": 14,
+  "precision": 0.16091954022988506,
+  "consultas": 87
+}

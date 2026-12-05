@@ -17,3 +17,37 @@ Sea $b_s(c,x)\in\{0,1\}$ el resultado de comprobar todas las reglas tras generar
 Si $L_{ij}$ mide el largo codificado de una opción y $D_\ell$ el de una instancia con sus reglas, el catálogo y el lote se representan con $\Theta(\sum_{i,j}(1+L_{ij})+\sum_{\ell=1}^n(1+D_\ell)+\log(B+1))$ unidades de codificación. Se agregan las descripciones de la semilla y del evaluador cuando son variables. Con longitudes acotadas y evaluador fijo, el tamaño se reduce a $O(mk+n+\log(B+1))$. Si se enumeran explícitamente las tuplas, hay que agregar el tamaño de esa lista. El tamaño compacto del catálogo explica por qué evaluarlo exhaustivamente puede costar un número exponencial de consultas en $m$.
 
 Evaluar un lote $J$ desde cero cuesta $|J|$ consultas con semilla fija y una instancia distinta en cada posición. El costo secuencial es $h+\sum_{x\in J}(A(c,x)+G(c,x)+V(c,x)+a_0)$, donde $h$ prepara el lote, $A$ arma y tokeniza el prompt, $G$ genera, $V$ verifica y registra, y $a_0$ agrega el acierto. Si cada sumando es a lo sumo $g$, el tiempo es $O(h+|J|g)$. En GPU, la longitud y el agrupamiento cambian el tiempo por consulta. El parámetro `presupuesto` del oráculo limita memoria según lote × largo². [Derivación del costo](derivaciones/01-entrada-y-backtracking.md) · [Calibración](../resultados/f5-final/calibracion.json).
+
+## 3. NP-dureza del modelo exacto generalizado
+
+### Problema de decisión y verificador
+
+Dado un catálogo explícito, un lote de $n$ instancias y un umbral entero $u$, preguntamos si existe una configuración que satisface al menos $u$ instancias. El evaluador exacto se entrega como una tabla explícita de bits $A[i,j,\ell]$ que indica si la opción $j$ de la ranura $i$ satisface por sí sola la instancia $\ell$. Para esta familia, una instancia se satisface si al menos una de las opciones elegidas tiene bit uno. La tabla es como un mapa de cobertura por capas: basta que una capa elegida cubra un punto para que ese punto cuente.
+
+Sea $L$ el tamaño en bits de la entrada explícita. El certificado contiene un índice por ranura, de longitud total $O(\sum_i\lceil\log_2(k_i+1)\rceil)\subseteq O(L)$. Se validan los rangos y se hace una disyunción de $m$ bits por instancia. Luego se suman los resultados y se comparan con $u$. Con acceso indexado se leen $nm$ bits. Incluso si se recorre la tabla completa por cada acceso, el tiempo de lectura y direccionamiento está acotado conservadoramente por $O(L^3)$ en un modelo de bits, pues $nm\le L$ para catálogos no vacíos y los índices tienen longitud a lo sumo $L$. El contador requiere $O(\log(n+1))$ bits. Por tanto, la decisión pertenece a NP con este contrato.
+
+### Reducción principal desde Cobertura Máxima
+
+La versión de decisión recibe un universo enumerado $U$, una familia enumerada $S=(S_1,\ldots,S_p)$, un máximo $q$ de conjuntos y un umbral $u$. Pregunta si la unión de hasta $q$ conjuntos cubre al menos $u$ elementos. Con $u=|U|$ se obtiene Cobertura de Conjuntos con límite $q$, por lo cual esta familia es NP-difícil. [Feige, 1998, sección 5](https://doi.org/10.1145/285055.285059).
+
+**Construcción.** Se reemplaza $q$ por $q'=\min(q,p)$ para que su codificación binaria nunca obligue a crear un número exponencial de ranuras. Para $q'=0$ la respuesta se decide comparando $u$ con el tamaño de la unión vacía y se emite la instancia constante afirmativa o negativa correspondiente. Para $q'>0$, se crean $q'$ ranuras idénticas con una opción por conjunto más una opción vacía. Cada elemento de $U$ pasa a ser una instancia. La tabla escribe uno cuando el elemento pertenece al conjunto asociado y cero en la opción vacía. Se conserva $u$.
+
+**Polinomialidad.** Con los conjuntos convertidos a una matriz de incidencias mediante lectura de sus listas, copiarla y añadir los bits de la opción vacía cuesta $O(q'(p+1)|U|)$ escrituras. Los nombres e índices de catálogo agregan a lo sumo un factor logarítmico de codificación. Cada dimensión está acotada por la entrada explícita de Cobertura Máxima, por lo que construcción y salida son polinomiales.
+
+**Ida.** Si se eligen hasta $q$ conjuntos con cobertura al menos $u$, se asigna uno por ranura y se rellenan las sobrantes con la opción vacía. La disyunción de bits reproduce exactamente la unión y alcanza el umbral.
+
+**Vuelta.** Si una configuración alcanza $u$, se quitan las opciones vacías y se conservan una sola vez los conjuntos repetidos. Quedan a lo sumo $q'$ conjuntos y su unión sigue cubriendo los mismos elementos, de modo que la instancia de origen es afirmativa.
+
+La decisión con esta representación es NP-completa. Un optimizador exacto resolvería la decisión comparando su valor con $u$, por lo cual la optimización es NP-difícil.
+
+### Reducción complementaria desde 3 SAT
+
+Dada una fórmula de $v$ variables y $w$ cláusulas con hasta tres literales, se crea una ranura por variable con opciones falso y verdadero, una instancia por cláusula y el umbral $u=w$. La entrada $A[i,j,\ell]$ vale uno si la asignación $j$ hace verdadero algún literal de la variable $i$ en la cláusula $\ell$. Crear la tabla cuesta $O(vw)$ operaciones de inicialización y marcado con índices, más la lectura de la fórmula. La tabla y los catálogos tienen tamaño polinomial incluso contando los índices.
+
+**Ida.** Una asignación que satisface la fórmula aporta al menos un literal verdadero a cada cláusula. Sus opciones activan al menos un bit por instancia y alcanzan $w$.
+
+**Vuelta.** Una configuración que alcanza $w$ activa al menos un literal en cada cláusula. Como el certificado escoge un único valor por variable, sus elecciones forman una asignación consistente que satisface la fórmula. La prueba usa el mismo evaluador polinomial de la decisión.
+
+### Consultas limitadas y muestreo
+
+La dureza demostrada corresponde al modelo generalizado con tabla exacta. El estudio del modelo real mantiene fijo el LLM y usa sus textos y verificadores observados. Para generalizar sobre solicitudes nuevas, supongamos que los aciertos de una configuración fijada de antemano son observaciones independientes en $[0,1]$ con media $a$. Hoeffding da $\Pr(|\widehat a-a|\ge\varepsilon)\le 2\exp(-2n\varepsilon^2)$. Al exigir que la derecha sea $\le\delta$, tomar logaritmos y despejar, se obtiene $n\ge\lceil\ln(2/\delta)/(2\varepsilon^2)\rceil$. Es la incertidumbre de una encuesta: ampliar la muestra mejora la resolución. Con $n=100$ y $\delta=0{,}05$, el radio para esa configuración fija es 0,135810. Para un conjunto fijo de $K$ candidatos se puede usar la unión de eventos con $\delta/K$ por candidato. Usar el radio individual como si cubriera una selección adaptativa exigiría un argumento adicional. [Cálculo](../resultados/f4-teoria/calculos.json) · [Derivación y supuestos](derivaciones/03-muestreo-y-asignacion.md).

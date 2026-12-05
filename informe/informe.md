@@ -199,3 +199,20 @@ En CPU, instala las dependencias de `requirements-dev.txt` y ejecuta `pytest -q`
 | Proceso de optimización | Secciones 4, 5 y 7. Elección del método, parámetros, presupuesto, parada y registros. |
 | Resultados y razonamiento | Sección 7. Configuración, aciertos, comparaciones, trazas y descartes. |
 | Validación y reproducibilidad | Secciones 7 y 8. Lote visible reservado, evaluación privada, entrega y notebooks. |
+
+## 9. Conclusiones y discrepancias
+
+La campaña mejoró de 10 a 17 aciertos sobre el lote de búsqueda y la configuración congelada obtuvo 14 aciertos en las 87 instancias visibles. Coordenadas redujo el trabajo al explorar vecindades y su corrida terminó por presupuesto, con etapas pendientes. El simulador muestra ahorro por poda en los casos medidos y exhibe estancamientos bajo interacción entre ranuras. E6 muestra que el prefijo puede fallar donde la completación acierta, por lo que usarlo como cota por instancia requiere una justificación adicional. Las cotas de muestreo dependen del protocolo y la generalización al lote privado sigue PENDIENTE (run `evaluacion-f5`). [Búsqueda](../resultados/f3-coordenadas/coordenadas/resultado.json) · [Validación](../resultados/f5-final/validacion.json) · [E3](../resultados/f6-complejidad/e3_resumen.csv) · [E4](../resultados/f6-complejidad/e4_resumen.csv) · [E6](../resultados/f6-hmd/medidas.json).
+
+| ID | Discrepancia y resolución |
+| --- | --- |
+| D1 | El enunciado cita tamaños de catálogo distintos. La cuenta operativa parte de las ranuras y las opciones del catálogo real. |
+| D2 | El lote de búsqueda y el visible tienen los tamaños registrados en la sección 2. El visible se reservó para la validación final. |
+| D3 | Se usan los nombres reales de las ranuras, incluidos estilo y cierre. |
+| D4 | El peor caso de backtracking es lineal en el número de configuraciones y exponencial en el número de ranuras con un catálogo homogéneo fijo. |
+| D5 | Se corrige el producto del enunciado y se cuentan por separado solicitudes brutas y consultas nuevas, con redondeo y tope de lote. |
+| D6 | Se usa Cobertura Máxima como reducción principal y 3 SAT como complemento, ambas con el contrato exacto explícito. |
+| D7 | El límite de memoria del oráculo usa lote × largo². El tope de búsqueda se mide en generaciones nuevas. |
+| D8 | La temperatura amplía el catálogo solo en los cálculos teóricos. El reparto UCB1 se estudió en el simulador. |
+
+[Registro completo de discrepancias](../docs/DECISIONES.md) · [Cálculos](../resultados/f4-teoria/calculos.json) · [E5](../resultados/f6-complejidad/e5_resumen.csv).

@@ -150,3 +150,34 @@ Por semilla, ambas políticas compartieron pool, instancias, orden inicial y pre
 En el modelo real se midieron tres cadenas con raíz y lote comunes de 93 instancias de búsqueda. Se usaron 1.488 de 1.500 consultas. En las 15 comparaciones ninguna completación aumentó los aciertos agregados del prefijo correspondiente. Sin embargo, cada comparación tuvo al menos una reparación de fallo a acierto. Las sumas fueron 40 reparaciones y 107 deterioros, contando eventos por comparación con instancias compartidas. Los deterioros pueden compensar las reparaciones en el total, como dos cambios de signo distinto en un saldo. Las reparaciones refutan HMD por instancia en la muestra. La monotonía agregada observada describe solo estas comparaciones y se necesitaría una cota válida para certificar poda real. [Medidas](../resultados/f6-hmd/medidas.json) · [Comparaciones](../resultados/f6-hmd/e6.csv) · [Bitácora](../resultados/f6-hmd/bitacora.jsonl).
 
 ![E6 Precisión agregada y transiciones de acierto por profundidad](figuras/e6.png){width=95%}
+
+## 7. Resultados con el oráculo real
+
+La calibración de Qwen3-1.7B en Colab consumió 50 consultas en 154,151 s, un promedio de 3,083 s por consulta, y registró 3,44 GB de VRAM al cargar el modelo. El pico de VRAM de generación queda PENDIENTE (run `f5-final`). La calibración permite estimar horas disponibles como en una prueba piloto. El promedio mide el lote ensayado y puede cambiar con la longitud de salida y el agrupamiento. [Calibración](../resultados/f5-final/calibracion.json).
+
+Se eligieron coordenadas para pagar solamente la exploración de vecinos, con el lote de 100 instancias reservado para puntuar candidatos relevantes. El orden fue rol, estrategia, formato, estilo y cierre. Se registraron la semilla de mezcla 20261204 y la semilla de consulta 1. Se programaron hasta dos pasadas por arranque, con un reinicio aleatorio. La corrida arrancó con $(5,2,0,6,0)$ a temperatura 0,0 y obtuvo 10 aciertos de 100. Consumió 3.700 de las 3.736 consultas de búsqueda autorizadas y se detuvo por presupuesto insuficiente durante el filtro de estilo de la segunda pasada. El historial registra el arranque inicial únicamente. El reinicio aleatorio queda PENDIENTE (run `f3-coordenadas`). [Campaña y parámetros](../resultados/f3-coordenadas/campana.json) · [Historial y parada](../resultados/f3-coordenadas/coordenadas/resultado.json) · [Bitácora](../resultados/f3-coordenadas/coordenadas/bitacora.jsonl) · [Tope registrado](../resultados/f5-final/calibracion.json).
+
+### Configuraciones evaluadas y descartes
+
+La tabla da todas las comparaciones cerradas en el lote completo. Cada fila cambia solo la ranura indicada con respecto a la tupla de entrada. El resto de índices se mantiene fijo y la temperatura es 0,0. La columna «opción y aciertos» permite reconstruir cada configuración comparada sustituyendo el índice de esa ranura. El historial incluye las mediciones del filtro y del filtro interrumpido. La celda 4 de Búsqueda Final exporta el registro íntegro como `evaluaciones.csv`, junto con `curva.csv`, `familias_por_opcion.csv` y `descartes.csv`. [Historial y decisiones](../resultados/f3-coordenadas/coordenadas/resultado.json) · [ZIP con tablas](../resultados/f5-final/evidencias.zip).
+
+| Pasada | Ranura | Tupla de entrada | Opción y aciertos de 100 | Elegida |
+| ---: | --- | --- | --- | ---: |
+| 1 | rol | (5,2,0,6,0) | 5 → 10 · 1 → 10 | 5 |
+| 1 | estrategia | (5,2,0,6,0) | 2 → 10 · 1 → 11 · 5 → 9 | 1 |
+| 1 | formato | (5,1,0,6,0) | 0 → 11 · 6 → 11 | 0 |
+| 1 | estilo | (5,1,0,6,0) | 6 → 11 · 1 → 13 · 0 → 13 | 1 |
+| 1 | cierre | (5,1,0,1,0) | 0 → 13 · 3 → 16 | 3 |
+| 2 | rol | (5,1,0,1,3) | 5 → 16 · 4 → 13 | 5 |
+| 2 | estrategia | (5,1,0,1,3) | 1 → 16 · 0 → 17 | 0 |
+| 2 | formato | (5,0,0,1,3) | 0 → 17 · 6 → 10 | 0 |
+
+En la primera comparación de rol se retuvo la incumbente por empate. En estilo, las dos mejores opciones empataron en el lote completo y se aplicó su orden del filtro. En la segunda comparación de formato, la alternativa confirmada logró 10 aciertos frente a 17 de la incumbente. Otras opciones quedaron fuera por su posición en el filtro. Su precisión sobre las 100 instancias quedó sin medir en ese contexto. [Motivos de descarte](../resultados/f3-coordenadas/coordenadas/resultado.json).
+
+Las trazas permiten revisar qué regla falló primero. En el lote completo de la configuración seleccionada, `last_word:last_word_sent` aparece 8 veces, `copy:copy` 6, y `new:copy_span_idx` y `first_word:first_word_answer` 5 veces cada una. Las frecuencias señalan los tipos de fallo observados. Una regla anterior podría ocultar otros fallos en la misma respuesta. Por ejemplo, la traza de la instancia 323 en la campaña registra `length_constraints:number_words` como primer fallo en una evaluación. El descarte se decidió por aciertos y desempates registrados. Las familias ayudan a interpretar la decisión. [Evaluaciones y familias](../resultados/f3-coordenadas/coordenadas/resultado.json) · [Trazas de búsqueda](../resultados/f3-coordenadas/coordenadas/trazas.jsonl).
+
+### Configuración congelada y validación
+
+La entrega de GP01 para la semana 11 usa **rol 5, estrategia 0, formato 0, estilo 1, cierre 3 y temperatura 0,0**, con 17/100 aciertos en búsqueda. La configuración y el puntaje se congelaron antes de llamar a `oraculo.validar(config, n=None, semilla=1)` una vez a través del Medidor. El lote visible aportó 14/87 aciertos, equivalentes al 16,09 %. La bitácora conserva la reserva y el resultado y el resumen enlaza la huella de la selección. La validación funciona como un examen posterior: comprueba el desempeño en el lote reservado para una configuración ya fijada. [Entrega archivada](../resultados/f5-final/entrega.json) · [Selección congelada](../resultados/f5-final/seleccion.json) · [Validación](../resultados/f5-final/validacion.json) · [Bitácora de validación](../resultados/f3-coordenadas/validacion/bitacora.jsonl).
+
+La evaluación privada queda a cargo del docente. PENDIENTE (run `evaluacion-f5`). Las corridas complementarias de halving y backtracking reales quedan PENDIENTE (run `f5-final`). El resultado de coordenadas queda condicionado al catálogo recorrido, el filtro, el arranque alcanzado, la semilla y el tope medido.

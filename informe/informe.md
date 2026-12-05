@@ -181,3 +181,21 @@ Las trazas permiten revisar qué regla falló primero. En el lote completo de la
 La entrega de GP01 para la semana 11 usa **rol 5, estrategia 0, formato 0, estilo 1, cierre 3 y temperatura 0,0**, con 17/100 aciertos en búsqueda. La configuración y el puntaje se congelaron antes de llamar a `oraculo.validar(config, n=None, semilla=1)` una vez a través del Medidor. El lote visible aportó 14/87 aciertos, equivalentes al 16,09 %. La bitácora conserva la reserva y el resultado y el resumen enlaza la huella de la selección. La validación funciona como un examen posterior: comprueba el desempeño en el lote reservado para una configuración ya fijada. [Entrega archivada](../resultados/f5-final/entrega.json) · [Selección congelada](../resultados/f5-final/seleccion.json) · [Validación](../resultados/f5-final/validacion.json) · [Bitácora de validación](../resultados/f3-coordenadas/validacion/bitacora.jsonl).
 
 La evaluación privada queda a cargo del docente. PENDIENTE (run `evaluacion-f5`). Las corridas complementarias de halving y backtracking reales quedan PENDIENTE (run `f5-final`). El resultado de coordenadas queda condicionado al catálogo recorrido, el filtro, el arranque alcanzado, la semilla y el tope medido.
+
+## 8. Reproducibilidad
+
+La raíz contiene [la entrega](../entrega.json). [Búsqueda Final](../notebooks/Busqueda_Final.ipynb) reconstruye resultados desde registros de la campaña, como volver a calcular un libro contable desde sus asientos. Sus celdas 1 a 6 preparan fuentes y Drive, recuperan la calibración y coordenadas, muestran las corridas secundarias y el reparto, generan tablas y curva, verifican selección y validación, y exportan el ZIP. Para ese flujo se usa CPU y se conservan `HORAS_HALVING = 0.0` y `HORAS_BACKTRACKING = 0.0`. Los reportes salen en `/content/drive/MyDrive/Proyecto_Oraculo_G01/resultados/f5-final/`. Las ejecuciones guardadas documentan la llamada original y la reconstrucción. [Campaña original](../notebooks/ejecutados/Busqueda_Final.ipynb) · [Reconstrucción en Colab](../notebooks/ejecutados/Busqueda_Final_F5.ipynb) · [ZIP archivado](../resultados/f5-final/evidencias.zip).
+
+[Evaluación Final](../notebooks/Evaluacion_Final.ipynb) abre las fuentes y localiza los archivos en su primera celda, prepara las dependencias en la segunda si hay datos privados y evalúa en la tercera. Con los archivos visibles recupera la validación registrada. Con un archivo privado reconocido y una sesión T4 ejecuta la evaluación privada con la configuración de `entrega.json`. Escribe en `resultados/evaluacion-f5/` bajo `/content` o bajo la carpeta de Drive cuando está montada.
+
+En CPU, instala las dependencias de `requirements-dev.txt` y ejecuta `pytest -q` y `python scripts/verificar_entrega.py` desde la raíz. El verificador coteja la selección con `entrega.json` y con la evidencia de validación. Para regenerar E1 a E5 se usan, respectivamente, `scripts/exp_escala.py e1`, `scripts/exp_escala.py e2`, `scripts/exp_poda.py`, `scripts/exp_locales.py` y `scripts/exp_reparto.py`, ejecutados con Python y `--semilla 20261205`. Para recuperar E6 y regenerar la figura desde la campaña archivada, ejecuta `python scripts/exp_hmd.py --semilla 20261205 --presupuesto 1500`. Los datos se mantienen en las carpetas de cada corrida y se guardan semillas y bitácoras para reanudar. [Registros E1–E5](../resultados/f6-complejidad/) · [Campaña E6](../resultados/f6-hmd/campana.json).
+
+### Correspondencia con la guía §7.4
+
+| Criterio | Evidencia en el informe |
+| --- | --- |
+| Planteamiento específico | Secciones 1 y 2. Objetivo, catálogo, lote y precisión. |
+| Modelo y dificultad | Secciones 2 y 3. Costo, evaluador exacto explícito, reducciones y muestreo. |
+| Proceso de optimización | Secciones 4, 5 y 7. Elección del método, parámetros, presupuesto, parada y registros. |
+| Resultados y razonamiento | Sección 7. Configuración, aciertos, comparaciones, trazas y descartes. |
+| Validación y reproducibilidad | Secciones 7 y 8. Lote visible reservado, evaluación privada, entrega y notebooks. |

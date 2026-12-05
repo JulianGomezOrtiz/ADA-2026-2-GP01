@@ -35,7 +35,7 @@ def fuentes(revision):
             if not (carpeta / ".git").exists():
                 ejecutar("git", "init", "-q", str(carpeta))
             comando_git = ("git", "-C", str(carpeta))
-            consulta = run((*comando_git, "cat-file", "-e", f"{{revision}}^{{commit}}"),
+            consulta = run((*comando_git, "cat-file", "-e", revision + "^{{commit}}"),
                            capture_output=True)
             if consulta.returncode:
                 ejecutar(*comando_git, "fetch", "-q", "--depth=1", remoto, revision)

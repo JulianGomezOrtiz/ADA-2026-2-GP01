@@ -119,7 +119,7 @@ El simulador funciona como un túnel de viento. Permite variar el tamaño del lo
 
 Con cuatro candidatos de halving, se usaron cinco tamaños de lote entre 100 y 10.000. Las consultas incrementales coincidieron con las predichas y pasaron de 300 a 30.000. El ajuste de tiempo dio $R^2=0{,}788$ y pendiente log-log 0,375. El conteo es lineal en ese diseño y el tiempo en CPU crece más lento dentro del rango medido. El tiempo fijo y el costo variable por consulta impiden extrapolar ese ajuste directamente a GPU. PENDIENTE (run `f6-real-n`) para el barrido opcional en GPU. [Ajuste](../resultados/f6-complejidad/e1_ajuste.csv).
 
-![E1 Tiempo de pared y consultas al variar n](figuras/e1.png){width=95%}
+![E1 Tiempo de pared al variar n](figuras/e1.png){width=95%}
 
 ### E2 Escalamiento con el catálogo
 

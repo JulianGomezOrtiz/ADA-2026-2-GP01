@@ -1,5 +1,14 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-05 — F7. Informe técnico
+
+- El [informe en Markdown](../informe/informe.md) y el [informe en Word](../informe/Informe_Final.docx) reúnen la formalización, las reducciones de Cobertura Máxima y 3-SAT, el análisis del exacto y las heurísticas, las figuras de E1 a E6 y la reconstrucción de la decisión de entrega. La sección 8 coteja cada criterio de la guía §7.4 y la sección 9 registra D1 a D8.
+- Los commits por sección son `c46dba2`, `286126e`, `412b20f`, `5081c0e`, `a41026c`, `37a75ff`, `78b7bb1`, `6d57d4c` y `63b1597`. Los commits `245dbea` y `72028e9` exportan y ajustan el Word. La etiqueta local `fase-7` señala el cierre en `proyecto-final`.
+- Se cotejaron las comparaciones de la tabla con el [historial de búsqueda](../resultados/f3-coordenadas/coordenadas/resultado.json), la [selección congelada](../resultados/f5-final/seleccion.json), la [validación visible](../resultados/f5-final/validacion.json) y `entrega.json`. El análisis de E6 documenta las reparaciones por instancia aunque las comparaciones agregadas no muestran aumentos de precisión. [Comparaciones de E6](../resultados/f6-hmd/e6.csv).
+- Pasaron las 44 pruebas dirigidas de teoría, corrida, notebooks, E6 e integridad. La suite `pytest -q` aprobó 83 pruebas en 50,51 s en CPU y sin red. `python scripts/verificar_entrega.py` confirmó la validación archivada. Se comprobaron los enlaces locales, las seis figuras y la conversión de las 206 fórmulas a ecuaciones nativas de Word. La revisión visual recorrió las 14 páginas de la exportación de Pandoc, renderizadas con Aspose.Words.
+- PENDIENTE (run `f3-coordenadas`) para el reinicio aleatorio que quedó fuera por presupuesto. PENDIENTE (run `f5-final`) para halving, backtracking y pico de VRAM de generación. PENDIENTE (run `f6-real-n`) para el barrido opcional en GPU. PENDIENTE (run `evaluacion-f5`) para el lote privado del docente.
+- F7 no requiere nuevas consultas ni celdas obligatorias en Colab. Para reconstruir evidencias, el orden y las rutas de las celdas de búsqueda y evaluación están en la sección 8 del informe.
+
 ## 2026-12-05 — F6. Experimentos de complejidad
 
 El simulador funciona como un túnel de viento para variar el tamaño del lote, el catálogo y la interacción entre ranuras sin usar GPU. Los CSV detallan las réplicas, las semillas y los conteos. E3 a E5 usan 50 semillas por condición. Ejecuta los comandos desde la raíz con las dependencias de `requirements-dev.txt`. Los scripts guardan CSV en `resultados/f6-complejidad/` y figuras en `informe/figuras/`. Los tiempos de pared se midieron en CPU sobre Windows, con campañas concurrentes. Incluyen la bitácora y la escritura de trazas.

@@ -65,3 +65,48 @@ Cada nivel fija una ranura adicional, como un índice que va de capítulos a apa
 La hipótesis de monotonía del daño (HMD) por instancia exige $b_s(c,x)\le b_s(p,x)$ para toda completación $c$ de un prefijo $p$. Al sumar, los aciertos del prefijo son una cota superior para cualquier hoja descendiente en el mismo lote y semilla. Si esa cota es a lo sumo el puntaje de una hoja incumbente, toda hoja de la rama puede omitirse al buscar un máximo. Cada hoja se evalúa o queda bajo una cota válida que no supera la incumbente final. Esto prueba exactitud si se completa el recorrido certificado. Con presupuesto agotado se conserva la mejor hoja medida. E6 examina HMD con datos reales en la sección 6.
 
 La implementación evalúa $n$ instancias por nodo nuevo. Sin poda y con bitácora vacía, $T_{\rm bt}(n)=tnN$. Una incumbente precalculada dentro del árbol se reutiliza al visitar su hoja. Para $k\ge 2$, $N<k^m k/(k-1)\le 2k^m$, de donde $T_{\rm bt}(n)=O(tk^m n)$. Para $k=1$ queda $O(t(m+1)n)$. Con poda válida se cobra $n$ por nodo nuevo visitado. El tiempo secuencial de evaluación es $O(tN(h+ng))$ en el peor caso, más el ordenamiento de hijos y la gestión del recorrido. Con el catálogo real y lote de búsqueda fijo, el cálculo sin poda da 3.744.900 consultas para una temperatura y 11.234.700 para tres. [Cálculos](../resultados/f4-teoria/calculos.json) · [Derivación del árbol](derivaciones/01-entrada-y-backtracking.md).
+
+## 5. Heurísticas y garantías
+
+### Coordenadas
+
+Se ajusta un control a la vez manteniendo las otras ranuras fijas. Por ranura, se ordenan las opciones tras un filtro común de $n_0$ instancias y se mide a los dos primeros en las $n$ de búsqueda. La incumbente entra en la decisión con su medición completa. Si iguala el máximo, se conserva. Entre mejoras empatadas se aplica el orden del filtro. Se detiene al quedar una pasada sin mejora, alcanzar el máximo de pasadas o agotar el saldo requerido para seguir.
+
+Una incumbente inicial cuesta $n$ consultas. Por ranura, el filtro agrega a lo sumo $(k-1)n_0$ consultas nuevas porque la incumbente ya fue medida. La confirmación agrega a lo sumo $\min(2,k-1)(n-n_0)$ porque los finalistas tienen el prefijo medido y la incumbente ya tiene el lote completo. Para $I$ pasadas con un arranque, esto da
+
+$$
+T_{\rm coord}(n)\le n+Im\big[(k-1)n_0+\min(2,k-1)(n-n_0)\big].
+$$
+
+Si se cargara cada solicitud completa, una pasada pediría $m(kn_0+\min(2,k)n)$ evaluaciones de instancia. Se pueden sumar las cotas por arranque y por ranura. La unión de triples nuevos da el cargo real. El costo de consultas queda en $O(n+Im(kn_0+n))$. Con $n_0=50$ y $n=100$, la cota para una pasada y un arranque es 2.350 consultas. Tratar las tres temperaturas como una ranura adicional la eleva a 2.550. [Cálculos](../resultados/f4-teoria/calculos.json) · [Derivación](derivaciones/02-halving-y-coordenadas.md).
+
+Un óptimo local puede ser como una cima con laderas descendentes aunque haya otra cima más alta. En el contraejemplo de F2 hay dos ranuras binarias. Desde $(0,0)$, cambiar una sola opción reduce el daño base en menos que la penalización $\gamma$ que introduce el par desalineado. Por ello cada vecino disminuye la precisión esperada. Cambiar ambas a $(1,1)$ elimina la penalización y minimiza el daño base. El filtro finito agrega otra causa de parada: un vecino que mejora en el lote completo puede quedar fuera antes de confirmarse. Una pasada sin mejora certifica la condición de parada del procedimiento. [Contraejemplo y derivación](derivaciones/02-halving-y-coordenadas.md) · [Experimento E4](../resultados/f6-complejidad/e4.csv).
+
+### Halving
+
+Como en una eliminatoria, se retiene la mitad mejor puntuada en cada ronda que continúa. Con $C_0$ candidatos, $C_{r+1}=\lceil C_r/2\rceil$, luego $C_r=\lceil C_0/2^r\rceil$. La igualdad sigue porque para un entero $z$, $\lceil\lceil x\rceil/2\rceil\le z$ equivale a $x\le 2z$. El prefijo alcanza $n_r=\min(n_0 2^r,n)$. Se evalúa hasta la primera ronda con a lo sumo dos candidatos o con el lote completo, siempre que alcance el presupuesto. Su índice es $R=\min(\max(0,\lceil\log_2 C_0\rceil-1),\lceil\log_2(n/n_0)\rceil)$.
+
+Pedir todo el prefijo en cada ronda representa $\sum_{r=0}^R C_r n_r$ evaluaciones brutas. Con prefijos anidados, semilla fija y caché inicialmente vacía, cada superviviente solo agrega $n_r-n_{r-1}$ consultas, con $n_{-1}=0$. Así $T_{\rm half}(n)=\sum_{r=0}^R C_r(n_r-n_{r-1})$. Para acotar ambas sumas, $C_rn_r\le n_0(C_0+2^r)$. Como $2^R\le C_0$, sumar da $O(C_0n_0(R+1))$. Un corte devuelve la selección de la última ronda completa si existe.
+
+| Candidatos | Evaluaciones brutas | Consultas incrementales |
+| ---: | ---: | ---: |
+| 256 | 3.472 | 1.936 |
+| 3.840 | 52.080 | 29.040 |
+| 32.768 | 444.416 | 247.808 |
+| 98.304 | 1.333.248 | 743.424 |
+
+Los valores de la tabla son predicciones para $n=100$ y $n_0=2$, con el tope y el redondeo efectivos. El producto del enunciado $3840\cdot2\cdot\lceil\log_2 3840\rceil$ da 92.160. Con la variante de temperatura exclusivamente teórica, cada una de las tres temperaturas replica el catálogo base y las 98.304 configuraciones entran en la última fila. [Cálculos](../resultados/f4-teoria/calculos.json) · [Discrepancias D1, D5 y D8](../docs/DECISIONES.md).
+
+El teorema 4.1 de Sequential Halving publicado acota el error por $3\ell\exp[-T/(8H_2\ell)]$ para $K=2^\ell$ brazos con recompensas independientes e idénticamente distribuidas dentro de cada brazo, mejor brazo único y $H_2=\max_{i\ge2}i/\Delta_i^2$, donde $\Delta_i$ es su brecha. El algoritmo del artículo reparte $T$ en muestras nuevas por ronda. Aquí las medias se calculan acumulando prefijos del mismo lote finito y la ronda puede cerrarse al alcanzar el tope. La cota corresponde al algoritmo y modelo del artículo. [Karnin, Koren y Somekh, 2013](https://proceedings.mlr.press/v28/karnin13.pdf).
+
+### Reparto uniforme y UCB1
+
+En un pool fijo de $K$ configuraciones con hasta $n$ instancias cada una, el uniforme asigna turnos iguales. De $Kq\le B$ y $q\le n$ se obtiene $q=\min(n,\lfloor B/K\rfloor)$. El costo es $T_{\rm unif}(n)=Kq$ con bitácora vacía y $B\ge K$. Si todos reciben al menos un turno, la igualdad maximiza el tamaño de la muestra más pequeña y minimiza su mayor radio de Hoeffding para un nivel fijo por candidato. Bajo independencia, una opción con media $a$ puede obtener cero aciertos con probabilidad $(1-a)^q$.
+
+UCB1 da un turno inicial a cada brazo y luego elige entre los que tienen instancias nuevas maximizando $\widehat a_c+\sqrt{2\ln(t)/q_c}$, donde $t$ cuenta turnos asignados y $q_c$ los del brazo. Como quedan turnos factibles siempre que $t<\min(B,Kn)$, el costo es $T_{\rm UCB1}(n)=\min(B,Kn)$ en ese régimen. Si $B<K$, ambas políticas se detienen sin elección. La elección de turno escanea a lo sumo $K$ índices. La recomendación final usa la mejor media observada. El teorema 1 de UCB1 da arrepentimiento **acumulado** esperado $O(\log T)$ para un conjunto fijo de brazos i.i.d. y brechas positivas fijas. E5 mide el arrepentimiento **simple** de la recomendación, $a^\star-a(\hat c)$, con un lote finito compartido. [Auer, Cesa-Bianchi y Fischer, 2002](https://people.eecs.berkeley.edu/~russell/classes/cs294/s11/readings/Auer%2Bal%3A2002.pdf) · [Derivaciones](derivaciones/03-muestreo-y-asignacion.md).
+
+### Garantía de aproximación en cobertura
+
+En el modelo de la sección 3, el valor $f(S)$ cuenta elementos cubiertos por la unión de las opciones de $S$. Cada opción nueva aporta los elementos que aún faltan por cubrir, como al colorear capas superpuestas de un mapa. Por ello $f$ es monótona y su ganancia marginal decrece al crecer $S$. Un greedy que construye desde vacío escoge en cada ranura la opción $g_i$ de mayor ganancia marginal dada la selección parcial $S_{i-1}$. Sea $O=\{o_1,\ldots,o_m\}$ una solución óptima, con $o_i$ en la ranura $i$.
+
+Al añadir $O$ sobre la solución greedy completa $S_m$, el aumento de cada $o_i$ es a lo sumo $\Delta(o_i\mid S_{i-1})$, por submodularidad. La elección greedy acota este término por $f(S_i)-f(S_{i-1})$. Sumando se obtiene $f(O)\le f(S_m\cup O)\le f(S_m)+f(S_m)=2f(S_m)$. El greedy por ranuras logra al menos la mitad del óptimo exacto de cobertura y pide $\sum_i k_i$ ganancias. Con vectores de cobertura, el tiempo es $O(|U|\sum_i k_i)$. La demostración usa ganancias exactas y una construcción por adiciones. La búsqueda por coordenadas del modelo usa reemplazos con un filtro y su puntaje puede presentar interacciones como en E4. [Fisher, Nemhauser y Wolsey, 1978](https://doi.org/10.1007/BFb0121195) · [Prueba y garantía clásica de cardinalidad](derivaciones/04-garantias.md).

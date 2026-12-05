@@ -110,3 +110,43 @@ UCB1 da un turno inicial a cada brazo y luego elige entre los que tienen instanc
 En el modelo de la sección 3, el valor $f(S)$ cuenta elementos cubiertos por la unión de las opciones de $S$. Cada opción nueva aporta los elementos que aún faltan por cubrir, como al colorear capas superpuestas de un mapa. Por ello $f$ es monótona y su ganancia marginal decrece al crecer $S$. Un greedy que construye desde vacío escoge en cada ranura la opción $g_i$ de mayor ganancia marginal dada la selección parcial $S_{i-1}$. Sea $O=\{o_1,\ldots,o_m\}$ una solución óptima, con $o_i$ en la ranura $i$.
 
 Al añadir $O$ sobre la solución greedy completa $S_m$, el aumento de cada $o_i$ es a lo sumo $\Delta(o_i\mid S_{i-1})$, por submodularidad. La elección greedy acota este término por $f(S_i)-f(S_{i-1})$. Sumando se obtiene $f(O)\le f(S_m\cup O)\le f(S_m)+f(S_m)=2f(S_m)$. El greedy por ranuras logra al menos la mitad del óptimo exacto de cobertura y pide $\sum_i k_i$ ganancias. Con vectores de cobertura, el tiempo es $O(|U|\sum_i k_i)$. La demostración usa ganancias exactas y una construcción por adiciones. La búsqueda por coordenadas del modelo usa reemplazos con un filtro y su puntaje puede presentar interacciones como en E4. [Fisher, Nemhauser y Wolsey, 1978](https://doi.org/10.1007/BFb0121195) · [Prueba y garantía clásica de cardinalidad](derivaciones/04-garantias.md).
+
+## 6. Validación experimental
+
+El simulador funciona como un túnel de viento. Permite variar el tamaño del lote y el acoplamiento $\gamma$ sin usar la GPU. En E1 y E2, el tiempo de pared en CPU incluye preparación, escritura de trazas y bitácora. Se ajusta $cT$ a las medianas de tiempo para contrastar la forma de crecimiento. Las pendientes log-log son descriptivas del intervalo medido. E3 a E5 usan 50 réplicas por condición. E6 contrasta un supuesto del exacto en el modelo real. [Réplicas E1](../resultados/f6-complejidad/e1.csv) · [E2](../resultados/f6-complejidad/e2.csv) · [E3](../resultados/f6-complejidad/e3.csv) · [E4](../resultados/f6-complejidad/e4.csv) · [E5](../resultados/f6-complejidad/e5.csv).
+
+### E1 Escalamiento con el lote
+
+Con cuatro candidatos de halving, se usaron cinco tamaños de lote entre 100 y 10.000. Las consultas incrementales coincidieron con las predichas y pasaron de 300 a 30.000. El ajuste de tiempo dio $R^2=0{,}788$ y pendiente log-log 0,375. El conteo es lineal en ese diseño y el tiempo en CPU crece más lento dentro del rango medido. El tiempo fijo y el costo variable por consulta impiden extrapolar ese ajuste directamente a GPU. PENDIENTE (run `f6-real-n`) para el barrido opcional en GPU. [Ajuste](../resultados/f6-complejidad/e1_ajuste.csv).
+
+![E1 Tiempo de pared y consultas al variar n](figuras/e1.png){width=95%}
+
+### E2 Escalamiento con el catálogo
+
+Una pasada de coordenadas usa el lote completo en el filtro. Cada ranura nueva añade $k-1$ vecinos nuevos y reutiliza la incumbente. Por tanto, el conteo esperado es $n[1+m(k-1)]$, que coincidió con las observaciones. Al variar $k$ y al variar $m$, el ajuste de tiempo dio, respectivamente, $R^2=0{,}998$ y $0{,}999$. Las pendientes frente a $|C|$ fueron 0,256 y 0,185. Son dos maneras diferentes de aumentar $k^m$, mientras el costo de una pasada depende de $m(k-1)$. [Ajuste](../resultados/f6-complejidad/e2_ajuste.csv).
+
+![E2 Escalamiento de coordenadas al variar k y m](figuras/e2.png){width=95%}
+
+### E3 Beneficio de la poda
+
+Se comparó con el árbol completo por semilla y se ordenaron las incumbentes por su precisión esperada inicial. Con $\gamma=0{,}60$ e incumbente alta se visitaron en promedio 17 de 31 nodos. La fracción omitida se calcula dividiendo los nodos que no se visitaron por el total del árbol. Las búsquedas con poda obtuvieron la precisión observada del recorrido completo en estas réplicas. La coincidencia comprueba el resultado experimental para esas instancias y semillas. La exactitud del procedimiento requiere la cota de la sección 4. [Réplicas](../resultados/f6-complejidad/e3.csv) · [Resumen](../resultados/f6-complejidad/e3_resumen.csv).
+
+![E3 Fracción del árbol omitida por calidad inicial e interacción](figuras/e3.png){width=95%}
+
+### E4 Óptimos locales
+
+Al terminar coordenadas se comparó su precisión esperada con la de cada vecino y con el máximo esperado enumerado. Con $\gamma=0$, el 52 % de las recomendaciones fue subóptimo en esperanza y ninguna fue un óptimo local de esa función. Por tanto, parar en la muestra puede dejar una mejora esperada incluso sin el acoplamiento simulado. Con $\gamma=0{,}30$ se observó el mayor porcentaje de estancamiento en óptimos locales esperados, 18 %. [Réplicas](../resultados/f6-complejidad/e4.csv) · [Resumen](../resultados/f6-complejidad/e4_resumen.csv).
+
+![E4 Resultados subóptimos y estancamiento en óptimos locales](figuras/e4.png){width=95%}
+
+### E5 Reparto a igual presupuesto
+
+Por semilla, ambas políticas compartieron pool, instancias, orden inicial y presupuesto. Se midió la brecha en precisión esperada frente al óptimo enumerado del catálogo, conservando además una referencia al mejor candidato del pool. Con $B=256$, la brecha media fue 0,10244 para uniforme y 0,09904 para UCB1. El intervalo bootstrap del 95 % para la diferencia emparejada incluyó el cero en todos los presupuestos ensayados. La ventaja media observada para UCB1 a ese presupuesto sigue siendo incierta según el intervalo. [Réplicas](../resultados/f6-complejidad/e5.csv) · [Resumen](../resultados/f6-complejidad/e5_resumen.csv).
+
+![E5 Arrepentimiento simple de ambos repartos frente al presupuesto](figuras/e5.png){width=95%}
+
+### E6 Contraste real de HMD
+
+En el modelo real se midieron tres cadenas con raíz y lote comunes de 93 instancias de búsqueda. Se usaron 1.488 de 1.500 consultas. En las 15 comparaciones ninguna completación aumentó los aciertos agregados del prefijo correspondiente. Sin embargo, cada comparación tuvo al menos una reparación de fallo a acierto. Las sumas fueron 40 reparaciones y 107 deterioros, contando eventos por comparación con instancias compartidas. Los deterioros pueden compensar las reparaciones en el total, como dos cambios de signo distinto en un saldo. Las reparaciones refutan HMD por instancia en la muestra. La monotonía agregada observada describe solo estas comparaciones y se necesitaría una cota válida para certificar poda real. [Medidas](../resultados/f6-hmd/medidas.json) · [Comparaciones](../resultados/f6-hmd/e6.csv) · [Bitácora](../resultados/f6-hmd/bitacora.jsonl).
+
+![E6 Precisión agregada y transiciones de acierto por profundidad](figuras/e6.png){width=95%}

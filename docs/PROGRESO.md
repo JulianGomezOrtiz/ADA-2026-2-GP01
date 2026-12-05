@@ -6,7 +6,8 @@
 - Las [derivaciones](../informe/derivaciones/) explican el tamaño de la entrada, el evaluador, los costos de búsqueda, el contraejemplo de F2, Hoeffding, la asignación y las garantías con sus supuestos. Se incluye una prueba propia del greedy por ranura para cobertura.
 - [Evidencia reproducida en CPU](../resultados/f4-teoria/calculos.json). D5 se corrige a 92.160 para el producto del enunciado. Para 3.840 candidatos, el algoritmo con tope de 100 y prefijo inicial de 2 da 52.080 evaluaciones brutas y 29.040 consultas nuevas. Con esos mismos parámetros, el pool de 256 da 3.472 brutas y 1.936 nuevas. Tres temperaturas amplían el catálogo teórico a 98.304 configuraciones. Hoeffding da un radio de 0,135810 con 100 instancias y δ = 0,05 para una configuración fijada previamente.
 - En CPU, `pytest -q tests/test_teoria.py` aprobó 31 pruebas en 18,54 s y `pytest -q` aprobó 76 en 30,47 s. Se cotejaron las fórmulas con las reservas del Medidor y con las solicitudes brutas en las trazas de búsqueda de prueba.
-- PENDIENTE. Verificación de las citas por el estudiante y comparación empírica en F6. F4 no requiere celdas en Colab ni guardar archivos en Drive.
+- Seguimiento del 2026-12-05. Se cotejaron las cinco referencias y se documentó el alcance de cada garantía en [las derivaciones](../informe/derivaciones/04-garantias.md). Para la parte II de Fisher, Nemhauser y Wolsey se consultó el resumen editorial y se conserva la prueba propia del caso de partición. `pytest -q` volvió a aprobar 76 pruebas en 29,67 s.
+- PENDIENTE. Revisión personal de las referencias para la sustentación, según el plan de F4, y comparación empírica en F6. F4 no requiere celdas en Colab ni guardar archivos en Drive.
 
 ## 2026-12-04 — F3. Algoritmos
 

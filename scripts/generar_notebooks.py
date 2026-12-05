@@ -85,7 +85,7 @@ def busqueda(revision):
             como referencia y usa HMD como hipótesis de poda. Ambos son secundarios.
         """),
         codigo("busqueda-fuentes", dedent("""
-            # 1. Montaje de Drive, revisión fija e instalación opcional para T4
+            # 1. Montaje de Drive y revisión fija. La GPU se activa solo para las etapas reales opcionales.
             from pathlib import Path
             from subprocess import run
             import sys

@@ -191,8 +191,11 @@ class Medidor:
             self._sincronizar()
             return deepcopy(self._historial)
 
-    def evaluar(self, config, instancias):
-        """Evalúa los pares pendientes y recompone el resultado en orden de entrada."""
+    def evaluar(self, config, instancias, *, margen=0):
+        """Evalúa el lote dejando margen para consultas futuras si reserva pares nuevos."""
+        margen = index(margen)
+        if margen < 0:
+            raise ValueError("El margen de consultas debe ser no negativo")
         config = dict(config)
         config["temperatura"] = float(config.get("temperatura", 0.0)) or 0.0
         identidad = _id_config(config)
@@ -206,8 +209,9 @@ class Medidor:
             self._sincronizar()
             nuevas = [clave for clave in por_clave if clave not in self._reservadas]
             restantes = max(0, self.B - len(self._reservadas))
-            if len(nuevas) > restantes:
-                raise PresupuestoAgotado(f"Se necesitan {len(nuevas)} consultas y quedan {restantes}")
+            if nuevas and len(nuevas) + margen > restantes:
+                raise PresupuestoAgotado(
+                    f"Se necesitan {len(nuevas)} consultas y un margen de {margen}; quedan {restantes}")
             datos = dict(id_config=identidad, config=config, semilla=semilla)
             if nuevas:
                 self._registrar(dict(datos, tipo="reserva", ids=[c[1] for c in nuevas]), {})

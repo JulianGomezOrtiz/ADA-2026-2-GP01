@@ -159,11 +159,27 @@ Se reciben $K$ configuraciones distintas, un lote común de $n$ instancias, una 
 
 En uniforme, la menor muestra es a lo sumo $\lfloor B/K\rfloor$ y a lo sumo $n$. Al igualar todas las muestras se alcanza la mayor muestra mínima posible y se minimiza el mayor radio individual de Hoeffding bajo independencia y un nivel de confianza por candidato fijo.
 
-El teorema 1 de Auer, Cesa-Bianchi y Fischer da arrepentimiento acumulado esperado de orden $O(\log M)$ para UCB1 con un conjunto fijo de brazos, recompensas i.i.d. en $[0,1]$ y brechas positivas fijas. La comparación usa un lote finito y mide la brecha de precisión esperada de la recomendación final frente a un óptimo de referencia, el arrepentimiento simple. La cota acumulada por sí sola no determina esa brecha ni cuál método la reduce más. [Auer, Cesa-Bianchi y Fischer, 2002](https://doi.org/10.1023/A:1013689704352).
+El teorema 1 de Auer, Cesa-Bianchi y Fischer da arrepentimiento acumulado esperado de orden $O(\log M)$ para UCB1 con un conjunto fijo de brazos, recompensas i.i.d. en $[0,1]$ y brechas positivas fijas. S3 recorre un lote finito sin reemplazo y mide la brecha de precisión esperada de la recomendación final frente a un óptimo de referencia, el arrepentimiento simple. El teorema suma las pérdidas de los turnos respecto al mejor brazo disponible. En S3 se evalúa una sola recomendación por corrida y la referencia es el óptimo enumerado de todo el espacio sintético. [Auer, Cesa-Bianchi y Fischer, 2002](https://doi.org/10.1023/A:1013689704352).
 
 ### Medición en CPU
 
-La comparación empareja ambos repartos por pool, lote, semilla y $B$. Para cada presupuesto, la diferencia de arrepentimiento simple se calcula dentro de cada pareja y el intervalo se obtiene remuestreando parejas completas. E5 documenta el protocolo anterior de reparto en el simulador. La comparación de la segunda entrega para varios presupuestos y al menos 100 repeticiones queda **PENDIENTE (run s3)**. El contraste de tiempo con $T(n)$ en al menos cinco tamaños para UCB1 queda **PENDIENTE (run s5)**. [Protocolo anterior E5](../resultados/f6-complejidad/e5.csv) · [Reproducción de S3](../README.md#experimentos-en-cpu).
+S3 reunió 100 parejas por presupuesto con semilla base 20261205. En cada pareja, ambos métodos recibieron los mismos 8 candidatos, el mismo lote de 50 instancias sintéticas en el mismo orden y la misma semilla. Ambas políticas consumieron exactamente B consultas en cada repetición.
+
+Para medir el arrepentimiento simple, se restó la precisión esperada de la recomendación a la del óptimo global enumerado del simulador. Para cada B, Δ es el arrepentimiento de UCB1 menos el de uniforme. El IC percentil del 95 % se obtuvo con 10.000 remuestreos de parejas completas, con semilla 20261205. Las brechas se expresan en puntos porcentuales (pp).
+
+| B | Precisión uniforme (%) | Precisión UCB1 (%) | Arrep. uniforme (pp) | Arrep. UCB1 (pp) | Δ de arrep. e IC 95 % (pp) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 5,121 | 5,121 | 13,087 | 13,087 | 0,000 [0,000 a 0,000] |
+| 32 | 5,697 | 5,726 | 12,512 | 12,482 | −0,029 [−0,079 a 0,000] |
+| 64 | 6,931 | 6,951 | 11,277 | 11,258 | −0,020 [−0,094 a 0,053] |
+| 128 | 8,139 | 8,192 | 10,069 | 10,017 | −0,053 [−0,180 a 0,064] |
+| 256 | 8,553 | 8,724 | 9,655 | 9,484 | −0,171 [−0,431 a 0,009] |
+
+![Arrepentimiento simple por presupuesto y diferencia emparejada. Las barras muestran IC bootstrap del 95 %.](figuras/s3_reparto.png)
+
+Los arrepentimientos medios bajaron al aumentar B en ambos métodos. Todos los intervalos de Δ incluyen cero. En B = 16, ambas políticas coincidieron en las 100 parejas. En B = 32, cero es el límite superior. Los datos dejan sin demostrar una ventaja de UCB1 en la recomendación final. [Datos por repetición](../resultados/segunda-entrega/s3_reparto.csv) · [Resumen e intervalos](../resultados/segunda-entrega/s3_resumen.csv).
+
+El contraste de tiempo con $T(n)$ en al menos cinco tamaños para UCB1 queda **PENDIENTE (run s5)**.
 
 ## 8. Reproducibilidad y configuración archivada
 
@@ -175,4 +191,4 @@ La entrega de GP01 para la semana 11 usa rol 5, estrategia 0, formato 0, estilo 
 
 ## 9. Conclusiones
 
-La eliminación sucesiva con temperatura reproduce los totales brutos de la guía. El conteo de consultas únicas describe el consumo que limita el Medidor. El contraejemplo prueba el estancamiento de coordenadas y muestra cómo recocido puede atravesar una barrera. En la comparación emparejada, el intervalo incluye cero y la ventaja de recocido queda sin demostrar. El barrido ampliado de UCB1 frente a uniforme y el contraste de tiempos por tamaño siguen pendientes. [Controles](../resultados/segunda-entrega/controles.json) · [Comparación S2](../resultados/segunda-entrega/comparacion_s2.json).
+La eliminación sucesiva con temperatura reproduce los totales brutos de la guía. El conteo de consultas únicas describe el consumo que limita el Medidor. El contraejemplo prueba el estancamiento de coordenadas y muestra cómo recocido puede atravesar una barrera. En la comparación emparejada, el intervalo incluye cero y la ventaja de recocido queda sin demostrar. En S3, los intervalos de las 100 parejas por presupuesto incluyen cero. La ventaja de UCB1 en la selección final queda sin demostrar. El contraste de tiempos por tamaño sigue pendiente. [Resumen S3](../resultados/segunda-entrega/s3_resumen.csv). [Controles](../resultados/segunda-entrega/controles.json) · [Comparación S2](../resultados/segunda-entrega/comparacion_s2.json).

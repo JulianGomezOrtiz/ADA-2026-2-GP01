@@ -193,12 +193,11 @@ def evaluacion(revision):
 
             GP01 · Semana 11
 
-            En Colab, ejecuta las tres celdas en orden. Para evaluar un archivo privado, activa
-            T4 y súbelo al directorio de trabajo con un nombre reconocido, por ejemplo
-            `datos_privados.json` o `test_privado.json`. La configuración se lee de `entrega.json`.
-            Si la revisión aún no está publicada, sube `F5-Colab.bundle` a `/content/` o ejecútalo
-            desde una sesión con Drive ya montado. Sin archivo privado, se muestra la validación
-            visible ya registrada para esa entrega.
+            En Colab, ejecuta las tres celdas de código en orden. Para evaluar un archivo
+            privado, activa T4 y súbelo a `/content/` como `datos_privados.json` o
+            `test_privado.json`. La configuración se lee del `entrega.json` de la revisión
+            fijada. Sin archivo privado, se muestra la validación visible registrada.
+            Los resultados se guardan en `/content/resultados/evaluacion-f5/`.
         """),
         codigo("evaluacion-fuentes", dedent("""
             # 1. Fuentes y búsqueda automática de los archivos de evaluación
@@ -206,16 +205,13 @@ def evaluacion(revision):
             from subprocess import run
             import sys
 
-            DRIVE = Path("/content/drive/MyDrive/Proyecto_Oraculo_G01")
-            DIRECTORIOS = (Path.cwd(), Path("/content"), DRIVE)
+            BASE = Path("/content")
+            DIRECTORIOS = (BASE,)
         """) + "\n\n" + fuentes(revision) + "\n\n" + dedent("""
             preparar_fuentes(*DIRECTORIOS)
             nombres_privados = ("datos_privados.json", "test_privado.json", "datos_evaluacion.json",
                                 "evaluacion.json", "test.json")
-            candidatos_entrega = [d / "entrega.json" for d in DIRECTORIOS[:2]]
-            candidatos_entrega.extend([DRIVE / "resultados/f5-final/entrega.json", REPO / "entrega.json"])
-            ENTREGA = next(p for p in candidatos_entrega if p.is_file())
-            DIRECTORIOS = (*DIRECTORIOS, ENTREGA.parent, REPO)
+            ENTREGA = REPO / "entrega.json"
         """)),
         codigo("evaluacion-instalar", """
             # 2. Instalar dependencias en un proceso separado si hay datos privados
@@ -224,7 +220,6 @@ def evaluacion(revision):
         """),
         codigo("evaluacion-ejecutar", """
             # 3. Evaluar la configuración de entrega
-            BASE = DRIVE if DRIVE.is_dir() else Path("/content")
             RUTA = BASE / "resultados" / "evaluacion-f5"
             opciones = [v for d in DIRECTORIOS for v in ("--buscar-privados", str(d))]
             ejecutar(sys.executable, str(REPO / "scripts" / "corrida_f5.py"), "evaluar", str(RUTA),
@@ -233,15 +228,17 @@ def evaluacion(revision):
     ]
 
 
-def generar(revision, carpeta):
-    if not re.fullmatch(r"[a-f0-9]{40}", revision):
+def generar(revision, carpeta, revision_evaluacion=None):
+    revision_evaluacion = revision_evaluacion or revision
+    if not all(re.fullmatch(r"[a-f0-9]{40}", r) for r in (revision, revision_evaluacion)):
         raise ValueError("Se requiere el hash completo del commit de corrida")
     carpeta.mkdir(parents=True, exist_ok=True)
     metadatos = dict(accelerator="GPU", colab={"gpuType": "T4"},
                      kernelspec=dict(display_name="Python 3", name="python3"),
                      language_info=dict(name="python"))
-    for nombre, crear in (("Busqueda_Final.ipynb", busqueda), ("Evaluacion_Final.ipynb", evaluacion)):
-        notebook = nb.v4.new_notebook(cells=crear(revision), metadata=metadatos)
+    for nombre, celdas in (("Busqueda_Final.ipynb", busqueda(revision)),
+                           ("Evaluacion_Final.ipynb", evaluacion(revision_evaluacion))):
+        notebook = nb.v4.new_notebook(cells=celdas, metadata=metadatos)
         nb.validate(notebook)
         nb.write(notebook, carpeta / nombre)
 
@@ -249,6 +246,7 @@ def generar(revision, carpeta):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True, help="Hash completo del commit de corrida")
+    parser.add_argument("--revision-evaluacion", help="Hash de evaluación si difiere de la corrida")
     parser.add_argument("--salida", type=Path, default=RAIZ / "notebooks")
     args = parser.parse_args()
-    generar(args.revision, args.salida)
+    generar(args.revision, args.salida, args.revision_evaluacion)

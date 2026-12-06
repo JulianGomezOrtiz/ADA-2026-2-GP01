@@ -22,11 +22,14 @@ def cargar_notebook(nombre):
 
 
 def test_generacion_reproducible(tmp_path):
-    nombre = "Busqueda_Final.ipynb"
-    notebook = nbformat.read(RAIZ / "notebooks" / nombre, as_version=4)
-    revision = re.search(r'REVISION = "([a-f0-9]{40})"', notebook.cells[1].source)[1]
+    def revision(nombre):
+        notebook = nbformat.read(RAIZ / "notebooks" / nombre, as_version=4)
+        return re.search(r'REVISION = "([a-f0-9]{40})"', notebook.cells[1].source)[1]
+
     subprocess.run([sys.executable, str(RAIZ / "scripts" / "generar_notebooks.py"),
-                    "--revision", revision, "--salida", str(tmp_path)], check=True)
+                    "--revision", revision("Busqueda_Final.ipynb"),
+                    "--revision-evaluacion", revision("Evaluacion_Final.ipynb"),
+                    "--salida", str(tmp_path)], check=True)
     for nombre in ("Busqueda_Final.ipynb", "Evaluacion_Final.ipynb"):
         cargar_notebook(nombre)
         assert (RAIZ / "notebooks" / nombre).read_bytes() == (tmp_path / nombre).read_bytes()
@@ -57,6 +60,10 @@ def test_arranque_en_colab_fija_la_revision_del_bundle(tmp_path, monkeypatch):
         assert llamadas[0][:6] == ("git", "clone", "-q", "--no-checkout", "-b", "proyecto-final")
         assert llamadas[1][3:] == ("cat-file", "-e", revision + "^{commit}")
         assert llamadas[2][3:] == ("checkout", "-q", "--detach", revision)
+        if nombre == "Evaluacion_Final.ipynb":
+            assert variables["ENTREGA"] == variables["REPO"] / "entrega.json"
+            assert variables["DIRECTORIOS"] == (directorio,)
+            assert "DRIVE" not in variables
         llamadas.clear()
     assert montajes == ["/content/drive"]
 
@@ -90,7 +97,7 @@ def test_busqueda_y_evaluacion_en_cpu(tmp_path, monkeypatch):
                 "origen/coordenadas/bitacora.jsonl"} <= set(archivo.namelist())
 
     eval_celdas = cargar_notebook("Evaluacion_Final.ipynb")
-    eval_contexto = dict(contexto, ENTREGA=ruta / "entrega.json", DIRECTORIOS=(tmp_path,),
+    eval_contexto = dict(contexto, BASE=tmp_path, ENTREGA=RAIZ / "entrega.json", DIRECTORIOS=(tmp_path,),
                          nombres_privados=("datos_privados.json",))
     exec(eval_celdas["evaluacion-instalar"], eval_contexto)
     exec(eval_celdas["evaluacion-ejecutar"], eval_contexto)

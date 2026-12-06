@@ -27,7 +27,7 @@ Cada comando usa la semilla `20261205` salvo que se indique otra mediante `--sem
 | Todos | `python scripts/controles.py --salida resultados/verificacion-s6` | Tres controles en OK |
 | Eliminación sucesiva con temperatura fija | `python scripts/controles.py halving --salida resultados/verificacion-s6/halving` | 280.376 evaluaciones brutas |
 | Eliminación sucesiva con tres temperaturas | `python scripts/controles.py halving-temperatura --salida resultados/verificacion-s6/halving-temperatura` | 841.428 evaluaciones brutas |
-| Contraejemplo de coordenadas y recocido | `python scripts/controles.py recocido --salida resultados/verificacion-s6/recocido` | Coordenadas queda en 1 y recocido alcanza 3 |
+| Contraejemplo PROVISIONAL de coordenadas y recocido | `python scripts/controles.py recocido --salida resultados/verificacion-s6/recocido` | Coordenadas queda en 1 y recocido alcanza 3 |
 
 El control guía cobra el prefijo completo por ronda. El Medidor lleva por separado los triples nuevos de configuración, instancia y semilla. [Controles archivados](resultados/segunda-entrega/controles.json).
 
@@ -56,3 +56,5 @@ S5 verificó los conteos exactos en las 75 corridas. El ajuste proporcional fue 
 
 - **Búsqueda final.** Ejecuta las celdas de código 1 a 6 y autoriza montar Drive. Con las horas secundarias en cero, reconstruye la evidencia y ejecuta el reparto sintético en CPU. El ZIP queda en `Mi unidad/Proyecto_Oraculo_G01/resultados/f5-final/evidencias.zip`. [Búsqueda Final en Colab](https://colab.research.google.com/github/JulianGomezOrtiz/ADA-2026-2-GP01/blob/proyecto-final/notebooks/Busqueda_Final.ipynb).
 - **Evaluación final.** Ejecuta las celdas de código 1 a 3 sin editar parámetros. En CPU recupera la validación visible archivada. Para evaluar el lote privado, el docente activa T4 y sube `datos_privados.json` a `/content/`. La salida queda en `/content/resultados/evaluacion-f5/`. [Evaluación Final en Colab](https://colab.research.google.com/github/JulianGomezOrtiz/ADA-2026-2-GP01/blob/proyecto-final/notebooks/Evaluacion_Final.ipynb).
+
+El reinicio aleatorio de coordenadas queda PENDIENTE (run `f3-coordenadas`). Halving real, backtracking real y el pico de VRAM durante la generación siguen PENDIENTE (run `f5-final`). El barrido de tamaños en GPU queda PENDIENTE (run `f6-real-n`) y la evaluación privada del docente, PENDIENTE (run `evaluacion-f5`).

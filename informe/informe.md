@@ -127,7 +127,7 @@ Con temperatura del LLM fija, el catálogo tiene $K=\prod_i k_i$ configuraciones
 
 ### Contraejemplo de coordenadas
 
-El control usa esta tabla provisional de utilidades con dos ranuras variables. Cada unidad representa un tercio del lote de 60 instancias.
+El control usa esta tabla PROVISIONAL de utilidades con dos ranuras variables. Cada unidad representa un tercio del lote de 60 instancias.
 
 | | B1 | B2 |
 | --- | ---: | ---: |
@@ -136,7 +136,7 @@ El control usa esta tabla provisional de utilidades con dos ranuras variables. C
 
 Desde $(A_1,B_1)$ los dos vecinos de un cambio valen 0, por lo que coordenadas conserva el valor 1. Enumerar la tabla prueba que $(A_2,B_2)$ es el óptimo global con valor 3. La traza de recocido con semilla 20261205 acepta un descenso a $(A_2,B_1)$, regresa al inicio y vuelve a aceptar el descenso. En la cuarta propuesta cambia la otra ranura y alcanza $(A_2,B_2)$. El control registra 180 consultas únicas para coordenadas y 240 para recocido. [Tabla y trazas](../resultados/segunda-entrega/controles.json).
 
-Bajo las hipótesis del teorema de Hajek, un enfriamiento logarítmico $\tau_t=c/\log(1+t)$ converge en probabilidad al conjunto de óptimos globales si $c$ alcanza la profundidad crítica de la barrera. Aquí se usa enfriamiento geométrico, un horizonte finito y precisiones de un prefijo. La salida es la mejor visita según el prefijo, confirmada después en el lote completo. [Hajek, 1988](https://doi.org/10.1287/moor.13.2.311).
+Bajo las hipótesis del teorema de Hajek, un enfriamiento logarítmico $\tau_t=c/\log(1+t)$ converge en probabilidad al conjunto de óptimos globales si $c$ alcanza la profundidad crítica de la barrera. Aquí se usa enfriamiento geométrico, un horizonte finito y precisiones de un prefijo. La salida es la mejor visita según el prefijo, confirmada después en el lote completo. [Hajek (1988), por verificar](https://doi.org/10.1287/moor.13.2.311).
 
 ### Medición emparejada en CPU
 
@@ -214,6 +214,8 @@ Desde la raíz, el README indica los comandos, dependencias, semillas y carpetas
 ### Configuración congelada y validación
 
 La entrega de GP01 para la semana 11 usa rol 5, estrategia 0, formato 0, estilo 1, cierre 3 y temperatura 0,0, según la configuración congelada. Es la mejor configuración encontrada en aquella búsqueda bajo presupuesto. Los experimentos sintéticos de esta entrega estudian las políticas de búsqueda y reparto. [Configuración archivada](../entrega.json).
+
+El reinicio aleatorio de coordenadas queda PENDIENTE (run `f3-coordenadas`). Halving real, backtracking real y el pico de VRAM durante la generación siguen PENDIENTE (run `f5-final`). El barrido de tamaños en GPU queda PENDIENTE (run `f6-real-n`) y la evaluación privada del docente, PENDIENTE (run `evaluacion-f5`).
 
 ## 9. Conclusiones
 

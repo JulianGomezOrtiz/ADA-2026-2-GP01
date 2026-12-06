@@ -24,7 +24,7 @@ La búsqueda guarda la primera configuración con el máximo de aciertos observa
 
 La cota está en consultas. La cota de solicitudes brutas, que incluye pares de caché, es $n+(1+j)n_0$. Con $m$ y $k_i$ fijos, el número de instancias procesadas por la administración de lotes es $O(n+I n_0)$. El tiempo por consulta depende del evaluador y la bitácora. La medición por tamaños corresponde a S5.
 
-## Contraejemplo provisional y garantía
+## Contraejemplo PROVISIONAL y garantía
 
 La tabla provisional del control fija tres ranuras y varía dos. Sus cuatro utilidades son $u(A_1,B_1)=1$, $u(A_1,B_2)=0$, $u(A_2,B_1)=0$ y $u(A_2,B_2)=3$. El evaluador representa cada unidad como un tercio del lote de 60 instancias. Los dos vecinos de $(A_1,B_1)$ tienen utilidad cero. Coordenadas conserva $(A_1,B_1)$ y termina sin mejora. El valor global es 3 por enumeración de las cuatro celdas. Con la semilla `20261205`, el recocido acepta un descenso y llega a $(A_2,B_2)$ en la cuarta propuesta. [Control y trazas](../../resultados/segunda-entrega/controles.json).
 

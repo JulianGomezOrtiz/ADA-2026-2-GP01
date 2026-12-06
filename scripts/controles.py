@@ -3,7 +3,7 @@
 Todos los controles: python scripts/controles.py
 Temperatura 0.0: python scripts/controles.py halving
 Tres temperaturas: python scripts/controles.py halving-temperatura
-Contraejemplo provisional: python scripts/controles.py recocido
+Contraejemplo PROVISIONAL: python scripts/controles.py recocido
 
 --semilla fija el simulador, el orden del lote y las consultas del Medidor.
 --salida elige la carpeta para controles.json con la traza de cada ronda.

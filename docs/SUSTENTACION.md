@@ -5,8 +5,8 @@
 1. Defina el objetivo de precisión y el presupuesto $B$. Cada generación requiere un triple de configuración, instancia y semilla. El Medidor registra el triple como un tiquete antes de llamar al evaluador y recupera sus aciertos si se repite.
 2. Dibuje la reducción de Cobertura Máxima y explique qué prueba el backtracking completo.
 3. Declare el emparejamiento. Escriba en la pizarra el tamaño del catálogo y reconstruya los dos controles de eliminación sucesiva.
-4. Dibuje la tabla del contraejemplo. Recorra el primer descenso que acepta el recocido. Después interprete el intervalo de la comparación emparejada.
-5. Dibuje las columnas de turnos para uniforme y UCB1. Explique el presupuesto, el arrepentimiento simple y las mediciones pendientes.
+4. Dibuje la tabla del contraejemplo PROVISIONAL. Recorra el primer descenso que acepta el recocido. Después interprete el intervalo de la comparación emparejada.
+5. Dibuje las columnas de turnos para uniforme y UCB1. Explique el presupuesto, el arrepentimiento simple y los intervalos emparejados de S3.
 6. Ejecute los controles que solicite el docente y entregue el JSON generado con semilla, resultado, tiempos y trazas. [Comandos](../README.md#controles-en-cpu) · [Cambios para la etapa individual](CAMBIOS_RAPIDOS.md).
 
 ## Reducción desde Cobertura Máxima
@@ -50,7 +50,7 @@
 
 ### Coordenadas y recocido
 
-**¿Por qué coordenadas se queda en 1?** En la tabla provisional, $(A_1,B_1)$ vale 1, $(A_1,B_2)$ y $(A_2,B_1)$ valen 0 y $(A_2,B_2)$ vale 3. Desde $(A_1,B_1)$, un cambio aislado solo lleva a un cero. Coordenadas conserva la incumbente y se detiene. El 3 es óptimo global por enumeración de toda la tabla. Con la semilla del control, recocido acepta el descenso a $(A_2,B_1)$, vuelve al inicio, repite el descenso y en la cuarta propuesta cambia a $B_2$. La traza permite seguir cada sorteo. [Contraejemplo y trazas](../resultados/segunda-entrega/controles.json).
+**¿Por qué coordenadas se queda en 1?** En la tabla PROVISIONAL, $(A_1,B_1)$ vale 1, $(A_1,B_2)$ y $(A_2,B_1)$ valen 0 y $(A_2,B_2)$ vale 3. Desde $(A_1,B_1)$, un cambio aislado solo lleva a un cero. Coordenadas conserva la incumbente y se detiene. El 3 es óptimo global por enumeración de toda la tabla. Con la semilla del control, recocido acepta el descenso a $(A_2,B_1)$, vuelve al inicio, repite el descenso y en la cuarta propuesta cambia a $B_2$. La traza permite seguir cada sorteo. [Contraejemplo y trazas](../resultados/segunda-entrega/controles.json).
 
 **¿Cómo se acota el gasto del recocido?** La inicial cuesta hasta $n_0$ consultas nuevas. Cada propuesta usa el mismo prefijo y agrega hasta $n_0$. La confirmación requiere como máximo las $n-n_0$ instancias que faltan. Se aparta ese saldo antes de medir cada propuesta. En total, $T(n)\le\min(B,n+In_0)$. Con bitácora vacía y $D$ configuraciones distintas evaluadas en el prefijo, el gasto exacto es $Dn_0+n-n_0$. El descenso aceptado explica el éxito en la tabla. Llegar al óptimo global en un paisaje general con este horizonte geométrico finito carece de garantía. [Derivación del recocido](../informe/informe.md#6-coordenadas-con-recocido-simulado).
 
@@ -67,3 +67,5 @@
 **¿Qué midió S5 y qué puede defender?** Cinco tamaños por serie, tres repeticiones de semilla fija y mediana del tiempo de pared. Se cronometra desde la creación del Medidor hasta el retorno de la búsqueda sintética en CPU. El tiempo incluye caché, bitácora en memoria y decisiones. Preparar los datos y guardar los CSV queda fuera. Los 75 conteos coincidieron con la teoría. Halving ajusta al costo bruto y verifica por separado los triples únicos. Recocido ajusta a $Dn_0+n-n_0$. Ambas políticas de reparto gastan $B$. [Mediciones](../resultados/segunda-entrega/s5_mediciones.csv).
 
 **¿Cómo explica los ajustes?** Al variar el catálogo, las dos rectas de halving dan $R^2>0{,}999$. Al variar el lote, el proporcional da −0,523 porque el costo fijo de preparar el catálogo y la variación entre réplicas pesan sobre el pequeño rango de tiempos. El afín mejora a 0,869. El recocido muestra residuos curvos. Repetir configuraciones ahorra consultas y mantiene el trabajo de generar y revisar una propuesta. En reparto, el intercepto mejora el ajuste de uniforme y UCB1 tarda más al escanear el pool para elegir un brazo en cada turno adicional. Son mediciones del simulador con tamaños acotados. [Medianas y residuos](../resultados/segunda-entrega/s5_medianas.csv) · [Ajustes](../resultados/segunda-entrega/s5_ajustes.csv).
+
+El reinicio aleatorio de coordenadas queda PENDIENTE (run `f3-coordenadas`). Halving real, backtracking real y el pico de VRAM durante la generación siguen PENDIENTE (run `f5-final`). El barrido de tamaños en GPU queda PENDIENTE (run `f6-real-n`) y la evaluación privada del docente, PENDIENTE (run `evaluacion-f5`).

@@ -1,182 +1,90 @@
-# MANUAL TÉCNICO DE LA SOLUCIÓN BASE
-## Proyecto Oráculo — Análisis y Diseño de Algoritmos (2026-B)
-**Subproyecto:** ADAG1 — Proyecto Oráculo  
-**Grupo:** GP01  
-**Integrantes:** Julián Gómez Ortiz  
-**Repositorio GitHub:** `https://github.com/JulianGomezOrtiz/ADA-2026-2-GP01`  
-**Rama:** `main`  
-**Versión de Entrega:** Primera Entrega Consolidada (Semana 3)
+# Manual técnico · Proyecto Oráculo
 
----
+- **Curso:** Análisis y Diseño de Algoritmos, Universidad de Caldas (2026-B)
+- **Subproyecto:** ADAG1 · **Grupo:** GP01 · **Integrante:** Julián Gómez Ortiz
+- **Entrega:** semana 11 · **Rama:** `proyecto-final` · [Repositorio](https://github.com/JulianGomezOrtiz/ADA-2026-2-GP01/tree/proyecto-final)
 
-## 1. Entorno de Ejecución y Dependencias
+## 1. Entorno y comprobaciones
 
-### 1.1. Lenguaje y Plataforma
-- **Lenguaje:** Python 3.10 o superior (recomendado Python 3.11).
-- **Aceleración por Hardware:** Requiere GPU con al menos 8 GB de VRAM (entorno estándar: NVIDIA Tesla T4 de Google Colab o superior con soporte CUDA).
-- **Sistemas Operativos Compatibles:** Linux (Ubuntu 20.04+, Debian 11+), Google Colab Runtime, Windows 10/11 (con soporte de CUDA/WSL2).
+Usa Python 3.11 y Git para las comprobaciones locales. Las dependencias de `requirements-dev.txt` cubren pruebas, notebooks y experimentos en CPU. Para inferencia con Qwen3-1.7B se usó Colab T4. Las celdas de arranque preparan las dependencias de inferencia y la revisión de open-instruct cuando se necesita GPU. La evaluación privada también instala el registro de verificadores de IFBench.
 
-### 1.2. Dependencias Principales
-El proyecto interactúa con modelos de Hugging Face y la suite de evaluación IFEvalG/open-instruct. Las librerías necesarias son:
-
-| Paquete | Versión Mínima | Propósito |
-|---|---|---|
-| `torch` | $\ge 2.1.0$ | Motor de inferencia y cálculo de tensores |
-| `transformers` | $\ge 4.40.0$ | Carga de arquitecturas de LLM y tokenizadores |
-| `accelerate` | $\ge 0.28.0$ | Inferencia multi-dispositivo y mapas de memoria |
-| `bitsandbytes` | $\ge 0.46.1$ | Cuantización a 4-bit para modelos mayores |
-| `spacy` | $\ge 3.7.0$ | Análisis gramatical en verificadores deterministas |
-| `nltk` | $\ge 3.8.1$ | Tokenización de oraciones y palabras |
-| `langdetect` | $\ge 1.0.9$ | Detección de idioma en respuestas generadas |
-| `immutabledict` | $\ge 4.1.0$ | Registro inmutable de instrucciones |
-| `pandas` / `matplotlib` | Recientes | Tabulación y generación de curvas de progreso |
-
-### 1.3. Instalación de Dependencias
-```bash
-# Instalación de librerías base
-pip install -q -U "bitsandbytes>=0.46.1" transformers accelerate nltk spacy emoji langdetect immutabledict pandas matplotlib
-
-# Modelo de lenguaje para spaCy
-python -m spacy download en_core_web_sm -q
-
-# Repositorio de verificadores open-instruct
-git clone https://github.com/allenai/open-instruct /content/open-instruct
+```sh
+python -m pip install -r requirements-dev.txt
+pytest -q
+python scripts/verificar_entrega.py
 ```
 
----
+El verificador requiere un clon con el commit que fija Evaluación Final. Comprueba grupo, semana, tipos y valores de la configuración. Coteja el JSON raíz con la entrega archivada, la selección de la corrida, el informe en Markdown y Word, y el JSON que carga el notebook. Reconstruye la validación desde los registros y devuelve un código distinto de cero si detecta una discrepancia.
 
-## 2. Arquitectura del Software
+## 2. Arquitectura y flujo
 
-### 2.1. Estructura del Repositorio
-```text
-ADA-2026-2-GP01/
-├── README.md                 # Visión general, instalación y guía de uso rápido
-├── MANUAL_TECNICO.md         # Documento técnico detallado (este manual)
-├── Documento.ipynb           # Informe académico (formalización, NP-dureza y optimización)
-├── Busqueda_Inicial.ipynb    # Bitácora experimental (34 evaluaciones, método, trazas)
-├── Evaluacion_Inicial.ipynb  # Notebook de evaluación oficial desatendida para el docente
-├── entrega.json              # Configuración ganadora oficial serializada
-├── oraculo.py                # Módulo central: motor de oráculo, caché y verificadores
-├── ayudas.py                 # Utilidades: carga de datos, división, curvas y exportación
-└── datos_visibles.json       # 450 instancias curadas del proyecto
-```
+| Componente | Responsabilidad |
+| --- | --- |
+| `oraculo.py`, `ayudas.py`, `datos_visibles.json` | Archivos del curso. Definen el catálogo, preparan el modelo y los datos, arman prompts, generan texto y aplican los verificadores. |
+| `src/oraculo_ada/espacio.py` | Indexa configuraciones como un odómetro con una base por campo. Enumera y muestrea subespacios conservando los índices originales. |
+| `src/oraculo_ada/medidor.py` | Reserva consultas antes de generar, aplica el tope `B` y guarda resultados y trazas. |
+| `src/oraculo_ada/sintetico.py` | Simulador de CPU que funciona como un túnel de viento. Controla la interacción entre ranuras y puede enumerar el óptimo de la precisión esperada. |
+| `src/oraculo_ada/algoritmos/` y `src/oraculo_ada/teoria.py` | Algoritmos de búsqueda y reparto, y fórmulas de costo en consultas. |
+| `scripts/corrida_f5.py` y `scripts/evidencia_f5.py` | Ejecutan las etapas de Colab y reconstruyen medidas, CSV y ZIP desde los registros. |
+| `notebooks/`, `configs/`, `resultados/` e `informe/` | Entradas de ejecución, presupuestos, campañas e interpretación académica. |
 
-### 2.2. Responsabilidad de Cada Módulo
-- **`oraculo.py`:**
-  - Actúa como la caja negra de evaluación.
-  - Clase `Oraculo`: Orquesta la tokenización por lotes (`_generar`), control adaptativo de prefill (`_lotes` y `PRESUPUESTO_ATENCION`), decodificación sin gradientes (`_decodificar`), verificación lógica contra el registro de instrucciones (`_verificar`) y persistencia atómica en disco (`cache_oraculo.json`).
-  - Diccionario `CATALOGO`: Define el espacio discreto de directivas ($8$ opciones en cada una de las 5 ranuras: `rol`, `estrategia`, `formato`, `estilo`, `cierre`).
-  - Función `espacio()`: Genera el producto cartesiano de configuraciones válidas.
-  - Función `armar(config, instancia)`: Concatena sintácticamente las directivas y la consulta del usuario.
-- **`ayudas.py`:**
-  - `cargar_modelo(alias)`: Carga el checkpoint neuronal (por defecto `qwen17b` $\to$ `Qwen/Qwen3-1.7B`), parcha el tipo de dato para GPU T4 (`float16`) y verifica la asignación en VRAM.
-  - `cargar_datos(ruta)` y `dividir(datos)`: Procesa las 450 instancias de `datos_visibles.json`, separando 100 de búsqueda, 87 de validación y 263 descartadas.
-  - `curva(historial)`: Genera la gráfica de progreso acumulado del oráculo.
-  - `entrega(grupo, config, semana, ruta)`: Escribe y valida el archivo `entrega.json`.
-- **`datos_visibles.json`:**
-  - Dataset curado derivado de IF-RLVR Train. Cada instancia contiene `id`, `prompt`, `split`, `ids` de familias de verificación y `kwargs` específicos de evaluación.
+El algoritmo propone una configuración y un lote. El Medidor reserva los triples nuevos de configuración, instancia y semilla en `bitacora.jsonl` y llama al evaluador. Cada instancia aporta un acierto si cumple todas sus restricciones. La precisión divide los aciertos por las instancias evaluadas. Las trazas guardan la primera familia incumplida y la salida de cada fallo.
 
----
+La bitácora es de solo añadir, como un registro de tiquetes. Al reanudar la búsqueda, el Medidor reutiliza los resultados confirmados y conserva el cargo de las reservas pendientes. La búsqueda puede guardar bitácoras y caché del oráculo en Drive. El tope `B` controla el número de triples nuevos reservados. El parámetro `presupuesto` del oráculo controla la memoria del procesamiento por lotes con el criterio lote × largo². [Campaña de origen](resultados/f3-coordenadas/campana.json) · [Presupuestos](configs/presupuestos.json)
 
-## 3. Funcionamiento Interno del Programa
+## 3. Algoritmos y parada
 
-### 3.1. Flujo de Datos
-```mermaid
-flowchart LR
-    A["entrega.json / Busqueda"] --> B["ayudas.armar()"]
-    B --> C["Qwen3-1.7B (GPU)"]
-    C --> D["Texto Generado"]
-    D --> E["IFEval Verificadores"]
-    E --> F["Resultado (precisión, trazas)"]
-    F --> G["Caché JSON / Reporte"]
-```
+| Método | Procedimiento y parada |
+| --- | --- |
+| Coordenadas | Ajusta una ranura a la vez como los controles de una consola. Filtra con 50 instancias y confirma hasta dos finalistas en las 100 de búsqueda, con la incumbente como referencia. Conserva la incumbente en empates al máximo. Se detiene al completar una pasada sin mejora, alcanzar el límite de pasadas por arranque o quedarse sin presupuesto. |
+| Halving | Funciona como una eliminatoria. Conserva la mitad superior redondeada hacia arriba y duplica el prefijo de muestra hasta el tope. Termina al medir una ronda con hasta dos candidatos, alcanzar el tope de muestra o faltar presupuesto para otra ronda. |
+| Backtracking | Recorre prefijos como los niveles de un índice. Puede omitir ramas cuya cota no supera a la incumbente. Termina al agotar las ramas visitables o el presupuesto. La garantía del recorrido con poda requiere una cota válida. E6 registró reparaciones por instancia al extender prefijos en el oráculo real. |
+| Uniforme y UCB1 | Reparten turnos de muestreo. El uniforme asigna el mismo número a cada candidato. UCB1 da un turno inicial a cada candidato y elige los restantes por media observada más un término de exploración hasta llegar al tope o agotar las instancias. Ambos requieren presupuesto para medir inicialmente todo el pool. |
 
-1. **Construcción del Prompt:** `armar()` concatena en orden: directivas de rol, estrategia, formato y estilo; luego el texto de la petición del usuario; y finalmente la directiva de cierre (con recordatorio de restricciones si aplica).
-2. **Inferencia Neuronal:** La llamada genera tokens de forma autoregresiva con `max_new_tokens=384`. En temperatura $0.0$, el proceso es puramente determinista (greedy decoding).
-3. **Verificación Lógica Todo-o-Nada:** La salida se pasa a los verificadores de `open_instruct.IFEvalG`. Cada restricción de la instancia debe evaluarse a `True`. Si alguna falla, la instancia recibe puntaje $0$ y la familia de la primera restricción incumplida se añade a `trazas` bajo la clave `violo`.
-4. **Persistencia en Caché:** Para evitar re-computaciones redundantes, las respuestas y sus calificaciones se almacenan bajo la clave `hashlib.md5(modelo | config_id | instancia_id | semilla)`.
+La búsqueda de coordenadas partió de la configuración de la primera entrega, fijó la temperatura en 0,0 y se detuvo por presupuesto. La variante de temperatura se analizó con tres temperaturas y 98.304 configuraciones teóricas. UCB1 se comparó con el reparto uniforme en el simulador. [Historial](resultados/f3-coordenadas/coordenadas/resultado.json) · [Cálculos](resultados/f4-teoria/calculos.json) · [E5](resultados/f6-complejidad/e5_resumen.csv) · [E6](resultados/f6-hmd/medidas.json)
 
-### 3.2. Algoritmo de Optimización Implementado
-El algoritmo empleado es **Ascenso por Coordenadas (Coordinate Ascent)**:
-- **Estado inicial:** $c_0 = (0, 0, 0, 0, 0)$ a $\tau = 0.0$.
-- **Exploración univariada:** Para cada componente $r \in \{\text{rol}, \text{estrategia}, \text{formato}, \text{estilo}, \text{cierre}\}$, se exploran sus alternativas $v \in \{0, \dots, 7\}$.
-- **Actualización:** Se adopta de forma voraz (greedy) cualquier candidato cuya precisión supere la mejor registrada.
-- **Condición de parada:** Una ronda completa sin mejoras (óptimo local) o límite de recursos de inferencia.
+## 4. Uso y salidas
 
----
+### Búsqueda Final
 
-## 4. Guía de Uso Paso a Paso
+Abre `notebooks/Busqueda_Final.ipynb` en Colab. Ejecuta las celdas de código 1 a 6 y autoriza montar Drive. Las horas de corridas secundarias vienen en cero para reconstruir el cierre en CPU. Las etapas reales opcionales requieren T4 y horas asignadas en la primera celda. Para reanudarlas, repite desde la primera celda con los mismos parámetros y la misma carpeta.
 
-### 4.1. Evaluación Oficial para el Docente (`Evaluacion_Inicial.ipynb`)
-1. Abra `Evaluacion_Inicial.ipynb` en Google Colab con entorno GPU T4.
-2. Ejecute todas las celdas en secuencia.
-3. El notebook:
-   - Carga `entrega.json` automáticamente.
-   - Detecta si existe un archivo de test privado (ej. `datos_privados.json`); si no, toma la partición de validación.
-   - Evalúa y presenta el porcentaje de precisión obtenido y el resumen de fallos.
+La carpeta `Mi unidad/Proyecto_Oraculo_G01/resultados/f5-final/` recibe `evidencias.zip`. Dentro, `evaluaciones.csv` registra configuraciones, tamaños de muestra y aciertos. `curva.csv` sigue la mejor precisión en el lote completo según las consultas acumuladas. `familias_por_opcion.csv` resume primeras familias de fallo y `descartes.csv` conserva motivos y mediciones. `seleccion.json` identifica la corrida y lleva una huella SHA-256. `validacion.json` conserva la medida visible. [ZIP archivado](resultados/f5-final/evidencias.zip)
 
-### 4.2. Reproducción de la Búsqueda (`Busqueda_Inicial.ipynb`)
-1. Abra `Busqueda_Inicial.ipynb`.
-2. Ejecute la celda 4 para visualizar la tabla con las 34 evaluaciones experimentales históricas.
-3. Ejecute la celda 5 para trazar la curva de progreso acumulado.
-4. Si dispone de GPU T4, puede continuar explorando nuevas configuraciones o invocar `oraculo.validar(config, n=30)`.
+### Evaluación Final
 
-### 4.3. Formato del Archivo `entrega.json`
-El archivo debe ubicarse en la raíz del repositorio y respetar estrictamente esta estructura:
+Abre `notebooks/Evaluacion_Final.ipynb` en Colab y ejecuta las tres celdas de código sin cambios. La primera trae la revisión fija y toma su `entrega.json`. La segunda instala dependencias de inferencia si encuentra el lote privado. La tercera evalúa ese lote o reconstruye en CPU la validación visible registrada. Para la prueba privada, el docente activa T4 y sube `datos_privados.json` a `/content/`. El archivo requiere al menos una instancia en el formato del curso y los identificadores deben ser únicos.
+
+Los resultados quedan en `/content/resultados/evaluacion-f5/`. Cada prueba privada usa una carpeta nueva dentro de `privada/<huella-del-lote>/` y guarda la entrega, la bitácora, las trazas y `resultado.json`. El notebook trabaja en `/content/` y la evaluación privada genera todas sus respuestas sin caché persistente. Descarga el resultado antes de cerrar la sesión de Colab.
+
+### Entrega y validación
+
 ```json
 {
- "grupo": "GP01",
- "config": {
-  "rol": 5,
-  "estrategia": 2,
-  "formato": 0,
-  "estilo": 6,
-  "cierre": 0,
-  "temperatura": 0.0
- },
- "semana": 3
+  "grupo": "GP01",
+  "semana": 11,
+  "config": {
+    "rol": 5,
+    "estrategia": 0,
+    "formato": 0,
+    "estilo": 1,
+    "cierre": 3,
+    "temperatura": 0.0
+  }
 }
 ```
 
----
+Es la mejor configuración encontrada, con 17/100 aciertos en búsqueda. Se congeló antes de la única validación visible del lote completo a través del Medidor. Los 14/87 aciertos miden el desempeño de la selección en el lote reservado, como un examen posterior a la preparación. Una garantía de óptimo global requeriría una demostración sobre el espacio completo. [Entrega](entrega.json) · [Selección](resultados/f5-final/seleccion.json) · [Validación](resultados/f5-final/validacion.json)
 
-## 5. Pruebas Básicas, Validación y Manejo de Errores
+## 5. Límites registrados
 
-### 5.1. Prueba de Corrección Básica (Smoke Test)
-Para validar que el entorno está correctamente configurado sin necesidad de gastar GPU, puede ejecutarse la siguiente prueba sintética en Python:
-```python
-import json
-from oraculo import armar, CATALOGO
+| PENDIENTE | Corrida |
+| --- | --- |
+| Reinicio aleatorio de coordenadas | `f3-coordenadas` |
+| Halving real | `f5-final` |
+| Backtracking real | `f5-final` |
+| Pico de VRAM de generación | `f5-final` |
+| Barrido opcional de tamaños de muestra en GPU | `f6-real-n` |
+| Evaluación privada a cargo del docente | `evaluacion-f5` |
 
-config = {"rol": 5, "estrategia": 2, "formato": 0, "estilo": 6, "cierre": 0, "temperatura": 0.0}
-instancia_test = {
-    "prompt": "Write a 50-word story about a robot.",
-    "restriccion": "length_constraints:number_of_words\tlanguage:response_language"
-}
-
-prompt_armado = armar(config, instancia_test)
-assert "You are a meticulous assistant" in prompt_armado
-assert "Write a 50-word story about a robot" in prompt_armado
-print("Prueba de armado de prompt: EXITOSA.")
-```
-
-### 5.2. Errores Conocidos y Medidas de Mitigación
-1. **`OutOfMemoryError` en GPU:**
-   - *Causa:* Lotes grandes con prompts de gran longitud pueden superar la VRAM de la T4.
-   - *Mitigación:* El módulo `oraculo.py` captura esta excepción en `_lote()` y conmuta automáticamente a decodificación individual de a un prompt por vez (`batch_size = 1`).
-2. **Incidencia `ERROR:absl:Unable to detect language for text ... due to No features in text`:**
-   - *Causa:* Formatos conflictivos (como viñetas o numeración obligatoria en textos muy cortos) provocan que el modelo devuelva salidas de 0 a 2 caracteres o sólo puntuación, rompiendo la extracción léxica de `langdetect`.
-   - *Mitigación:* Se descartan los formatos invasivos (formato 1 a 7), reteniendo `formato = 0` (salida limpia).
-3. **Reinicio Requerido de Entorno en Colab:**
-   - *Causa:* Conflicto de versiones entre librerías preinstaladas de Colab y los módulos de `transformers`/`bitsandbytes`.
-   - *Mitigación:* Es imperativo reiniciar la sesión de Colab tras correr la celda 1 de instalación.
-
----
-
-## 6. Supuestos y Componentes en Desarrollo
-- **Fase Actual:** Primera entrega completada (formalización, reducción NP, búsqueda inicial documentada con 34 evaluaciones, evaluación base y manual técnico).
-- **Alcance Pendiente (Segunda Fase):**
-  - Culminación de la exploración de la ranura de cierre (`cierre = 3` con inyección de `{restricciones}`).
-  - Ajuste fino y comparación con temperaturas no nulas ($\tau = 0.3$).
-  - Búsqueda informada con poda basada en trazas (Beam Search o Backtracking con poda guiado por familias de fallo).
-
+La calibración registró el tiempo de referencia por consulta y la VRAM al cargar el modelo. El costo por consulta puede variar con la longitud de salida y el agrupamiento de instancias. [Calibración](resultados/f5-final/calibracion.json) · [Informe](informe/informe.md)

@@ -1,5 +1,14 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — F9a. Documentación y verificación de la entrega
+
+- Commits `94a7d69` (evaluación privada sin caché persistente), `d29aa14` (notebook sin rutas de Drive), `8296a09` (verificador) y `ce7b314` (README y manual).
+- El verificador confirmó el esquema para GP01, semana 11, y cotejó la configuración del JSON raíz con la entrega archivada, la selección congelada, el informe en Markdown y Word y el JSON que carga Evaluación Final desde la revisión fijada. La evidencia reconstruida confirma 14/87 aciertos en validación visible. [Entrega](../entrega.json) · [Selección](../resultados/f5-final/seleccion.json) · [Validación](../resultados/f5-final/validacion.json)
+- La variante ya está implementada. Con tres temperaturas, el catálogo teórico tiene 98.304 configuraciones. Al ejecutar `T_halving` se reprodujeron 1.333.248 evaluaciones brutas y 743.424 consultas incrementales. `T_backtracking_peor` reprodujo 11.234.700 consultas con tres temperaturas. UCB1 está en `reparto.py` y el informe presenta su fórmula y el experimento de simulación E5. [Teoría](../src/oraculo_ada/teoria.py) · [Cálculos](../resultados/f4-teoria/calculos.json) · [Reparto](../src/oraculo_ada/algoritmos/reparto.py) · [Informe](../informe/informe.md)
+- `pytest -q` aprobó 84 pruebas en CPU en 43,60 s. `python scripts/verificar_entrega.py` pasó. Las pruebas ejercitaron el modo visible y, con un sustituto del oráculo, verificaron el inicio de dos evaluaciones privadas con bitácoras nuevas y caché persistente desactivado.
+- F9a requiere cero celdas de Colab. Para comprobar el notebook, ejecuta las celdas de código 1 a 3 de Evaluación Final en CPU. La salida vigente queda en `/content/resultados/evaluacion-f5/`. La sección 8 del informe todavía menciona la antigua opción de Drive. La instrucción de uso actual está en el notebook y el manual.
+- PENDIENTE (run `f3-coordenadas`) para el reinicio aleatorio. PENDIENTE (run `f5-final`) para halving real, backtracking real y pico de VRAM de generación. PENDIENTE (run `f6-real-n`) para el barrido de tamaños de muestra en GPU. PENDIENTE (run `evaluacion-f5`) para la evaluación privada del docente.
+
 ## 2026-12-06 — Revisión del cierre de F7
 
 Se revisó el informe de la etiqueta `fase-7` (`1121a87`). Las secciones 3 a 5 presentan las dos direcciones de cada reducción, el costo en consultas y los supuestos que delimitan las garantías. Las secciones 1, 2 y 6 a 9 cubren el planteamiento, la evidencia, la selección, la reproducibilidad y las discrepancias. Se revisaron las seis figuras en las páginas renderizadas del Word y se cotejaron las imágenes incrustadas con los originales. El calendario asigna el README y el manual técnico a F9. Para F7 corresponden **cero celdas de Colab**. Los datos pendientes se detallan en el cierre original.

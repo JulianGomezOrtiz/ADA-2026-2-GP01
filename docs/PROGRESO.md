@@ -1,5 +1,11 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — F9. Auditoría del análisis de fallos
+
+- La sección «Relación entre trazas y decisiones» presenta las comparaciones confirmadas por ranura y pasada. Se cotejaron los aciertos y el primer fallo registrado por instancia con la bitácora y las trazas de búsqueda incluidas en el ZIP. La configuración de la primera entrega obtuvo 10/100 (10 %). Los aciertos y las reglas de desempate determinaron las elecciones, y las trazas sirvieron para el análisis posterior. [Evidencias de F5](../resultados/f5-final/evidencias.zip) · [Selección](../resultados/f5-final/seleccion.json).
+- Commits del análisis `5d092d3` en el [informe](../informe/informe.md), `55a47b1` en la [sustentación](SUSTENTACION.md) y `d03d5f2` en el [DOCX](../informe/Informe_Final.docx). Se verificó el contenido de la tabla y se revisó su renderizado.
+- `pytest -q` aprobó 84 pruebas en CPU. `python scripts/verificar_entrega.py` confirmó los 14/87 de la validación archivada. El análisis se completó con los registros existentes. La evaluación privada sigue PENDIENTE (run `evaluacion-f5`).
+
 ## 2026-12-06 — F9. Guía de sustentación
 
 El commit `docs(f9): preparar la sustentación del Proyecto Oráculo` incorpora la [guía de ensayo](SUSTENTACION.md) y este registro. Incluye un guion de 18 minutos, la reducción en ambos sentidos, cuatro deducciones de costo, los resultados congelados y quince preguntas. La defensa distingue el contraste parcial de E6 de la garantía general de poda. Los pendientes conservan los identificadores de corrida del informe.

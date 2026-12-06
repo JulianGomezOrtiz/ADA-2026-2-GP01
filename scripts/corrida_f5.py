@@ -9,6 +9,7 @@ from pathlib import Path
 from random import Random
 import re
 import sys
+from tempfile import mkdtemp
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -236,16 +237,19 @@ def evaluar_entrega(entrega, directorios, resultados):
         instancias = cargar_datos(privado)
         if not instancias or len({i["id"] for i in instancias}) != len(instancias):
             raise ValueError("Los datos privados necesitan identificadores únicos y al menos una instancia")
-        carpeta = resultados / "privada" / sha256(privado.read_bytes()).hexdigest()[:16]
+        lote = resultados / "privada" / sha256(privado.read_bytes()).hexdigest()[:16]
+        lote.mkdir(parents=True, exist_ok=True)
+        carpeta = Path(mkdtemp(prefix="ejecucion-", dir=lote))
         fijar(carpeta / "entrega.json", datos_entrega)
         oraculo = Oraculo(cargar_modelo("qwen17b"), instancias, validacion=instancias,
-                          cache=str(carpeta / "cache_oraculo.json"), lote=8, registros=[INSTRUCTION_DICT])
+                          cache=None, lote=8, registros=[INSTRUCTION_DICT])
         medidor = Medidor(ValidacionCompleta(oraculo), len(instancias), carpeta / "bitacora.jsonl", semilla=SEMILLA)
         resultado = medidor.evaluar(config, oraculo.validacion)
         medida = dict(n=resultado.n, precision=resultado.precision, aciertos=resultado.n - len(resultado.trazas),
                       familias=dict(Counter(t["violo"] for t in resultado.trazas)))
         guardar(carpeta / "resultado.json", medida)
         print(f"Evaluación privada del docente: {privado.name}")
+        print(f"Resultados: {carpeta}")
         print(f"Familias registradas en las trazas: {medida['familias']}")
     print(f"{datos_entrega['grupo']} · semana {datos_entrega['semana']} · {config}")
     print(f"Precisión: {medida['aciertos']}/{medida['n']} ({medida['precision']:.2%})")

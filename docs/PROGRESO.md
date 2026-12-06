@@ -1,5 +1,11 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — F9. Guía de sustentación
+
+El commit `docs(f9): preparar la sustentación del Proyecto Oráculo` incorpora la [guía de ensayo](SUSTENTACION.md) y este registro. Incluye un guion de 18 minutos, la reducción en ambos sentidos, cuatro deducciones de costo, los resultados congelados y quince preguntas. La defensa distingue el contraste parcial de E6 de la garantía general de poda. Los pendientes conservan los identificadores de corrida del informe.
+
+En CPU, `pytest -q` aprobó 84 pruebas en 43,37 s. El verificador confirmó la entrega y la validación archivada de 14/87. La guía se ensaya sin ejecutar celdas de Colab.
+
 ## 2026-12-06 — F9a. Documentación y verificación de la entrega
 
 - Commits `94a7d69` (evaluación privada sin caché persistente), `d29aa14` (notebook sin rutas de Drive), `8296a09` (verificador) y `ce7b314` (README y manual).

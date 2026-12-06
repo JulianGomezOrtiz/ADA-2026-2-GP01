@@ -37,11 +37,11 @@ La bitácora es de solo añadir, como un registro de tiquetes. Al reanudar la b�
 | Método | Procedimiento y parada |
 | --- | --- |
 | Coordenadas | Ajusta una ranura a la vez como los controles de una consola. Filtra con 50 instancias y confirma hasta dos finalistas en las 100 de búsqueda, con la incumbente como referencia. Conserva la incumbente en empates al máximo. Se detiene al completar una pasada sin mejora, alcanzar el límite de pasadas por arranque o quedarse sin presupuesto. |
-| Halving | Funciona como una eliminatoria. Conserva la mitad superior redondeada hacia arriba y duplica el prefijo de muestra hasta el tope. Termina al medir una ronda con hasta dos candidatos, alcanzar el tope de muestra o faltar presupuesto para otra ronda. |
+| Halving | Funciona como una eliminatoria. Conserva la mitad superior redondeada hacia arriba y duplica el prefijo de muestra hasta el tope. En los modos base termina al medir una ronda con hasta dos candidatos, alcanzar el tope de muestra o faltar presupuesto para otra ronda. El modo guía se describe en la sección 6. |
 | Backtracking | Recorre prefijos como los niveles de un índice. Puede omitir ramas cuya cota no supera a la incumbente. Termina al agotar las ramas visitables o el presupuesto. La garantía del recorrido con poda requiere una cota válida. E6 registró reparaciones por instancia al extender prefijos en el oráculo real. |
 | Uniforme y UCB1 | Reparten turnos de muestreo. El uniforme asigna el mismo número a cada candidato. UCB1 da un turno inicial a cada candidato y elige los restantes por media observada más un término de exploración hasta llegar al tope o agotar las instancias. Ambos requieren presupuesto para medir inicialmente todo el pool. |
 
-La búsqueda de coordenadas partió de la configuración de la primera entrega, fijó la temperatura en 0,0 y se detuvo por presupuesto. La variante de temperatura se analizó con tres temperaturas y 98.304 configuraciones teóricas. UCB1 se comparó con el reparto uniforme en el simulador. [Historial](resultados/f3-coordenadas/coordenadas/resultado.json) · [Cálculos](resultados/f4-teoria/calculos.json) · [E5](resultados/f6-complejidad/e5_resumen.csv) · [E6](resultados/f6-hmd/medidas.json)
+La búsqueda de coordenadas partió de la configuración de la primera entrega, fijó la temperatura en 0,0 y se detuvo por presupuesto. [Historial](resultados/f3-coordenadas/coordenadas/resultado.json) · [E6](resultados/f6-hmd/medidas.json)
 
 ## 4. Uso y salidas
 
@@ -88,3 +88,24 @@ Es la mejor configuración encontrada, con 17/100 aciertos en búsqueda. Se cong
 | Evaluación privada a cargo del docente | PENDIENTE (run `evaluacion-f5`) |
 
 La calibración registró el tiempo de referencia por consulta y la VRAM al cargar el modelo. El costo por consulta puede variar con la longitud de salida y el agrupamiento de instancias. [Calibración](resultados/f5-final/calibracion.json) · [Informe](informe/informe.md)
+
+## 6. Módulos y formatos de segunda entrega
+
+| Módulo o punto de entrada | Contrato nuevo |
+| --- | --- |
+| `src/oraculo_ada/algoritmos/halving.py`, `buscar` | `modo="guia"` usa `n0`, `n`, `factor=2` y el catálogo de `Espacio`. Ejecuta el piso del logaritmo en base dos del tamaño inicial del pool. Tras llenar el lote, mantiene el prefijo en las rondas restantes. Ordena primero por aciertos descendentes y después por índice ascendente. |
+| `src/oraculo_ada/teoria.py`, `T_halving` | `modo="guia"` reproduce el costo bruto con las rondas y el tope anteriores. `buscar` registra `costo_bruto`, `costo_incremental` y `consultas_nuevas`. El costo incremental teórico por ronda supone un lote anidado. El cargo efectivo sale del Medidor y puede reutilizar consultas previas. |
+| `src/oraculo_ada/algoritmos/recocido.py`, `buscar` | Recibe `n0`, `I`, `tau0`, `alfa` e `inicial` opcional. Propone un cambio de ranura, compara en el mismo prefijo y guarda la primera visita con el mejor puntaje. Reserva saldo para confirmarla sobre el lote completo. |
+| `src/oraculo_ada/algoritmos/comun.py`, `Sesion.evaluar` y `src/oraculo_ada/medidor.py`, `Medidor.evaluar` | El parámetro `margen` conserva consultas disponibles antes de reservar una evaluación de prefijo. El recocido lo usa como un saldo apartado para la confirmación final. |
+| `scripts/controles.py`, `main` | Selecciona `halving`, `halving-temperatura` o `recocido`. Sin selector ejecuta los tres. `--semilla` fija el simulador, el orden del lote y las consultas. Guarda el JSON en la carpeta indicada por `--salida`. |
+| `scripts/exp_recocido.py`, `main` | Ajusta parámetros con un grupo de semillas y evalúa con un grupo disjunto. Cada pareja comparte simulador, lote, orden, configuración inicial y presupuesto. `--reanudar` coteja el diseño y recupera las parejas ya escritas. |
+| `scripts/exp_s3_reparto.py`, `barrer` y `scripts/exp_reparto.py`, `replicar` | Reutilizan el protocolo E5. Fijan pool y lote para cada semilla y dan el mismo presupuesto a ambos métodos. El barrido acepta al menos cuatro presupuestos distintos, múltiplos del tamaño del pool y dentro de su capacidad. Así ambos métodos gastan exactamente el mismo B. |
+
+### Evidencia y reanudación
+
+- `resultados/segunda-entrega/controles.json` guarda la semilla y la lista `controles`. En halving incluye esperado, obtenido, observado en el historial, cálculo teórico, consultas únicas, tiempo de pared y traza de candidatos, tamaño del prefijo y bruto por ronda. En recocido incluye la tabla provisional y las trazas de ambas búsquedas. La del recocido anota `tau`, `delta`, `probabilidad`, `sorteo` y `aceptada` por propuesta, además de la evaluación de confirmación. Una ejecución individual reemplaza el JSON del directorio elegido.
+- `resultados/segunda-entrega/comparacion_s2.json` guarda `diseno`, `ajuste`, `piloto`, `parejas` y `resumen`. Cada pareja distingue precisión confirmada y esperada, consultas, tiempo y brecha frente al óptimo esperado enumerado. El resumen incluye la diferencia recocido menos coordenadas y su intervalo bootstrap emparejado.
+- `resultados/segunda-entrega/s3_parcial/` guarda `campana.json` con semilla, presupuestos y dimensiones, `parcial.csv` con filas por semilla, B y modo, y `bitacoras/` para recuperar consultas confirmadas. La publicación de un bloque del CSV exige completar ambos métodos para todos los presupuestos de la repetición. Para reanudar, conserva la carpeta y los parámetros y usa `--reanudar`. `--repeticiones` es el total objetivo e incluye las ya guardadas. El resultado del barrido queda PENDIENTE (run s3).
+- El contraste de tiempos contra $T(n)$ por tamaño para las piezas nuevas queda PENDIENTE (run s5).
+
+Para la etapa individual, consulta los puntos de edición y las comprobaciones en [Cambios rápidos](docs/CAMBIOS_RAPIDOS.md). Los comandos de ejecución están en el [README](README.md).

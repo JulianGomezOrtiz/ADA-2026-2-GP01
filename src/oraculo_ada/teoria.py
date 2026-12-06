@@ -25,12 +25,21 @@ def T_halving(C0, n0, n, modo):
 
     Bruto cobra cada prefijo completo. Incremental cobra solo extensiones
     con bitácora inicialmente vacía, prefijos anidados y semilla fija.
+    Guía cobra cada prefijo completo durante ⌊log₂ C0⌋ rondas.
     """
     candidatos, muestra, n = map(index, (C0, n0, n))
     if candidatos < 1 or not 1 <= muestra <= n:
         raise ValueError("Se requiere C0 ≥ 1 y 1 ≤ n0 ≤ n")
-    if modo not in ("bruto", "incremental"):
+    if modo not in ("bruto", "incremental", "guia"):
         raise ValueError("Modo de costo desconocido")
+
+    if modo == "guia":
+        costo = 0
+        for _ in range(candidatos.bit_length() - 1):
+            costo += candidatos * muestra
+            candidatos = (candidatos + 1) // 2
+            muestra = min(2 * muestra, n)
+        return costo
 
     costo = anterior = 0
     while True:

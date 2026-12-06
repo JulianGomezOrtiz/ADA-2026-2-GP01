@@ -1,6 +1,7 @@
 """Pruebas de integración del registro, el presupuesto y la reanudación de F5."""
 
 import csv
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -38,10 +39,46 @@ def test_la_entrega_se_reconstruye_sin_gpu_y_detecta_una_seleccion_alterada(tmp_
 
     comando = [sys.executable, str(RAIZ / "scripts" / "verificar_entrega.py"), str(tmp_path)]
     subprocess.run(comando, check=True, capture_output=True)
+    entrega = tmp_path / "entrega.json"
+    original = entrega.read_text(encoding="utf-8")
+    datos = json.loads(original)
+    datos["semana"] = float(datos["semana"])
+    entrega.write_text(json.dumps(datos), encoding="utf-8")
+    invalida = subprocess.run(comando, capture_output=True)
+    assert invalida.returncode != 0
+    assert b"semana entera 11" in invalida.stderr
+    entrega.write_text(original, encoding="utf-8")
     seleccion = tmp_path / "seleccion.json"
     seleccion.write_text(seleccion.read_text(encoding="utf-8").replace('"rol": 5', '"rol": 0'), encoding="utf-8")
     with pytest.raises(ValueError, match="huella"):
         reconstruir_validacion(tmp_path, tmp_path / "origen", busqueda, visible)
+
+
+def test_evaluacion_privada_inicia_una_bitacora_nueva_sin_cache(tmp_path, monkeypatch):
+    (tmp_path / "datos_privados.json").write_text("[]", encoding="utf-8")
+    instancias = [{"id": "privada"}]
+    llamadas = []
+
+    class Oraculo:
+        def __init__(self, modelo, datos, *, validacion, cache, **opciones):
+            assert cache is None
+            self.validacion = validacion
+
+        def validar(self, config, n, semilla):
+            llamadas.append(config)
+            return SimpleNamespace(n=1, precision=1.0, trazas=[])
+
+    monkeypatch.setitem(sys.modules, "ayudas", SimpleNamespace(cargar_modelo=lambda _: None,
+                                                             cargar_datos=lambda _: instancias))
+    monkeypatch.setitem(sys.modules, "ifbench.instructions_registry", SimpleNamespace(INSTRUCTION_DICT={}))
+    monkeypatch.setitem(sys.modules, "oraculo", SimpleNamespace(Oraculo=Oraculo))
+    entrega = RAIZ / "entrega.json"
+    resultados = tmp_path / "resultados"
+    for _ in range(2):
+        corrida.evaluar_entrega(entrega, [tmp_path], resultados)
+    assert llamadas == [leer(entrega)["config"]] * 2
+    assert len(list(resultados.glob("privada/*/ejecucion-*/resultado.json"))) == 2
+    assert not list(resultados.rglob("cache_oraculo.json"))
 
 
 def test_halving_reanuda_reservas_y_respeta_el_total_con_un_oraculo_sintetico(tmp_path, monkeypatch):

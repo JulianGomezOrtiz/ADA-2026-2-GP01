@@ -78,13 +78,13 @@ Es la mejor configuración encontrada, con 17/100 aciertos en búsqueda. Se cong
 
 ## 5. Límites registrados
 
-| PENDIENTE | Corrida |
+| Medición | Estado |
 | --- | --- |
-| Reinicio aleatorio de coordenadas | `f3-coordenadas` |
-| Halving real | `f5-final` |
-| Backtracking real | `f5-final` |
-| Pico de VRAM de generación | `f5-final` |
-| Barrido opcional de tamaños de muestra en GPU | `f6-real-n` |
-| Evaluación privada a cargo del docente | `evaluacion-f5` |
+| Reinicio aleatorio de coordenadas | PENDIENTE (run `f3-coordenadas`) |
+| Halving real | PENDIENTE (run `f5-final`) |
+| Backtracking real | PENDIENTE (run `f5-final`) |
+| Pico de VRAM de generación | PENDIENTE (run `f5-final`) |
+| Barrido opcional de tamaños de muestra en GPU | PENDIENTE (run `f6-real-n`) |
+| Evaluación privada a cargo del docente | PENDIENTE (run `evaluacion-f5`) |
 
 La calibración registró el tiempo de referencia por consulta y la VRAM al cargar el modelo. El costo por consulta puede variar con la longitud de salida y el agrupamiento de instancias. [Calibración](resultados/f5-final/calibracion.json) · [Informe](informe/informe.md)

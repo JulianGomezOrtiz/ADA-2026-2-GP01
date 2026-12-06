@@ -25,11 +25,11 @@ python scripts/verificar_entrega.py
 
 `src/oraculo_ada/` reúne el espacio, el Medidor, el simulador, los algoritmos y las fórmulas de costo. `scripts/` conecta los notebooks con el oráculo del curso, reconstruye los reportes y verifica la entrega. `resultados/` conserva las campañas. [Manual técnico](MANUAL_TECNICO.md) · [Informe](informe/informe.md)
 
-| PENDIENTE | Corrida |
+| Medición | Estado |
 | --- | --- |
-| Reinicio aleatorio de coordenadas | `f3-coordenadas` |
-| Halving real, backtracking real y pico de VRAM de generación | `f5-final` |
-| Barrido opcional de tamaños de muestra en GPU | `f6-real-n` |
-| Evaluación privada a cargo del docente | `evaluacion-f5` |
+| Reinicio aleatorio de coordenadas | PENDIENTE (run `f3-coordenadas`) |
+| Halving real, backtracking real y pico de VRAM de generación | PENDIENTE (run `f5-final`) |
+| Barrido opcional de tamaños de muestra en GPU | PENDIENTE (run `f6-real-n`) |
+| Evaluación privada a cargo del docente | PENDIENTE (run `evaluacion-f5`) |
 
 La variante de temperatura amplía el catálogo en los cálculos teóricos. UCB1 se ejecutó en el simulador. [Cálculos](resultados/f4-teoria/calculos.json) · [Experimento de reparto](resultados/f6-complejidad/e5_resumen.csv)

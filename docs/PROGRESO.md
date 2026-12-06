@@ -1,5 +1,13 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — Cierre de la validación experimental
+
+- En `ajustes-finales`, desde `main`, el ajuste afín de E1 reutilizó las medianas archivadas y obtuvo $R^2=0{,}99749$. El ajuste proporcional quedó disponible. [Ajuste afín](../resultados/f6-complejidad/e1_ajuste_afin.csv) · [Figura](../informe/figuras/e1.png).
+- Para reproducir E1 y E1b en CPU desde la raíz, ejecutar `python scripts/exp_escala_exacta.py e1` y `python scripts/exp_escala_exacta.py e1b --semilla 20261205`. E1b usó $k=4$, $m=5$ y una bitácora temporal compacta. Los conteos coincidieron con las fórmulas en las 30 corridas. Las series acumularon 54,06 s en fuerza bruta y 70,33 s en árbol completo. [Réplicas](../resultados/f6-complejidad/e1b.csv) · [Ajustes](../resultados/f6-complejidad/e1b_ajuste.csv) · [Figura](../informe/figuras/e1b.png).
+- E5 conservó 50 réplicas por condición. El piloto cronometró `scripts/exp_reparto.py::replicar` para las tres primeras semillas de la campaña, con los presupuestos y la bitácora originales y una carpeta temporal común. La proyección de 51,4 minutos excedió el límite de 15 minutos. PENDIENTE (run `f6-e5-200`). [Piloto](../resultados/f6-complejidad/e5_piloto.csv) · [Resumen](../resultados/f6-complejidad/e5_resumen.csv).
+- Commits del script y los experimentos `08a2dca`, `f9a743b`, `b3c1beb`, `2c54e19`, `2f40bfe`, `30d2754` y `85bac3d`. Commits del [informe](../informe/informe.md) `8706473`, la [sustentación](SUSTENTACION.md) `1eec621` y el [DOCX](../informe/Informe_Final.docx) `4a71ee7`. Se verificaron las siete figuras y se revisó visualmente el DOCX con Aspose.Words en dos tramos solapados.
+- `pytest -q` aprobó 84 pruebas en CPU y `python scripts/verificar_entrega.py` confirmó los 14/87 archivados. El cierre de estos ajustes no requiere celdas de Colab.
+
 ## 2026-12-06 — F9. Publicación de la entrega final
 
 - Se publicaron `proyecto-final` y `main` en el fork `JulianGomezOrtiz/ADA-2026-2-GP01` mediante fast-forward. La etiqueta anotada `entrega-final` identifica el commit de entrega `dd020db`. Esta entrada registra el cierre después de verificar ese commit.

@@ -1,5 +1,13 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — S1. Controles de eliminación sucesiva y temperatura
+
+- Se creó `segunda-entrega` desde `main` y se confirmó que `main` y `origin/main` apuntaban a `edd9987` tras `git fetch origin`. Se versionó la guía y se excluyó el plan local. [Guía de segunda entrega](fuentes/Guia_Segunda_Entrega_ADAG_2026B_Resumen.md).
+- El modo `guia` ejecuta $\lfloor\log_2 C_0\rfloor$ rondas y conserva el tope de muestra en las rondas restantes. El Medidor reserva consultas únicas en una bitácora en memoria para el control sintético. La guía de cálculo distingue las consultas únicas de las evaluaciones brutas. [Derivación](../informe/derivaciones/05-halving-guia.md).
+- `python scripts/controles.py` ejecutó ambos casos en CPU con semilla `20261205`, $n_0=1$ y $n=100$. Con 32.768 candidatos se midieron 280.376 evaluaciones brutas y 140.288 consultas únicas en 8,04 s. Con 98.304 candidatos y temperaturas `0.0`, `0.3` y `0.7` se midieron 841.428 brutas y 420.864 únicas en 23,83 s. El JSON incluye la traza de cada ronda. [Resultados](../resultados/segunda-entrega/controles.json).
+- `pytest -q` aprobó 96 pruebas en CPU en 50,65 s. `python scripts/verificar_entrega.py` confirmó los 14/87 archivados de la primera entrega. La etiqueta local `fase-s1` marca este cierre. La segunda entrega se publica al cerrar S7.
+- Commits `912e250` (plan local), `0100f87` (guía), `c50d3e3` (teoría), `07cf14f` (halving), `16b483f` (Medidor), `04f31fe` y `2700f29` (pruebas), `0c74936` (derivación), `15e5523` (script), `3312059` (evidencia) y `docs(s1): registrar el cierre de los controles` (este registro).
+
 ## 2026-12-06 — Cierre de la validación experimental
 
 - En `ajustes-finales`, desde `main`, el ajuste afín de E1 reutilizó las medianas archivadas y obtuvo $R^2=0{,}99749$. El ajuste proporcional quedó disponible. [Ajuste afín](../resultados/f6-complejidad/e1_ajuste_afin.csv) · [Figura](../informe/figuras/e1.png).

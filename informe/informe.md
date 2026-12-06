@@ -113,13 +113,30 @@ Al añadir $O$ sobre la solución greedy completa $S_m$, el aumento de cada $o_i
 
 ## 6. Validación experimental
 
-El simulador funciona como un túnel de viento. Permite variar el tamaño del lote y el acoplamiento $\gamma$ sin usar la GPU. En E1 y E2, el tiempo de pared en CPU incluye preparación, escritura de trazas y bitácora. Se ajusta $cT$ a las medianas de tiempo para contrastar la forma de crecimiento. Las pendientes log-log son descriptivas del intervalo medido. E3 a E5 usan 50 réplicas por condición. E6 contrasta un supuesto del exacto en el modelo real. [Réplicas E1](../resultados/f6-complejidad/e1.csv) · [E2](../resultados/f6-complejidad/e2.csv) · [E3](../resultados/f6-complejidad/e3.csv) · [E4](../resultados/f6-complejidad/e4.csv) · [E5](../resultados/f6-complejidad/e5.csv).
+El simulador funciona como un túnel de viento. Permite variar el tamaño del lote y el acoplamiento $\gamma$ sin usar la GPU. En E1 y E2, el tiempo de pared en CPU incluye la preparación interna de la búsqueda y la escritura de trazas y bitácora. E1 conserva el ajuste proporcional $cT(n)$ y añade el ajuste afín $a+bT(n)$ a las mismas medianas. E1b contrasta los dos recorridos exactos con una bitácora temporal compacta. Las pendientes log-log describen el intervalo medido. E3 a E5 usan 50 réplicas por condición. E6 contrasta un supuesto del exacto en el modelo real. [Réplicas E1](../resultados/f6-complejidad/e1.csv) · [E2](../resultados/f6-complejidad/e2.csv) · [E3](../resultados/f6-complejidad/e3.csv) · [E4](../resultados/f6-complejidad/e4.csv) · [E5](../resultados/f6-complejidad/e5.csv).
 
 ### E1 Escalamiento con el lote
 
-Con cuatro candidatos de halving, se usaron cinco tamaños de lote entre 100 y 10.000. Las consultas incrementales coincidieron con las predichas y pasaron de 300 a 30.000. El ajuste de tiempo dio $R^2=0{,}788$ y pendiente log-log 0,375. El conteo es lineal en ese diseño y el tiempo en CPU crece más lento dentro del rango medido. El tiempo fijo y el costo variable por consulta impiden extrapolar ese ajuste directamente a GPU. PENDIENTE (run `f6-real-n`) para el barrido opcional en GPU. [Ajuste](../resultados/f6-complejidad/e1_ajuste.csv).
+Con cuatro candidatos de halving, se usaron cinco tamaños de lote entre 100 y 10.000. Las consultas incrementales coincidieron con las predichas y pasaron de 300 a 30.000. El ajuste proporcional de tiempo dio $R^2=0{,}788$ y la pendiente log-log observada fue 0,375. Al ajustar por mínimos cuadrados $t=a+bT(n)$ a las mismas medianas se obtuvo $a=0{,}18082$ s, $b=2{,}80453\times10^{-5}$ s por consulta y $R^2=0{,}99749$.
+
+Como $T(n)$ es proporcional a $n$ en este diseño, la pendiente log-log local del modelo afín es $bT(n)/(a+bT(n))$. El intercepto positivo hace que la pendiente sea pequeña mientras domina el costo fijo y que se acerque a uno cuando domina el costo variable. Es como pagar un cargo de apertura más un precio por unidad. Esto explica que una pendiente observada de 0,375 sea compatible con el conteo lineal. El intercepto estima el costo fijo conjunto de la ejecución y el ajuste corresponde a CPU. PENDIENTE (run `f6-real-n`) para el barrido opcional en GPU. [Ajuste proporcional](../resultados/f6-complejidad/e1_ajuste.csv) · [Ajuste afín](../resultados/f6-complejidad/e1_ajuste_afin.csv).
 
 ![E1 Tiempo de pared al variar n](figuras/e1.png){width=95%}
+
+### E1b Escalamiento de los recorridos exactos
+
+En CPU se usaron $k=4$, $m=5$, temperatura fija y lotes de 100, 300, 1.000, 3.000 y 10.000 instancias sintéticas. Se hicieron tres repeticiones por tamaño con semilla fija 20261205. Las series acumularon 54,06 s de búsqueda en fuerza bruta y 70,33 s en árbol completo, dentro de cinco minutos por serie. La fuerza bruta midió las 1.024 hojas y verificó $T(n)=|C|n=1\,024n$. Ramificación y poda con la poda desactivada midió la raíz, los prefijos y las hojas, y verificó $T(n)=n(k^{m+1}-1)/(k-1)=1\,365n$. En las 30 corridas, las consultas medidas coincidieron con las predichas y cada pareja de recorridos alcanzó el mismo máximo de aciertos en su lote y semilla. El árbol completo paga por los niveles intermedios, como al inspeccionar cada pasillo además de cada puerta.
+
+El cronómetro de pared cubrió desde la entrada al recorrido hasta su retorno. Incluyó enumerar y ordenar nodos según el algoritmo, evaluar en el simulador vectorizado, contar fallos, actualizar la mejor hoja y reservar y confirmar cada evaluación en una bitácora temporal local con sincronización a disco. La bitácora compacta registra configuración, semilla, tamaño del lote y, al confirmar, aciertos. Así se limita el efecto de serializar trazas individuales para millones de consultas. Quedaron fuera del cronómetro la creación del simulador y del lote, el precálculo de umbrales aleatorios por instancia, el cotejo con el simulador original y la eliminación de las bitácoras. El cotejo comprobó la precisión y el primer fallo por instancia para una raíz, un prefijo y dos hojas en cada tamaño de lote. Los tiempos corresponden a este protocolo de CPU.
+
+| Recorrido exacto | $a$ (s) | $b$ (s por consulta) | $R^2$ |
+| --- | ---: | ---: | ---: |
+| Fuerza bruta | 1,44420 | $7{,}03492\times10^{-7}$ | 0,99881 |
+| Árbol completo | 1,93693 | $6{,}77382\times10^{-7}$ | 0,99921 |
+
+Los ajustes afines sobre las medianas son coherentes con el crecimiento lineal en $n$ de los dos conteos a catálogo fijo. Al llegar a 10.000 instancias, las medianas fueron 8,70 s para 10.240.000 consultas de fuerza bruta y 11,23 s para 13.650.000 consultas del árbol completo. [Réplicas](../resultados/f6-complejidad/e1b.csv) · [Ajustes](../resultados/f6-complejidad/e1b_ajuste.csv).
+
+![E1b Tiempo de fuerza bruta y del árbol completo al variar n](figuras/e1b.png){width=95%}
 
 ### E2 Escalamiento con el catálogo
 
@@ -141,7 +158,9 @@ Al terminar coordenadas se comparó su precisión esperada con la de cada vecino
 
 ### E5 Reparto a igual presupuesto
 
-Por semilla, ambas políticas compartieron pool, instancias, orden inicial y presupuesto. Se midió la brecha en precisión esperada frente al óptimo enumerado del catálogo, conservando además una referencia al mejor candidato del pool. Con $B=256$, la brecha media fue 0,10244 para uniforme y 0,09904 para UCB1. El intervalo bootstrap del 95 % para la diferencia emparejada incluyó el cero en todos los presupuestos ensayados. La ventaja media observada para UCB1 a ese presupuesto sigue siendo incierta según el intervalo. [Réplicas](../resultados/f6-complejidad/e5.csv) · [Resumen](../resultados/f6-complejidad/e5_resumen.csv).
+Por semilla, ambas políticas compartieron pool, instancias, orden inicial y presupuesto. Se midió la brecha en precisión esperada frente al óptimo enumerado del catálogo y se conservó la referencia al mejor candidato del pool. Se mantuvieron las 50 réplicas por condición. El piloto en CPU cronometró tres semillas completas con la misma bitácora y proyectó unos 51,4 minutos para 200 semillas, frente al límite de 15 minutos. PENDIENTE (run `f6-e5-200`).
+
+Con $B=256$, la brecha media fue 0,10244 para uniforme y 0,09904 para UCB1. La diferencia emparejada media UCB1 menos uniforme fue $-0{,}00341$, con intervalo bootstrap del 95 % de $[-0{,}00872;\,0{,}00017]$. El intervalo incluyó el cero en todos los presupuestos ensayados, así que los datos dejan abierta la ventaja de UCB1 a igual presupuesto. [Piloto](../resultados/f6-complejidad/e5_piloto.csv) · [Réplicas](../resultados/f6-complejidad/e5.csv) · [Resumen](../resultados/f6-complejidad/e5_resumen.csv).
 
 ![E5 Arrepentimiento simple de ambos repartos frente al presupuesto](figuras/e5.png){width=95%}
 

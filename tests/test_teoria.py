@@ -65,6 +65,17 @@ def test_halving_con_redondeo_y_tope(campaña, C0, n0, n, modo):
     assert resultado.consultas == incremental
 
 
+@pytest.mark.parametrize("C0,n0,n,esperado", [
+    (1, 1, 100, 0),
+    (3, 1, 100, 3),
+    (7, 1, 1, 11),
+    (32768, 1, 100, 280376),
+    (98304, 1, 100, 841428),
+])
+def test_T_halving_guia(C0, n0, n, esperado):
+    assert teoria.T_halving(C0, n0, n, "guia") == esperado
+
+
 @pytest.mark.parametrize("k,m,n0,n", [(1, 3, 50, 56), (2, 2, 50, 57),
                                      (2, 5, 51, 51), (3, 3, 52, 52)])
 def test_coordenadas_primera_pasada(campaña, k, m, n0, n):

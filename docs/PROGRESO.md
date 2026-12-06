@@ -1,5 +1,13 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — S6. Informe y preparación de la sustentación
+
+- El informe declara eliminación sucesiva con temperatura del LLM, coordenadas con recocido simulado y reparto uniforme con UCB1. Cada pieza incluye entrada, deducción de $T(n)$, garantía o contraejemplo y estado de la medición. Se conservaron la formalización, las reducciones y backtracking como referencia exacta. Se regeneró el Word y se revisaron las nueve páginas renderizadas con Aspose.Words. [Informe](../informe/informe.md) · [Word](../informe/Informe_Final.docx).
+- Los controles reproducen 280.376 y 841.428 evaluaciones brutas. El Medidor contabiliza 140.288 y 420.864 consultas únicas. El contraejemplo provisional dejó a coordenadas en 1 y llevó al recocido al óptimo de la tabla, 3. La comparación S2 arrojó −0,110 pp para recocido menos coordenadas con IC del 95 % [−1,266; 1,022] pp, sin ventaja estadísticamente significativa. [Controles](../resultados/segunda-entrega/controles.json) · [Comparación S2](../resultados/segunda-entrega/comparacion_s2.json).
+- La verificación en CPU pasó con 100 pruebas en 39,00 s. `scripts/controles.py` pasó los tres controles con salida temporal y `scripts/verificar_entrega.py` cotejó la entrega archivada. No se requieren celdas de Colab para S6.
+- Quedan PENDIENTE (run s3) para la comparación ampliada de UCB1 y uniforme y PENDIENTE (run s5) para el tiempo por tamaño de las piezas nuevas.
+- Commits `84e9c6f` (informe), `c4ce316` (Word), `4040f90` (README), `a6a4edd` (manual), `7db577f` (sustentación), `9a48fab` (cambios rápidos) y `docs(s6): registrar el cierre de la fase` (este registro). La etiqueta local de cierre es `fase-s6`.
+
 ## 2026-12-06 — S3a. Preparación del barrido de reparto
 
 - El barrido reutiliza E5 con ocho candidatos, 50 instancias sintéticas y presupuestos de 16, 32, 64, 128 y 256 consultas. En cada repetición, uniforme y UCB1 reciben el mismo pool, lote y semilla, como dos equipos que parten de la misma lista de ejercicios. Cada B es múltiplo del tamaño del pool y cabe en el lote de todos los candidatos, así ambas políticas consumen B al comparar sus resultados.

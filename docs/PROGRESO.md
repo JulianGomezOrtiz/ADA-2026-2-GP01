@@ -1,5 +1,11 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — F9. Publicación de la entrega final
+
+- Se publicaron `proyecto-final` y `main` en el fork `JulianGomezOrtiz/ADA-2026-2-GP01` mediante fast-forward. La etiqueta anotada `entrega-final` identifica el commit de entrega `dd020db`. Esta entrada registra el cierre después de verificar ese commit.
+- La verificación comprobó los seis archivos requeridos en el índice de Git. En un clon limpio de `main`, `pytest -q` aprobó 84 pruebas y `python scripts/verificar_entrega.py` confirmó la validación visible archivada de 14/87.
+- El escaneo de secretos de la entrega dio cero coincidencias en los archivos versionados y en el historial de `proyecto-final`. `git check-ignore -v .venv-f0/pyvenv.cfg` señaló la regla `*` de `.venv-f0/.gitignore:2`, y el entorno local quedó fuera de la publicación. La evaluación privada sigue PENDIENTE (run `evaluacion-f5`).
+
 ## 2026-12-06 — F9. Auditoría del análisis de fallos
 
 - La sección «Relación entre trazas y decisiones» presenta las comparaciones confirmadas por ranura y pasada. Se cotejaron los aciertos y el primer fallo registrado por instancia con la bitácora y las trazas de búsqueda incluidas en el ZIP. La configuración de la primera entrega obtuvo 10/100 (10 %). Los aciertos y las reglas de desempate determinaron las elecciones, y las trazas sirvieron para el análisis posterior. [Evidencias de F5](../resultados/f5-final/evidencias.zip) · [Selección](../resultados/f5-final/seleccion.json).

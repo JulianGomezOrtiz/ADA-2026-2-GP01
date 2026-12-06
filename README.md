@@ -1,16 +1,14 @@
 # Proyecto Oráculo · GP01
 
-- **Curso:** Análisis y Diseño de Algoritmos, Universidad de Caldas (2026-B)
-- **Subproyecto:** ADAG1 · **Integrante:** Julián Gómez Ortiz
-- **Entrega:** semana 11 · **Rama:** `proyecto-final` · [Repositorio](https://github.com/JulianGomezOrtiz/ADA-2026-2-GP01/tree/proyecto-final)
+Universidad de Caldas · Análisis y Diseño de Algoritmos 2026-B
 
-El proyecto ajusta cinco ranuras del prompt de Qwen3-1.7B para maximizar la proporción de respuestas que cumplen todas las restricciones. El Medidor lleva un registro de tiquetes y aplica el tope de consultas. Cada consulta corresponde a una generación para un triple único de configuración, instancia y semilla.
+Julián Gómez Ortiz · Segunda entrega · Rama `segunda-entrega`
 
-La mejor configuración encontrada tiene rol 5, estrategia 0, formato 0, estilo 1, cierre 3 y temperatura 0,0. Obtuvo 17/100 aciertos en búsqueda y, una vez congelada, 14/87 en validación visible. El resultado corresponde a una exploración bajo presupuesto. [Entrega](entrega.json) · [Selección](resultados/f5-final/seleccion.json) · [Validación](resultados/f5-final/validacion.json)
+El proyecto busca una configuración de prompt para Qwen3-1.7B bajo un tope de generaciones. Para la segunda entrega, la eliminación sucesiva varía la temperatura del LLM, la búsqueda por coordenadas se compara con recocido simulado y el reparto uniforme con UCB1. Backtracking sirve de referencia exacta. [Informe](informe/informe.md) · [Manual técnico](MANUAL_TECNICO.md) · [Sustentación](docs/SUSTENTACION.md) · [Cambios para la etapa individual](docs/CAMBIOS_RAPIDOS.md).
 
-## Entorno y uso
+## Entorno y verificación
 
-Desde la raíz del repositorio, con Python y Git, instala las dependencias de desarrollo y ejecuta las comprobaciones en CPU.
+Desde la raíz del repositorio, usa Git y Python 3.11 o posterior. La verificación local de S6 se ejecutó con Python 3.13.17. Las dependencias de CPU están en `requirements-dev.txt` e incluyen NumPy, SciPy, pandas, Matplotlib, pytest, nbformat y jsonschema.
 
 ```sh
 python -m pip install -r requirements-dev.txt
@@ -18,18 +16,39 @@ pytest -q
 python scripts/verificar_entrega.py
 ```
 
-- **Búsqueda final.** Ejecuta las celdas de código 1 a 6 en Colab y autoriza montar Drive. Con las horas secundarias en cero reconstruye la evidencia y ejecuta el reparto sintético en CPU. Guarda el ZIP en `Mi unidad/Proyecto_Oraculo_G01/resultados/f5-final/evidencias.zip`. [Búsqueda Final en Colab](https://colab.research.google.com/github/JulianGomezOrtiz/ADA-2026-2-GP01/blob/proyecto-final/notebooks/Busqueda_Final.ipynb)
-- **Evaluación final.** Ejecuta las celdas de código 1 a 3 en Colab sin editar parámetros. En CPU recupera la validación visible archivada. Para la evaluación privada, el docente activa T4 y sube `datos_privados.json` a `/content/` antes de ejecutar. Los resultados quedan en `/content/resultados/evaluacion-f5/`. [Evaluación Final en Colab](https://colab.research.google.com/github/JulianGomezOrtiz/ADA-2026-2-GP01/blob/proyecto-final/notebooks/Evaluacion_Final.ipynb)
+El verificador coteja `entrega.json`, la configuración congelada en el informe, el notebook y el registro archivado de validación.
 
-## Arquitectura y límites
+## Controles en CPU
 
-`src/oraculo_ada/` reúne el espacio, el Medidor, el simulador, los algoritmos y las fórmulas de costo. `scripts/` conecta los notebooks con el oráculo del curso, reconstruye los reportes y verifica la entrega. `resultados/` conserva las campañas. [Manual técnico](MANUAL_TECNICO.md) · [Informe](informe/informe.md)
+Cada comando usa la semilla `20261205` salvo que se indique otra mediante `--semilla`. Los controles escriben `controles.json` con el resultado, tiempo de pared y traza. Se recomienda indicar una carpeta nueva con `--salida` durante la sustentación. Una ejecución individual en la carpeta archivada sustituye el JSON por el resultado de ese control.
 
-| Medición | Estado |
-| --- | --- |
-| Reinicio aleatorio de coordenadas | PENDIENTE (run `f3-coordenadas`) |
-| Halving real, backtracking real y pico de VRAM de generación | PENDIENTE (run `f5-final`) |
-| Barrido opcional de tamaños de muestra en GPU | PENDIENTE (run `f6-real-n`) |
-| Evaluación privada a cargo del docente | PENDIENTE (run `evaluacion-f5`) |
+| Control | Comando | Resultado archivado |
+| --- | --- | --- |
+| Todos | `python scripts/controles.py --salida resultados/verificacion-s6` | Tres controles en OK |
+| Eliminación sucesiva con temperatura fija | `python scripts/controles.py halving --salida resultados/verificacion-s6/halving` | 280.376 evaluaciones brutas |
+| Eliminación sucesiva con tres temperaturas | `python scripts/controles.py halving-temperatura --salida resultados/verificacion-s6/halving-temperatura` | 841.428 evaluaciones brutas |
+| Contraejemplo de coordenadas y recocido | `python scripts/controles.py recocido --salida resultados/verificacion-s6/recocido` | Coordenadas queda en 1 y recocido alcanza 3 |
 
-La variante de temperatura amplía el catálogo en los cálculos teóricos. UCB1 se ejecutó en el simulador. [Cálculos](resultados/f4-teoria/calculos.json) · [Experimento de reparto](resultados/f6-complejidad/e5_resumen.csv)
+El control guía cobra el prefijo completo por ronda. El Medidor lleva por separado los triples nuevos de configuración, instancia y semilla. [Controles archivados](resultados/segunda-entrega/controles.json).
+
+## Experimentos en CPU
+
+| Experimento | Comando desde la raíz | Evidencia o salida |
+| --- | --- | --- |
+| S2 · Coordenadas y recocido | `python scripts/exp_recocido.py --reanudar` | [comparacion_s2.json](resultados/segunda-entrega/comparacion_s2.json) |
+| S3 · Uniforme y UCB1 | `python scripts/exp_s3_reparto.py --repeticiones 100 --presupuestos 16 32 64 128 256 --semilla 20261205 --salida resultados/segunda-entrega/s3_parcial --reanudar` | `campana.json`, `parcial.csv` y bitácoras. PENDIENTE (run s3) |
+| S5 · Tiempos por tamaño de las piezas nuevas | PENDIENTE (run s5) | Barrido en al menos cinco tamaños por pieza |
+| E1 · Escala en el tamaño del lote | `python scripts/exp_escala.py e1 --semilla 20261205` y `python scripts/exp_escala_exacta.py e1 --semilla 20261205` | [e1.csv](resultados/f6-complejidad/e1.csv) y ajustes |
+| E1b · Fuerza bruta y árbol completo | `python scripts/exp_escala_exacta.py e1b --semilla 20261205` | [e1b.csv](resultados/f6-complejidad/e1b.csv) y ajustes |
+| E2 · Escala en el catálogo | `python scripts/exp_escala.py e2 --semilla 20261205` | [e2.csv](resultados/f6-complejidad/e2.csv) y ajustes |
+| E3 · Poda | `python scripts/exp_poda.py --semilla 20261205` | [e3.csv](resultados/f6-complejidad/e3.csv) y resumen |
+| E4 · Óptimos locales | `python scripts/exp_locales.py --semilla 20261205` | [e4.csv](resultados/f6-complejidad/e4.csv) y resumen |
+| E5 · Reparto en la campaña original | `python scripts/exp_reparto.py --semilla 20261205` | [e5.csv](resultados/f6-complejidad/e5.csv) y resumen |
+| E6 · Contraste de monotonía archivado | `python scripts/exp_hmd.py --semilla 20261205 --presupuesto 1500` | Recupera [medidas.json](resultados/f6-hmd/medidas.json) y regenera los CSV y la figura. [Celda para una corrida nueva en Colab](notebooks/E6_Colab.py). |
+
+S2 guarda las semillas de ajuste `20262000` a `20262007`, de evaluación `20263000` a `20263099` y de bootstrap `20264000` en su JSON. Para repetir S2 desde cero, ejecuta `python scripts/exp_recocido.py --salida resultados/repeticion-s2`. Si se interrumpe, repite con `--reanudar` y la misma salida. S3 continúa desde el último bloque completo del CSV y recupera las consultas confirmadas con la misma semilla, presupuestos y carpeta.
+
+## Solución base en Colab
+
+- **Búsqueda final.** Ejecuta las celdas de código 1 a 6 y autoriza montar Drive. Con las horas secundarias en cero, reconstruye la evidencia y ejecuta el reparto sintético en CPU. El ZIP queda en `Mi unidad/Proyecto_Oraculo_G01/resultados/f5-final/evidencias.zip`. [Búsqueda Final en Colab](https://colab.research.google.com/github/JulianGomezOrtiz/ADA-2026-2-GP01/blob/proyecto-final/notebooks/Busqueda_Final.ipynb).
+- **Evaluación final.** Ejecuta las celdas de código 1 a 3 sin editar parámetros. En CPU recupera la validación visible archivada. Para evaluar el lote privado, el docente activa T4 y sube `datos_privados.json` a `/content/`. La salida queda en `/content/resultados/evaluacion-f5/`. [Evaluación Final en Colab](https://colab.research.google.com/github/JulianGomezOrtiz/ADA-2026-2-GP01/blob/proyecto-final/notebooks/Evaluacion_Final.ipynb).

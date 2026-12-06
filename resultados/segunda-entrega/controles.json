@@ -15,7 +15,7 @@
       "observado_en_historial": 280376,
       "teorico": 280376,
       "estado": "OK",
-      "segundos": 8.03672540000025,
+      "segundos": 7.5041307000001325,
       "consultas_unicas": 140288,
       "mejor_config": {
         "rol": 0,
@@ -285,7 +285,7 @@
       "observado_en_historial": 841428,
       "teorico": 841428,
       "estado": "OK",
-      "segundos": 23.825513200000387,
+      "segundos": 24.894870799999808,
       "consultas_unicas": 420864,
       "mejor_config": {
         "rol": 0,
@@ -554,6 +554,977 @@
           "incremental": 0
         }
       ]
+    },
+    {
+      "control": "recocido",
+      "provisional": true,
+      "semilla": 20261205,
+      "B": 240,
+      "n": 60,
+      "tabla": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "filas": [
+        "A1",
+        "A2"
+      ],
+      "columnas": [
+        "B1",
+        "B2"
+      ],
+      "estado_inicial": [
+        "A1",
+        "B1"
+      ],
+      "esperado": "1 / 3",
+      "obtenido": "1 / 3",
+      "estado": "OK",
+      "segundos": 0.007853000000068278,
+      "traza": {
+        "coordenadas": {
+          "estado_final": [
+            "A1",
+            "B1"
+          ],
+          "utilidad": 1,
+          "segundos": 0.004274400000213063,
+          "consultas_unicas": 180,
+          "parametros": {
+            "n0": 60,
+            "I": 2,
+            "orden": [
+              "rol",
+              "estrategia"
+            ]
+          },
+          "traza": [
+            {
+              "reinicio": 0,
+              "pasada": 1,
+              "ranura": "rol",
+              "incumbente": 0,
+              "elegida": 0,
+              "filtrados": [
+                {
+                  "etapa": "filtro",
+                  "reinicio": 0,
+                  "pasada": 1,
+                  "ranura": "rol",
+                  "config": {
+                    "rol": 0,
+                    "estrategia": 0,
+                    "formato": 0,
+                    "estilo": 0,
+                    "cierre": 0,
+                    "temperatura": 0.0
+                  },
+                  "n": 60,
+                  "aciertos": 20,
+                  "precision": 0.3333333333333333,
+                  "familias": {
+                    "tabla": 40
+                  }
+                },
+                {
+                  "etapa": "filtro",
+                  "reinicio": 0,
+                  "pasada": 1,
+                  "ranura": "rol",
+                  "config": {
+                    "rol": 1,
+                    "estrategia": 0,
+                    "formato": 0,
+                    "estilo": 0,
+                    "cierre": 0,
+                    "temperatura": 0.0
+                  },
+                  "n": 60,
+                  "aciertos": 0,
+                  "precision": 0.0,
+                  "familias": {
+                    "tabla": 60
+                  }
+                }
+              ],
+              "comparadas": [
+                {
+                  "etapa": "confirmación",
+                  "reinicio": 0,
+                  "pasada": 1,
+                  "ranura": "rol",
+                  "config": {
+                    "rol": 0,
+                    "estrategia": 0,
+                    "formato": 0,
+                    "estilo": 0,
+                    "cierre": 0,
+                    "temperatura": 0.0
+                  },
+                  "n": 60,
+                  "aciertos": 20,
+                  "precision": 0.3333333333333333,
+                  "familias": {
+                    "tabla": 40
+                  }
+                },
+                {
+                  "etapa": "confirmación",
+                  "reinicio": 0,
+                  "pasada": 1,
+                  "ranura": "rol",
+                  "config": {
+                    "rol": 1,
+                    "estrategia": 0,
+                    "formato": 0,
+                    "estilo": 0,
+                    "cierre": 0,
+                    "temperatura": 0.0
+                  },
+                  "n": 60,
+                  "aciertos": 0,
+                  "precision": 0.0,
+                  "familias": {
+                    "tabla": 60
+                  }
+                }
+              ],
+              "familias": {
+                "tabla": {
+                  "0": 40,
+                  "1": 60
+                }
+              },
+              "descartes": {
+                "1": "menos aciertos en el lote completo"
+              }
+            },
+            {
+              "reinicio": 0,
+              "pasada": 1,
+              "ranura": "estrategia",
+              "incumbente": 0,
+              "elegida": 0,
+              "filtrados": [
+                {
+                  "etapa": "filtro",
+                  "reinicio": 0,
+                  "pasada": 1,
+                  "ranura": "estrategia",
+                  "config": {
+                    "rol": 0,
+                    "estrategia": 0,
+                    "formato": 0,
+                    "estilo": 0,
+                    "cierre": 0,
+                    "temperatura": 0.0
+                  },
+                  "n": 60,
+                  "aciertos": 20,
+                  "precision": 0.3333333333333333,
+                  "familias": {
+                    "tabla": 40
+                  }
+                },
+                {
+                  "etapa": "filtro",
+                  "reinicio": 0,
+                  "pasada": 1,
+                  "ranura": "estrategia",
+                  "config": {
+                    "rol": 0,
+                    "estrategia": 1,
+                    "formato": 0,
+                    "estilo": 0,
+                    "cierre": 0,
+                    "temperatura": 0.0
+                  },
+                  "n": 60,
+                  "aciertos": 0,
+                  "precision": 0.0,
+                  "familias": {
+                    "tabla": 60
+                  }
+                }
+              ],
+              "comparadas": [
+                {
+                  "etapa": "confirmación",
+                  "reinicio": 0,
+                  "pasada": 1,
+                  "ranura": "estrategia",
+                  "config": {
+                    "rol": 0,
+                    "estrategia": 0,
+                    "formato": 0,
+                    "estilo": 0,
+                    "cierre": 0,
+                    "temperatura": 0.0
+                  },
+                  "n": 60,
+                  "aciertos": 20,
+                  "precision": 0.3333333333333333,
+                  "familias": {
+                    "tabla": 40
+                  }
+                },
+                {
+                  "etapa": "confirmación",
+                  "reinicio": 0,
+                  "pasada": 1,
+                  "ranura": "estrategia",
+                  "config": {
+                    "rol": 0,
+                    "estrategia": 1,
+                    "formato": 0,
+                    "estilo": 0,
+                    "cierre": 0,
+                    "temperatura": 0.0
+                  },
+                  "n": 60,
+                  "aciertos": 0,
+                  "precision": 0.0,
+                  "familias": {
+                    "tabla": 60
+                  }
+                }
+              ],
+              "familias": {
+                "tabla": {
+                  "0": 40,
+                  "1": 60
+                }
+              },
+              "descartes": {
+                "1": "menos aciertos en el lote completo"
+              }
+            }
+          ],
+          "evaluaciones": [
+            {
+              "reinicio": 0,
+              "etapa": "inicial",
+              "config": {
+                "rol": 0,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 20,
+              "precision": 0.3333333333333333,
+              "familias": {
+                "tabla": 40
+              }
+            },
+            {
+              "etapa": "filtro",
+              "reinicio": 0,
+              "pasada": 1,
+              "ranura": "rol",
+              "config": {
+                "rol": 0,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 20,
+              "precision": 0.3333333333333333,
+              "familias": {
+                "tabla": 40
+              }
+            },
+            {
+              "etapa": "filtro",
+              "reinicio": 0,
+              "pasada": 1,
+              "ranura": "rol",
+              "config": {
+                "rol": 1,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 0,
+              "precision": 0.0,
+              "familias": {
+                "tabla": 60
+              }
+            },
+            {
+              "etapa": "confirmación",
+              "reinicio": 0,
+              "pasada": 1,
+              "ranura": "rol",
+              "config": {
+                "rol": 0,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 20,
+              "precision": 0.3333333333333333,
+              "familias": {
+                "tabla": 40
+              }
+            },
+            {
+              "etapa": "confirmación",
+              "reinicio": 0,
+              "pasada": 1,
+              "ranura": "rol",
+              "config": {
+                "rol": 1,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 0,
+              "precision": 0.0,
+              "familias": {
+                "tabla": 60
+              }
+            },
+            {
+              "etapa": "filtro",
+              "reinicio": 0,
+              "pasada": 1,
+              "ranura": "estrategia",
+              "config": {
+                "rol": 0,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 20,
+              "precision": 0.3333333333333333,
+              "familias": {
+                "tabla": 40
+              }
+            },
+            {
+              "etapa": "filtro",
+              "reinicio": 0,
+              "pasada": 1,
+              "ranura": "estrategia",
+              "config": {
+                "rol": 0,
+                "estrategia": 1,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 0,
+              "precision": 0.0,
+              "familias": {
+                "tabla": 60
+              }
+            },
+            {
+              "etapa": "confirmación",
+              "reinicio": 0,
+              "pasada": 1,
+              "ranura": "estrategia",
+              "config": {
+                "rol": 0,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 20,
+              "precision": 0.3333333333333333,
+              "familias": {
+                "tabla": 40
+              }
+            },
+            {
+              "etapa": "confirmación",
+              "reinicio": 0,
+              "pasada": 1,
+              "ranura": "estrategia",
+              "config": {
+                "rol": 0,
+                "estrategia": 1,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 0,
+              "precision": 0.0,
+              "familias": {
+                "tabla": 60
+              }
+            }
+          ]
+        },
+        "recocido": {
+          "estado_final": [
+            "A2",
+            "B2"
+          ],
+          "utilidad": 3,
+          "segundos": 0.0035508999999365187,
+          "consultas_unicas": 240,
+          "parametros": {
+            "n0": 60,
+            "I": 12,
+            "tau0": 1.0,
+            "alfa": 0.95
+          },
+          "traza": [
+            {
+              "iteracion": 1,
+              "tau": 1.0,
+              "desde": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "ranura": "rol",
+              "delta": -0.3333333333333333,
+              "probabilidad": 0.7165313105737893,
+              "sorteo": 0.13461165214795623,
+              "aceptada": true
+            },
+            {
+              "iteracion": 2,
+              "tau": 0.95,
+              "desde": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "ranura": "rol",
+              "delta": 0.3333333333333333,
+              "probabilidad": 1.0,
+              "sorteo": null,
+              "aceptada": true
+            },
+            {
+              "iteracion": 3,
+              "tau": 0.9025,
+              "desde": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "ranura": "rol",
+              "delta": -0.3333333333333333,
+              "probabilidad": 0.691187315094108,
+              "sorteo": 0.4371785790625691,
+              "aceptada": true
+            },
+            {
+              "iteracion": 4,
+              "tau": 0.8573749999999999,
+              "desde": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "ranura": "estrategia",
+              "delta": 1.0,
+              "probabilidad": 1.0,
+              "sorteo": null,
+              "aceptada": true
+            },
+            {
+              "iteracion": 5,
+              "tau": 0.8145062499999999,
+              "desde": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "ranura": "rol",
+              "delta": -1.0,
+              "probabilidad": 0.29295459051457295,
+              "sorteo": 0.688466917465218,
+              "aceptada": false
+            },
+            {
+              "iteracion": 6,
+              "tau": 0.7737809374999999,
+              "desde": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "ranura": "rol",
+              "delta": -1.0,
+              "probabilidad": 0.27462316369244805,
+              "sorteo": 0.19028894677633557,
+              "aceptada": true
+            },
+            {
+              "iteracion": 7,
+              "tau": 0.7350918906249998,
+              "desde": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "ranura": "rol",
+              "delta": 1.0,
+              "probabilidad": 1.0,
+              "sorteo": null,
+              "aceptada": true
+            },
+            {
+              "iteracion": 8,
+              "tau": 0.6983372960937497,
+              "desde": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "ranura": "estrategia",
+              "delta": -1.0,
+              "probabilidad": 0.23883728350921735,
+              "sorteo": 0.20553515568387193,
+              "aceptada": true
+            },
+            {
+              "iteracion": 9,
+              "tau": 0.6634204312890623,
+              "desde": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "ranura": "rol",
+              "delta": 0.3333333333333333,
+              "probabilidad": 1.0,
+              "sorteo": null,
+              "aceptada": true
+            },
+            {
+              "iteracion": 10,
+              "tau": 0.6302494097246091,
+              "desde": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "ranura": "estrategia",
+              "delta": -0.3333333333333333,
+              "probabilidad": 0.5892580079399838,
+              "sorteo": 0.3183349466834794,
+              "aceptada": true
+            },
+            {
+              "iteracion": 11,
+              "tau": 0.5987369392383786,
+              "desde": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "ranura": "rol",
+              "delta": 1.0,
+              "probabilidad": 1.0,
+              "sorteo": null,
+              "aceptada": true
+            },
+            {
+              "iteracion": 12,
+              "tau": 0.5688000922764596,
+              "desde": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "vecino": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "ranura": "rol",
+              "delta": -1.0,
+              "probabilidad": 0.17237431514825358,
+              "sorteo": 0.6247392112696231,
+              "aceptada": false
+            }
+          ],
+          "evaluaciones": [
+            {
+              "etapa": "inicial",
+              "config": {
+                "rol": 0,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 20,
+              "precision": 0.3333333333333333,
+              "familias": {
+                "tabla": 40
+              }
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 1,
+              "config": {
+                "rol": 1,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 0,
+              "precision": 0.0,
+              "familias": {
+                "tabla": 60
+              }
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 2,
+              "config": {
+                "rol": 0,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 20,
+              "precision": 0.3333333333333333,
+              "familias": {
+                "tabla": 40
+              }
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 3,
+              "config": {
+                "rol": 1,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 0,
+              "precision": 0.0,
+              "familias": {
+                "tabla": 60
+              }
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 4,
+              "config": {
+                "rol": 1,
+                "estrategia": 1,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 60,
+              "precision": 1.0,
+              "familias": {}
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 5,
+              "config": {
+                "rol": 0,
+                "estrategia": 1,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 0,
+              "precision": 0.0,
+              "familias": {
+                "tabla": 60
+              }
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 6,
+              "config": {
+                "rol": 0,
+                "estrategia": 1,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 0,
+              "precision": 0.0,
+              "familias": {
+                "tabla": 60
+              }
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 7,
+              "config": {
+                "rol": 1,
+                "estrategia": 1,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 60,
+              "precision": 1.0,
+              "familias": {}
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 8,
+              "config": {
+                "rol": 1,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 0,
+              "precision": 0.0,
+              "familias": {
+                "tabla": 60
+              }
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 9,
+              "config": {
+                "rol": 0,
+                "estrategia": 0,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 20,
+              "precision": 0.3333333333333333,
+              "familias": {
+                "tabla": 40
+              }
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 10,
+              "config": {
+                "rol": 0,
+                "estrategia": 1,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 0,
+              "precision": 0.0,
+              "familias": {
+                "tabla": 60
+              }
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 11,
+              "config": {
+                "rol": 1,
+                "estrategia": 1,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 60,
+              "precision": 1.0,
+              "familias": {}
+            },
+            {
+              "etapa": "vecino",
+              "iteracion": 12,
+              "config": {
+                "rol": 0,
+                "estrategia": 1,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 0,
+              "precision": 0.0,
+              "familias": {
+                "tabla": 60
+              }
+            },
+            {
+              "etapa": "confirmación",
+              "config": {
+                "rol": 1,
+                "estrategia": 1,
+                "formato": 0,
+                "estilo": 0,
+                "cierre": 0,
+                "temperatura": 0.0
+              },
+              "n": 60,
+              "aciertos": 60,
+              "precision": 1.0,
+              "familias": {}
+            }
+          ]
+        }
+      }
     }
   ]
 }

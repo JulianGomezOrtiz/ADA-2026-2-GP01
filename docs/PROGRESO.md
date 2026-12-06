@@ -1,5 +1,18 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — S3a. Preparación del barrido de reparto
+
+- El barrido reutiliza E5 con ocho candidatos, 50 instancias sintéticas y presupuestos de 16, 32, 64, 128 y 256 consultas. En cada repetición, uniforme y UCB1 reciben el mismo pool, lote y semilla, como dos equipos que parten de la misma lista de ejercicios. Cada B es múltiplo del tamaño del pool y cabe en el lote de todos los candidatos, así ambas políticas consumen B al comparar sus resultados.
+- El piloto en CPU guardó las tres primeras repeticiones con semillas `20261205` a `20261207` en 15,46 s, 15,60 s y 15,20 s. La media de 15,42 s proyecta 25,70 min para 100 repeticiones y 24,93 min para las 97 pendientes. Se conservaron los cinco valores de B y el tamaño del pool porque la proyección quedó por debajo de 30 min. El tiempo por repetición incluye las bitácoras. [CSV local del piloto](../resultados/segunda-entrega/s3_parcial/parcial.csv).
+- `parcial.csv` se publica al completar ambos métodos para todos los B de una repetición. Las bitácoras recuperan consultas confirmadas si el corte ocurre dentro de una repetición. La carpeta está excluida localmente con `.git/info/exclude`. El piloto reanudado con objetivo de tres dejó el CSV idéntico.
+- `pytest -q` aprobó 100 pruebas en 53,65 s. Commits `7779b78` (escenario E5), `281f7a7` (barrido), `d8eebbd` (pruebas) y `docs(s3): registrar el piloto y la reanudación` (este registro). PENDIENTE (run `s3_parcial`), completar el barrido y analizar las curvas e intervalos de S3. Esta preparación se ejecuta en CPU local.
+
+Desde la raíz, ejecutar en una terminal PowerShell aparte. Si se interrumpe, repetir el mismo comando con la misma salida, semilla y presupuestos. `--repeticiones 100` incluye las ya guardadas.
+
+```powershell
+& .\.venv-f0\Scripts\python.exe .\scripts\exp_s3_reparto.py --repeticiones 100 --presupuestos 16 32 64 128 256 --semilla 20261205 --salida .\resultados\segunda-entrega\s3_parcial --reanudar
+```
+
 ## 2026-12-06 — S2. Recocido simulado frente a coordenadas
 
 - El recocido propone cambios de una ranura y el Medidor conserva saldo para confirmar la mejor visita sobre el lote completo. Se dedujo $T(n)\le\min(B,n+In_0)$ y se contrastó con las consultas observadas. La garantía de Hajek (1988) queda marcada «por verificar». [Derivación](../informe/derivaciones/06-recocido.md).

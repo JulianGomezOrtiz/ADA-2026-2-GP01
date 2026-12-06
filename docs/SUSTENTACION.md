@@ -64,6 +64,27 @@ Escribir primero las unidades. $T(n)$ cuenta consultas nuevas para un lote de $n
 
 En orden **rol, estrategia, formato, estilo, cierre**, el arranque fue **(5, 2, 0, 6, 0)** y obtuvo **10/100**. A temperatura **0,0**, la mejor configuración encontrada fue **(5, 0, 0, 1, 3)**, con **17/100 (17 %)**. Esos aciertos orientaron la búsqueda. Después de congelar la selección se hizo una única validación visible, con **14/87 (16,09 %)**. Como en un examen posterior al entrenamiento, el segundo lote mide la decisión que ya se tomó. El presupuesto interrumpió la exploración y ninguna de las dos precisiones certifica optimalidad global. [Campaña](../resultados/f3-coordenadas/campana.json) · [Historial](../resultados/f3-coordenadas/coordenadas/resultado.json) · [Selección](../resultados/f5-final/seleccion.json) · [Validación](../resultados/f5-final/validacion.json)
 
+## Relación entre trazas y decisiones
+
+Cada fila compara opciones en las mismas 100 instancias de búsqueda, con semilla 1 y las demás ranuras fijas en el estado de esa pasada. Cada celda indica el índice de opción, los aciertos y todas las etiquetas de fallo empatadas en la frecuencia máxima. Para reconstruir el conteo, se unen los resultados de `bitacora.jsonl` con `trazas.jsonl` por identificador de evaluación y se recuperan los lotes parciales del mismo par configuración–semilla. La configuración inicial, que corresponde a la primera entrega, obtuvo **10/100 (10 %)**. [Bitácora, trazas e historial archivados](../resultados/f5-final/evidencias.zip) · [Selección congelada](../resultados/f5-final/seleccion.json).
+
+| Pasada | Ranura | Elegida · aciertos · fallos dominantes | Descartada · aciertos · fallos dominantes |
+| ---: | --- | --- | --- |
+| 1 | Rol | 5 · 10 · `last_word:last_word_sent` (7) | 1 · 10 · `last_word:last_word_sent` (7) |
+| 1 | Estrategia | 1 · 11 · `copy:copy` (6), `last_word:last_word_sent` (6) | 2 · 10 · `last_word:last_word_sent` (7) |
+| 1 | Estrategia | 1 · 11 · `copy:copy` (6), `last_word:last_word_sent` (6) | 5 · 9 · `copy:copy` (6), `last_word:last_word_sent` (6) |
+| 1 | Formato | 0 · 11 · `copy:copy` (6), `last_word:last_word_sent` (6) | 6 · 11 · `copy:copy` (6), `last_word:last_word_sent` (6) |
+| 1 | Estilo | 1 · 13 · `copy:copy` (6) | 0 · 13 · `copy:copy` (6), `last_word:last_word_sent` (6) |
+| 1 | Estilo | 1 · 13 · `copy:copy` (6) | 6 · 11 · `copy:copy` (6), `last_word:last_word_sent` (6) |
+| 1 | Cierre | 3 · 16 · `last_word:last_word_sent` (7) | 0 · 13 · `copy:copy` (6) |
+| 2 | Rol | 5 · 16 · `last_word:last_word_sent` (7) | 4 · 13 · `last_word:last_word_sent` (7) |
+| 2 | Estrategia | 0 · 17 · `last_word:last_word_sent` (8) | 1 · 16 · `last_word:last_word_sent` (7) |
+| 2 | Formato | 0 · 17 · `last_word:last_word_sent` (8) | 6 · 10 · `last_word:last_word_sent` (8) |
+
+El número de aciertos decidió el filtro y las comparaciones en el lote completo. En la primera pasada se conservó la incumbente en los empates de rol y formato. En el empate de estilo prevaleció el orden del filtro entre las finalistas. El filtro de estilo de la segunda pasada se interrumpió antes de confirmar alternativas y la temperatura quedó fija durante la búsqueda, así que no hubo un descarte confirmado para esos casos.
+
+Las trazas sirvieron como diagnóstico posterior del primer incumplimiento observable, sin intervenir en el puntaje ni en el desempate. Funcionan como el primer indicador que se enciende en un tablero: una respuesta puede incumplir otras reglas después de la primera detectada. En formato, durante la segunda pasada, ambas opciones registraron 8 fallos de `last_word:last_word_sent`. Al emparejar las instancias, la opción elegida acertó 10 casos que la descartada falló y falló 3 que la descartada acertó. Ese saldo explica la diferencia de 7 aciertos. La etiqueta dominante por sí sola no explica esa diferencia ni establece su causa.
+
 ## Lo que no hicimos y cómo defenderlo
 
 | Tema | Respuesta oral |

@@ -16,12 +16,14 @@ from oraculo_ada.sintetico import OraculoSintetico
 
 PRESUPUESTOS = (16, 32, 64, 128, 256)
 MODOS = ("uniforme", "ucb1")
+TAMANO_POOL = 8
+N_INSTANCIAS = 50
 
 
 def replicar(semilla, carpeta, presupuestos=PRESUPUESTOS):
-    oraculo = OraculoSintetico(5, 2, 50, gamma=0.15, semilla=semilla)
+    oraculo = OraculoSintetico(5, 2, N_INSTANCIAS, gamma=0.15, semilla=semilla)
     espacio = Espacio((2,) * 5)
-    pool = espacio.muestra(8, Random(semilla))
+    pool = espacio.muestra(TAMANO_POOL, Random(semilla))
     optimo_pool = max(map(oraculo.precision_exacta, pool))
     optimo_global = oraculo.optimo_exacto()[1]
     filas = []

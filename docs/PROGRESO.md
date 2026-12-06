@@ -1,5 +1,13 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — S2. Recocido simulado frente a coordenadas
+
+- El recocido propone cambios de una ranura y el Medidor conserva saldo para confirmar la mejor visita sobre el lote completo. Se dedujo $T(n)\le\min(B,n+In_0)$ y se contrastó con las consultas observadas. La garantía de Hajek (1988) queda marcada «por verificar». [Derivación](../informe/derivaciones/06-recocido.md).
+- En el perfil sintético real con $B=3.736$ y $\gamma=0{,}15$, el ajuste usó las semillas `20262000` a `20262007`. Los parámetros elegidos fueron `tau0=0.02`, `alfa=0.90`, `I=120` y `n0=50`. Las 100 parejas finales usaron `20263000` a `20263099`. El recocido obtuvo una precisión esperada media del 20,750 %, una brecha de 13,147 pp y 3.650,0 consultas de media. Coordenadas obtuvo 20,859 %, 13,037 pp y 3.475,5 consultas. La diferencia recocido menos coordenadas fue −0,110 pp, con IC bootstrap del 95 % de [−1,266, 1,022] pp. [Comparación](../resultados/segunda-entrega/comparacion_s2.json).
+- `pytest -q` aprobó 98 pruebas en 50,26 s. `python scripts/controles.py` obtuvo 280.376 y 841.428 evaluaciones brutas para los controles de S1. En el contraejemplo provisional, coordenadas quedó en $(A_1,B_1)$ con utilidad 1 y el recocido alcanzó el óptimo $(A_2,B_2)$ con utilidad 3. Los tres controles quedaron en OK. `python scripts/verificar_entrega.py` corroboró los 14/87 archivados. [Resultados, tiempos y trazas](../resultados/segunda-entrega/controles.json).
+- Para reproducir la comparación en CPU, ejecutar `python scripts/exp_recocido.py` desde la raíz. Con `--reanudar`, el JSON completo se recuperó sin cambios. S2 se cierra con la etiqueta local `fase-s2` y se ejecuta en CPU. La tabla exacta del contraejemplo queda pendiente de cotejo con el PDF completo y la medición por tamaños corresponde a S5.
+- Commits `9fe27c8` (Medidor), `27d1959` (sesión), `cd05a8d` (recocido), `96a3abb` (pruebas), `00a7f67` (control local), `d65692a` (comparación), `b134856` (derivación), `90a4595` y `b151026` (evidencias), y `docs(s2): registrar el cierre del recocido` (este registro).
+
 ## 2026-12-06 — S1. Controles de eliminación sucesiva y temperatura
 
 - Se creó `segunda-entrega` desde `main` y se confirmó que `main` y `origin/main` apuntaban a `edd9987` tras `git fetch origin`. Se versionó la guía y se excluyó el plan local. [Guía de segunda entrega](fuentes/Guia_Segunda_Entrega_ADAG_2026B_Resumen.md).

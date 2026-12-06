@@ -11,6 +11,7 @@ from math import isclose
 from operator import index
 import os
 from pathlib import Path
+from threading import RLock
 from time import perf_counter
 from uuid import uuid4
 
@@ -97,6 +98,8 @@ class Medidor:
     Cada campaña usa una carpeta propia. La ruta indicada es la bitácora y
     las trazas se guardan a su lado en ``trazas.jsonl``. Los identificadores de
     instancia deben ser estables y únicos dentro de la campaña.
+    Una ruta ``None`` conserva las reservas y los resultados en memoria para
+    controles sintéticos de una sola ejecución.
     """
 
     def __init__(self, oraculo, B, ruta_bitacora, semilla=1):
@@ -105,20 +108,34 @@ class Medidor:
             raise ValueError("El presupuesto debe ser no negativo")
         self.semilla = index(semilla)
         self._oraculo = oraculo
-        self._ruta = Path(ruta_bitacora)
+        self._ruta = Path(ruta_bitacora) if ruta_bitacora is not None else None
+        if self._ruta is None:
+            self._bloqueo_memoria = RLock()
+            self._historial = []
+            self._reservadas = set()
+            self._resultados = {}
+            return
+
         self._ruta.parent.mkdir(parents=True, exist_ok=True)
         self._ruta_trazas = self._ruta.with_name("trazas.jsonl")
         if self._ruta == self._ruta_trazas:
             raise ValueError("La bitácora y el archivo de trazas deben ser distintos")
         self._ruta_bloqueo = self._ruta.with_suffix(self._ruta.suffix + ".lock")
         self._bytes_bitacora = None
-        with _bloquear(self._ruta_bloqueo):
+        with self._bloquear_campana():
             self._sincronizar()
+
+    def _bloquear_campana(self):
+        if self._ruta is None:
+            return self._bloqueo_memoria
+        return _bloquear(self._ruta_bloqueo)
 
     def _tamano_bitacora(self):
         return self._ruta.stat().st_size if self._ruta.exists() else 0
 
     def _sincronizar(self):
+        if self._ruta is None:
+            return
         tamano = self._tamano_bitacora()
         if tamano == self._bytes_bitacora:
             return
@@ -152,13 +169,15 @@ class Medidor:
         self._historial.append(registro)
 
     def _registrar(self, registro, trazas):
-        _anexar(self._ruta, (registro,))
+        if self._ruta is not None:
+            _anexar(self._ruta, (registro,))
         self._incorporar(registro, trazas)
-        self._bytes_bitacora = self._tamano_bitacora()
+        if self._ruta is not None:
+            self._bytes_bitacora = self._tamano_bitacora()
 
     @property
     def consultas_usadas(self):
-        with _bloquear(self._ruta_bloqueo):
+        with self._bloquear_campana():
             self._sincronizar()
             return len(self._reservadas)
 
@@ -168,7 +187,7 @@ class Medidor:
 
     @property
     def historial(self):
-        with _bloquear(self._ruta_bloqueo):
+        with self._bloquear_campana():
             self._sincronizar()
             return deepcopy(self._historial)
 
@@ -183,7 +202,7 @@ class Medidor:
             clave = (identidad, instancia["id"], semilla)
             por_clave.setdefault(clave, instancia)
 
-        with _bloquear(self._ruta_bloqueo):
+        with self._bloquear_campana():
             self._sincronizar()
             nuevas = [clave for clave in por_clave if clave not in self._reservadas]
             restantes = max(0, self.B - len(self._reservadas))
@@ -215,7 +234,8 @@ class Medidor:
 
         evaluacion = uuid4().hex
         familias = Counter(traza["violo"] for traza in trazas.values())
-        _anexar(self._ruta_trazas, (dict(traza, evaluacion=evaluacion) for traza in trazas.values()))
+        if self._ruta is not None:
+            _anexar(self._ruta_trazas, (dict(traza, evaluacion=evaluacion) for traza in trazas.values()))
         registro = dict(datos, tipo="resultado", evaluacion=evaluacion, aciertos=aciertos,
                         n=len(ids), ids=ids, familias=dict(familias), segundos=segundos)
         self._registrar(registro, trazas)

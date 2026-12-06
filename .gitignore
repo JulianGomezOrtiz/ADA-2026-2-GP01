@@ -1,0 +1,10 @@
+CALENDARIO_LUNES.md
+PLAN_CODEX.md
+AGENTS.md
+
+Retroalimentacion_primera_entrega.md
+*.lock
+*.bundle
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/

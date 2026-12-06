@@ -37,7 +37,7 @@ El control guía cobra el prefijo completo por ronda. El Medidor lleva por separ
 | --- | --- | --- |
 | S2 · Coordenadas y recocido | `python scripts/exp_recocido.py --reanudar` | [comparacion_s2.json](resultados/segunda-entrega/comparacion_s2.json) |
 | S3 · Uniforme y UCB1 | `python scripts/exp_s3_reparto.py --repeticiones 100 --presupuestos 16 32 64 128 256 --semilla 20261205 --salida resultados/segunda-entrega/s3_parcial --reanudar` | 100 parejas por B. [Datos](resultados/segunda-entrega/s3_reparto.csv) · [Resumen e IC](resultados/segunda-entrega/s3_resumen.csv) · [Figura](informe/figuras/s3_reparto.png) |
-| S5 · Tiempos por tamaño de las piezas nuevas | PENDIENTE (run s5) | Barrido en al menos cinco tamaños por pieza |
+| S5 · Tiempos por tamaño de las piezas nuevas | `python scripts/exp_s5_tiempos.py --semilla 20261205 --salida resultados/repeticion-s5 --figuras resultados/repeticion-s5/figuras` | [Réplicas](resultados/segunda-entrega/s5_mediciones.csv) · [Medianas y residuos](resultados/segunda-entrega/s5_medianas.csv) · [Ajustes](resultados/segunda-entrega/s5_ajustes.csv) |
 | E1 · Escala en el tamaño del lote | `python scripts/exp_escala.py e1 --semilla 20261205` y `python scripts/exp_escala_exacta.py e1 --semilla 20261205` | [e1.csv](resultados/f6-complejidad/e1.csv) y ajustes |
 | E1b · Fuerza bruta y árbol completo | `python scripts/exp_escala_exacta.py e1b --semilla 20261205` | [e1b.csv](resultados/f6-complejidad/e1b.csv) y ajustes |
 | E2 · Escala en el catálogo | `python scripts/exp_escala.py e2 --semilla 20261205` | [e2.csv](resultados/f6-complejidad/e2.csv) y ajustes |
@@ -49,6 +49,8 @@ El control guía cobra el prefijo completo por ronda. El Medidor lleva por separ
 S2 guarda las semillas de ajuste `20262000` a `20262007`, de evaluación `20263000` a `20263099` y de bootstrap `20264000` en su JSON. Para repetir S2 desde cero, ejecuta `python scripts/exp_recocido.py --salida resultados/repeticion-s2`. Si se interrumpe, repite con `--reanudar` y la misma salida. S3 continúa desde el último bloque completo del CSV y recupera las consultas confirmadas con la misma semilla, presupuestos y carpeta.
 
 En B = 256, el arrepentimiento medio fue 9,655 pp para uniforme y 9,484 pp para UCB1. La diferencia emparejada fue −0,171 pp con IC del 95 % [−0,431 a 0,009] pp. Los intervalos de todos los B incluyen cero, por lo que el barrido deja sin demostrar una ventaja de UCB1 en la selección final. [Resultados por presupuesto](resultados/segunda-entrega/s3_resumen.csv).
+
+S5 verificó los conteos exactos en las 75 corridas. El ajuste proporcional fue pobre al variar el lote de halving ($R^2=-0{,}523$), con catálogo fijo y tiempos cercanos entre sí. En recocido se observa curvatura en los residuos. Uniforme se explica mejor con un término fijo, y UCB1 tarda más por el trabajo de elegir cada turno con igual presupuesto. Ejecuta el barrido con la CPU en reposo. [Halving](informe/figuras/s5_halving.png) · [Recocido](informe/figuras/s5_recocido.png) · [Reparto](informe/figuras/s5_reparto.png).
 
 ## Solución base en Colab
 

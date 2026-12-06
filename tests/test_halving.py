@@ -6,7 +6,7 @@ import pytest
 
 from oraculo_ada.algoritmos import halving
 from oraculo_ada.espacio import Espacio
-from oraculo_ada.medidor import Medidor
+from oraculo_ada.medidor import Medidor, ResultadoMedido
 from oraculo_ada.sintetico import OraculoSintetico
 
 
@@ -49,3 +49,64 @@ def test_halving_conserva_el_resultado_de_ultima_ronda_completa(tmp_path):
     assert completa.consultas == 24
     assert completa.decisiones[0] == parcial.decisiones[0]
     assert len(completa.decisiones[-1]["sobreviven"]) == 1
+
+
+class ContadorDeSolicitudes:
+    """Doble del Medidor que registra las evaluaciones solicitadas, sin disco."""
+
+    consultas_usadas = 0
+
+    def __init__(self):
+        self.bruto = 0
+
+    def evaluar(self, config, instancias):
+        n = len(instancias)
+        self.bruto += n
+        return ResultadoMedido(1.0, [], n)
+
+
+@pytest.mark.parametrize("temperaturas,candidatos,bruto,rondas,finalistas", [
+    ((0.0,), 32768, 280376, 15, 1),
+    ((0.0, 0.3, 0.7), 98304, 841428, 16, 2),
+])
+def test_halving_guia_controles_exactos(temperaturas, candidatos, bruto, rondas, finalistas):
+    espacio = Espacio(temperaturas=temperaturas)
+    contador = ContadorDeSolicitudes()
+    lote = [{"id": i} for i in range(100)]
+    resultado = halving.buscar(contador, espacio, lote, {"modo": "guia", "n0": 1}, Random(20261205))
+
+    assert espacio.tamano == candidatos
+    assert len(resultado.decisiones) == rondas
+    assert [r["n"] for r in resultado.decisiones] == [1, 2, 4, 8, 16, 32, 64] + [100] * (rondas - 7)
+    assert resultado.metricas["costo_bruto"] == contador.bruto == bruto
+    assert len(resultado.decisiones[-1]["sobreviven"]) == finalistas
+    assert resultado.config == espacio.config_de_indice(0)
+
+
+@pytest.mark.parametrize("B,consultas,bruto,rondas", [(11, 11, 15, 2), (9, 9, 7, 1)])
+@pytest.mark.parametrize("persistente", [True, False])
+def test_halving_guia_limita_consultas_unicas(tmp_path, B, consultas, bruto, rondas, persistente):
+    oraculo = OraculoSintetico(5, 7, 2, semilla=3)
+    espacio = Espacio((7, 1, 1, 1, 1))
+    bitacora = tmp_path / "bitacora.jsonl" if persistente else None
+    medidor = Medidor(oraculo, B, bitacora, semilla=3)
+    resultado = halving.buscar(medidor, espacio, oraculo.datos,
+                               {"modo": "guia", "n0": 1}, Random(3))
+
+    assert resultado.consultas == consultas
+    assert resultado.metricas["costo_bruto"] == bruto
+    assert len(resultado.decisiones) == rondas
+    assert resultado.config == resultado.decisiones[-1]["sobreviven"][0]
+    reservas = (r for r in medidor.historial if r["tipo"] == "reserva")
+    assert sum(len(r["ids"]) for r in reservas) == consultas
+
+
+def test_halving_guia_un_candidato_sin_evaluar():
+    espacio = Espacio((1, 1, 1, 1, 1))
+    contador = ContadorDeSolicitudes()
+    resultado = halving.buscar(contador, espacio, [{"id": 0}], {"modo": "guia"}, Random(3))
+
+    assert resultado.config == espacio.config_de_indice(0)
+    assert resultado.precision_estimada is None
+    assert resultado.decisiones == []
+    assert resultado.metricas["costo_bruto"] == contador.bruto == 0

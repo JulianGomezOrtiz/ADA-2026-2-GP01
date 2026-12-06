@@ -5,7 +5,12 @@ from oraculo_ada.medidor import PresupuestoAgotado
 
 
 def buscar(medidor, espacio, instancias, parametros, rng):
-    """Reduce el pool como una eliminatoria y duplica la muestra por ronda."""
+    """Reduce el pool como una eliminatoria y duplica la muestra por ronda.
+
+    En modo guía, el tope de muestra se mantiene durante las rondas restantes
+    hasta completar ⌊log₂ C0⌋ rondas. El Medidor limita las consultas únicas.
+    Un candidato inicial único queda seleccionado sin estimar su precisión.
+    """
     sesion = Sesion(medidor, instancias)
     candidatos = preparar_pool(espacio, parametros, rng)
     lote = sesion.instancias
@@ -15,14 +20,15 @@ def buscar(medidor, espacio, instancias, parametros, rng):
     modo = parametros.get("modo", "incremental")
     if not 1 <= muestra <= n <= len(lote) or parametros.get("factor", 2) != 2:
         raise ValueError("Se requiere 1 ≤ n0 ≤ n ≤ tamaño del lote y factor 2")
-    if modo not in ("bruto", "incremental"):
+    if modo not in ("bruto", "incremental", "guia"):
         raise ValueError("Modo de costo desconocido")
 
-    mejor = None
+    rondas_guia = len(candidatos).bit_length() - 1 if modo == "guia" else None
+    mejor = dict(config=candidatos[0], precision=None) if rondas_guia == 0 else None
     bruto = incremental = anterior = 0
     parada = "eliminatoria completada"
     consultas_inicio = medidor.consultas_usadas
-    while True:
+    while rondas_guia is None or len(sesion.decisiones) < rondas_guia:
         ronda = len(sesion.decisiones) + 1
         costo_bruto = len(candidatos) * muestra
         if modo == "bruto" and bruto + costo_bruto > medidor.B:
@@ -36,7 +42,7 @@ def buscar(medidor, espacio, instancias, parametros, rng):
             break
         evaluadas.sort(key=lambda r: (-r["aciertos"], espacio.indice_de_config(r["config"])))
         mejor = evaluadas[0]
-        final = len(candidatos) <= 2 or muestra == n
+        final = modo != "guia" and (len(candidatos) <= 2 or muestra == n)
         cantidad = 1 if final else (len(candidatos) + 1) // 2
         candidatos = [r["config"] for r in evaluadas[:cantidad]]
         costo_incremental = len(evaluadas) * (muestra - anterior)

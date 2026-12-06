@@ -105,7 +105,13 @@ Los dos controles sintéticos usan la semilla 20261205, $n_0=1$, $n=100$ y una b
 | 0,0 | 32.768 | 280.376 | 140.288 | 7,50 s |
 | 0,0 / 0,3 / 0,7 | 98.304 | 841.428 | 420.864 | 24,89 s |
 
-E1 aporta un antecedente para el halving base. Su ajuste afín a las medianas obtuvo $R^2=0{,}99749$ frente a $0{,}788$ para el ajuste proporcional. El tiempo de pared también incluye la preparación y el registro, como un cargo fijo por abrir la sesión. El contraste de tiempo con $T(n)$ en al menos cinco tamaños para la variante de temperatura queda **PENDIENTE (run s5)**. [Controles archivados](../resultados/segunda-entrega/controles.json) · [Ajuste afín E1](../resultados/f6-complejidad/e1_ajuste_afin.csv) · [Ajuste proporcional E1](../resultados/f6-complejidad/e1_ajuste.csv).
+S5 usó tres repeticiones por tamaño, semilla fija 20261205 y ejecuciones secuenciales en CPU. Se usó la mediana del tiempo de pared, desde la creación del Medidor hasta el retorno de la búsqueda. Incluye preparar el pool dentro de la búsqueda, barajar, puntuar en el simulador, mantener la caché y la bitácora en memoria y producir el historial y la decisión. La creación previa del catálogo, el lote, el simulador y el generador aleatorio, así como la verificación posterior, el ajuste, las figuras y la escritura en disco, quedaron fuera del cronómetro. El simulador mide el proceso en CPU, como un túnel de viento para la búsqueda.
+
+Se conservaron las tres temperaturas y $n_0=1$. Primero se varió $C_0$ entre 384 y 98.304 con $n=100$. Después se varió $n$ entre 4 y 64 con $C_0=384$. El ajuste usa $T_{\mathrm{bruto}}$ porque cada ronda vuelve a procesar su prefijo. Cada corrida también confirmó $T_{\mathrm{único}}$ contra el Medidor. Para 98.304 candidatos se registraron 841.428 evaluaciones brutas, 420.864 consultas únicas y una mediana de 13,325 s.
+
+Al variar el catálogo, ambos ajustes obtienen $R^2>0{,}999$, aunque el mayor tamaño domina el rango de tiempos. El intercepto negativo produce una predicción negativa para el catálogo menor, así que el ajuste afín sirve para describir la escala observada con cautela. Al variar el lote, el ajuste proporcional da $R^2=-0{,}523$ y el afín $0{,}869$. Con catálogo fijo, enumerar y ordenar candidatos cuesta incluso con pocos datos. La caché también cambia el costo por evaluación bruta. La mediana de $n=16$ supera la de $n=32$ y sus rangos se solapan. Con tres réplicas, ese descenso puede responder a variabilidad de la medición. [Mediciones por réplica](../resultados/segunda-entrega/s5_mediciones.csv) · [Medianas y residuos](../resultados/segunda-entrega/s5_medianas.csv).
+
+![Tiempo de eliminación sucesiva al variar el catálogo o el lote. El panel del catálogo usa una escala simétrica logarítmica para mostrar la predicción negativa. Los puntos son medianas y las barras muestran los extremos de las tres réplicas.](figuras/s5_halving.png)
 
 ## 6. Coordenadas con recocido simulado
 
@@ -141,7 +147,11 @@ S2 comparó 100 parejas en el simulador con $n=100$, γ = 0,15 y $B=3.736$ por m
 | Coordenadas | 20,859 % | 13,037 pp | 3.475,5 |
 | Recocido | 20,750 % | 13,147 pp | 3.650,0 |
 
-La diferencia media recocido menos coordenadas fue **−0,110 pp**, con **IC del 95 % [−1,266; 1,022] pp** por bootstrap emparejado. El intervalo incluye cero y el recocido quedó sin ventaja estadísticamente significativa en esta comparación. El recocido consumió más consultas en promedio. Para la semilla 20263000, el recocido completó 80 propuestas y midió 73 configuraciones distintas, de modo que usó $73\cdot50+50=3.700$ consultas. Esto concuerda con la fórmula para $D$ y respeta el tope. El contraste de tiempo con $T(n)$ en al menos cinco tamaños para el recocido queda **PENDIENTE (run s5)**. [Diseño, réplicas y resumen](../resultados/segunda-entrega/comparacion_s2.json).
+La diferencia media recocido menos coordenadas fue **−0,110 pp**, con **IC del 95 % [−1,266; 1,022] pp** por bootstrap emparejado. El intervalo incluye cero y el recocido quedó sin ventaja estadísticamente significativa en esta comparación. El recocido consumió más consultas en promedio. Para la semilla 20263000, el recocido completó 80 propuestas y midió 73 configuraciones distintas, de modo que usó $73\cdot50+50=3.700$ consultas. Esto concuerda con la fórmula para $D$ y respeta el tope. [Diseño, réplicas y resumen](../resultados/segunda-entrega/comparacion_s2.json).
+
+En S5 se variaron las propuestas $I$ de 30 a 480 con $n_0=50$ y $n=100$. Todas las corridas completaron $I$. Para el ajuste se usó el costo exacto $T=Dn_0+n-n_0$, contando $D$ en el historial del prefijo. Se comprobaron también las solicitudes brutas $(1+I)n_0+n$. Las medianas fueron de 14,97 a 138,33 ms. El modelo afín obtiene $R^2=0{,}990$ y deja residuos positivos en ambos extremos y negativos en los tamaños centrales de 120 y 240 propuestas. A 480 propuestas hay 197 configuraciones distintas. Cada regreso a una configuración medida evita generar una nueva evaluación sintética, pero aún cuesta proponer, consultar la caché y registrar la decisión. Ese trabajo adicional es coherente con la curvatura de los residuos. [Mediciones por réplica](../resultados/segunda-entrega/s5_mediciones.csv) · [Medianas y residuos](../resultados/segunda-entrega/s5_medianas.csv).
+
+![Tiempo del recocido por número de propuestas. Los puntos son medianas y las barras muestran los extremos de las tres réplicas.](figuras/s5_recocido.png)
 
 ## 7. Reparto uniforme con UCB1
 
@@ -179,7 +189,23 @@ Para medir el arrepentimiento simple, se restó la precisión esperada de la rec
 
 Los arrepentimientos medios bajaron al aumentar B en ambos métodos. Todos los intervalos de Δ incluyen cero. En B = 16, ambas políticas coincidieron en las 100 parejas. En B = 32, cero es el límite superior. Los datos dejan sin demostrar una ventaja de UCB1 en la recomendación final. [Datos por repetición](../resultados/segunda-entrega/s3_reparto.csv) · [Resumen e intervalos](../resultados/segunda-entrega/s3_resumen.csv).
 
-El contraste de tiempo con $T(n)$ en al menos cinco tamaños para UCB1 queda **PENDIENTE (run s5)**.
+S5 mantuvo el pool de 8 candidatos y el lote de 50 instancias, y varió $B$ entre 16 y 256 sin calcular arrepentimiento. Las fórmulas exactas de ambas políticas se redujeron a $T=B$ y coincidieron con el Medidor y el historial en cada corrida. Para $B=256$, la mediana fue de 3,30 ms en uniforme y de 13,66 ms en UCB1. Uniforme procesa un lote por candidato y UCB1, después de inicializar los brazos, vuelve a escanear los candidatos por cada turno. Las dos políticas hacen el mismo número de consultas con distintos costos de administración. Con el pool fijo, ese escaneo crece proporcionalmente a los turnos adicionales. En uniforme el intercepto mejora $R^2$ de 0,867 a 0,999, en línea con el costo fijo de preparar el pool y el lote. [Mediciones por réplica](../resultados/segunda-entrega/s5_mediciones.csv) · [Medianas y residuos](../resultados/segunda-entrega/s5_medianas.csv).
+
+![Tiempo de uniforme y UCB1 por presupuesto. Cada panel tiene su propia escala vertical. Los puntos son medianas y las barras muestran los extremos de las tres réplicas.](figuras/s5_reparto.png)
+
+### Ajustes de tiempo de las tres piezas
+
+Se ajustó por mínimos cuadrados sobre las cinco medianas de cada serie. Ambos modelos usan $R^2=1-\sum_i(t_i-\hat t_i)^2/\sum_i(t_i-\bar t)^2$. Un valor negativo indica más error que predecir siempre la media de esas medianas. Los coeficientes $c$ y $b$ están en microsegundos por unidad de $T$. El intercepto $a$ está en milisegundos y puede resultar negativo en un ajuste descriptivo sin restricción.
+
+| Serie | $c$ | $R^2$ proporcional | $a$ | $b$ | $R^2$ afín |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Halving, varía $C_0$ | 15,793 | 0,99982 | −55,804 | 15,876 | 0,99990 |
+| Halving, varía $n$ | 17,414 | −0,52252 | 22,473 | 7,786 | 0,86945 |
+| Recocido | 13,163 | 0,98602 | −5,710 | 13,957 | 0,99044 |
+| Uniforme | 13,770 | 0,86674 | 0,520 | 10,816 | 0,99903 |
+| UCB1 | 54,478 | 0,99650 | 0,346 | 52,512 | 0,99898 |
+
+Estos ajustes describen los tamaños medidos en el simulador de CPU. Su interpretación depende del trabajo que acompaña a cada unidad de $T$. [Coeficientes y R²](../resultados/segunda-entrega/s5_ajustes.csv).
 
 ## 8. Reproducibilidad y configuración archivada
 
@@ -191,4 +217,4 @@ La entrega de GP01 para la semana 11 usa rol 5, estrategia 0, formato 0, estilo 
 
 ## 9. Conclusiones
 
-La eliminación sucesiva con temperatura reproduce los totales brutos de la guía. El conteo de consultas únicas describe el consumo que limita el Medidor. El contraejemplo prueba el estancamiento de coordenadas y muestra cómo recocido puede atravesar una barrera. En la comparación emparejada, el intervalo incluye cero y la ventaja de recocido queda sin demostrar. En S3, los intervalos de las 100 parejas por presupuesto incluyen cero. La ventaja de UCB1 en la selección final queda sin demostrar. El contraste de tiempos por tamaño sigue pendiente. [Resumen S3](../resultados/segunda-entrega/s3_resumen.csv). [Controles](../resultados/segunda-entrega/controles.json) · [Comparación S2](../resultados/segunda-entrega/comparacion_s2.json).
+La eliminación sucesiva con temperatura reproduce los totales brutos de la guía. El conteo de consultas únicas describe el consumo que limita el Medidor. El contraejemplo prueba el estancamiento de coordenadas y muestra cómo recocido puede atravesar una barrera. En la comparación emparejada, el intervalo incluye cero y la ventaja de recocido queda sin demostrar. En S3, los intervalos de las 100 parejas por presupuesto incluyen cero. La ventaja de UCB1 en la selección final queda sin demostrar. S5 confirmó los conteos exactos por tamaño. El contraste de tiempos mostró que el trabajo por consulta depende de la política, de las visitas a caché y de los costos de preparar y ordenar candidatos. [Resumen S3](../resultados/segunda-entrega/s3_resumen.csv) · [Controles](../resultados/segunda-entrega/controles.json) · [Comparación S2](../resultados/segunda-entrega/comparacion_s2.json) · [Ajustes S5](../resultados/segunda-entrega/s5_ajustes.csv).

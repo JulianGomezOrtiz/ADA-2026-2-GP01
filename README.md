@@ -36,7 +36,7 @@ El control guía cobra el prefijo completo por ronda. El Medidor lleva por separ
 | Experimento | Comando desde la raíz | Evidencia o salida |
 | --- | --- | --- |
 | S2 · Coordenadas y recocido | `python scripts/exp_recocido.py --reanudar` | [comparacion_s2.json](resultados/segunda-entrega/comparacion_s2.json) |
-| S3 · Uniforme y UCB1 | `python scripts/exp_s3_reparto.py --repeticiones 100 --presupuestos 16 32 64 128 256 --semilla 20261205 --salida resultados/segunda-entrega/s3_parcial --reanudar` | `campana.json`, `parcial.csv` y bitácoras. PENDIENTE (run s3) |
+| S3 · Uniforme y UCB1 | `python scripts/exp_s3_reparto.py --repeticiones 100 --presupuestos 16 32 64 128 256 --semilla 20261205 --salida resultados/segunda-entrega/s3_parcial --reanudar` | 100 parejas por B. [Datos](resultados/segunda-entrega/s3_reparto.csv) · [Resumen e IC](resultados/segunda-entrega/s3_resumen.csv) · [Figura](informe/figuras/s3_reparto.png) |
 | S5 · Tiempos por tamaño de las piezas nuevas | PENDIENTE (run s5) | Barrido en al menos cinco tamaños por pieza |
 | E1 · Escala en el tamaño del lote | `python scripts/exp_escala.py e1 --semilla 20261205` y `python scripts/exp_escala_exacta.py e1 --semilla 20261205` | [e1.csv](resultados/f6-complejidad/e1.csv) y ajustes |
 | E1b · Fuerza bruta y árbol completo | `python scripts/exp_escala_exacta.py e1b --semilla 20261205` | [e1b.csv](resultados/f6-complejidad/e1b.csv) y ajustes |
@@ -47,6 +47,8 @@ El control guía cobra el prefijo completo por ronda. El Medidor lleva por separ
 | E6 · Contraste de monotonía archivado | `python scripts/exp_hmd.py --semilla 20261205 --presupuesto 1500` | Recupera [medidas.json](resultados/f6-hmd/medidas.json) y regenera los CSV y la figura. [Celda para una corrida nueva en Colab](notebooks/E6_Colab.py). |
 
 S2 guarda las semillas de ajuste `20262000` a `20262007`, de evaluación `20263000` a `20263099` y de bootstrap `20264000` en su JSON. Para repetir S2 desde cero, ejecuta `python scripts/exp_recocido.py --salida resultados/repeticion-s2`. Si se interrumpe, repite con `--reanudar` y la misma salida. S3 continúa desde el último bloque completo del CSV y recupera las consultas confirmadas con la misma semilla, presupuestos y carpeta.
+
+En B = 256, el arrepentimiento medio fue 9,655 pp para uniforme y 9,484 pp para UCB1. La diferencia emparejada fue −0,171 pp con IC del 95 % [−0,431 a 0,009] pp. Los intervalos de todos los B incluyen cero, por lo que el barrido deja sin demostrar una ventaja de UCB1 en la selección final. [Resultados por presupuesto](resultados/segunda-entrega/s3_resumen.csv).
 
 ## Solución base en Colab
 

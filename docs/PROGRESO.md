@@ -1,5 +1,11 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — Revisión del cierre de F7
+
+Se revisó el informe de la etiqueta `fase-7` (`1121a87`). Las secciones 3 a 5 presentan las dos direcciones de cada reducción, el costo en consultas y los supuestos que delimitan las garantías. Las secciones 1, 2 y 6 a 9 cubren el planteamiento, la evidencia, la selección, la reproducibilidad y las discrepancias. Se revisaron las seis figuras en las páginas renderizadas del Word y se cotejaron las imágenes incrustadas con los originales. El calendario asigna el README y el manual técnico a F9. Para F7 corresponden **cero celdas de Colab**. Los datos pendientes se detallan en el cierre original.
+
+Las 44 pruebas dirigidas pasaron en 39,58 s. A continuación, `pytest -q` aprobó las 83 pruebas de la suite en 44,09 s.
+
 ## 2026-12-05 — F7. Informe técnico
 
 - El [informe en Markdown](../informe/informe.md) y el [informe en Word](../informe/Informe_Final.docx) reúnen la formalización, las reducciones de Cobertura Máxima y 3-SAT, el análisis del exacto y las heurísticas, las figuras de E1 a E6 y la reconstrucción de la decisión de entrega. La sección 8 coteja cada criterio de la guía §7.4 y la sección 9 registra D1 a D8.

@@ -30,8 +30,9 @@ class Sesion:
         self.historial = []
         self.decisiones = []
 
-    def evaluar(self, config, instancias, **contexto):
-        medida = self.medidor.evaluar(config, instancias)
+    def evaluar(self, config, instancias, *, margen=0, **contexto):
+        opciones = {"margen": margen} if margen else {}
+        medida = self.medidor.evaluar(config, instancias, **opciones)
         registro = dict(contexto, config=dict(config), n=medida.n,
                         aciertos=medida.n - len(medida.trazas), precision=medida.precision,
                         familias=dict(Counter(traza["violo"] for traza in medida.trazas)))

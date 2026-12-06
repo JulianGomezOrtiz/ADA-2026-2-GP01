@@ -1,11 +1,18 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — S3b. Cierre del barrido de reparto
+
+- Se cotejaron 100 parejas por presupuesto para B = 16, 32, 64, 128 y 256, con semillas consecutivas de 20261205 a 20261304. Las 1.000 filas y 99.200 consultas coinciden con la campaña y las bitácoras, incluidas las tres repeticiones del piloto. Por semilla se verificaron el pool de 8 candidatos, el orden del lote de 50 instancias, las consultas únicas y la recomendación. Cada política gastó exactamente B en todas las repeticiones. [Filas publicadas](../resultados/segunda-entrega/s3_reparto.csv).
+- Todos los IC bootstrap emparejados del 95 % incluyen cero. Para B = 32, cero es el límite superior exacto. Para B = 256, la diferencia de arrepentimiento simple UCB1 menos uniforme fue −0,171 pp con IC [−0,431 a 0,009] pp. La ventaja en la selección final queda sin demostrar. [Resumen](../resultados/segunda-entrega/s3_resumen.csv) · [Figura](../informe/figuras/s3_reparto.png).
+- Se actualizó la documentación y se regeneró el Word. Las diez páginas se revisaron con Aspose.Words y Poppler. `pytest -q` pasó 100 pruebas en 31,87 s, `scripts/controles.py` pasó los tres controles con salida temporal y `scripts/verificar_entrega.py` confirmó la entrega archivada. S3 se completó en CPU. Queda **PENDIENTE (run s5)** para el contraste de tiempo por tamaño. [Informe](../informe/informe.md) · [Word](../informe/Informe_Final.docx).
+- Commits `bce2109` (filas), `e3fe9a9` (resumen), `bc7dde0` (figura), `16e60b4` (informe), `2a93013` (README), `9ccb746` (manual), `d6c5d1a` (sustentación), `c8be7ba` (Word) y `docs(s3): registrar el cierre del barrido` (este registro). La etiqueta local es `fase-s3`.
+
 ## 2026-12-06 — S6. Informe y preparación de la sustentación
 
 - El informe declara eliminación sucesiva con temperatura del LLM, coordenadas con recocido simulado y reparto uniforme con UCB1. Cada pieza incluye entrada, deducción de $T(n)$, garantía o contraejemplo y estado de la medición. Se conservaron la formalización, las reducciones y backtracking como referencia exacta. Se regeneró el Word y se revisaron las nueve páginas renderizadas con Aspose.Words. [Informe](../informe/informe.md) · [Word](../informe/Informe_Final.docx).
 - Los controles reproducen 280.376 y 841.428 evaluaciones brutas. El Medidor contabiliza 140.288 y 420.864 consultas únicas. El contraejemplo provisional dejó a coordenadas en 1 y llevó al recocido al óptimo de la tabla, 3. La comparación S2 arrojó −0,110 pp para recocido menos coordenadas con IC del 95 % [−1,266; 1,022] pp, sin ventaja estadísticamente significativa. [Controles](../resultados/segunda-entrega/controles.json) · [Comparación S2](../resultados/segunda-entrega/comparacion_s2.json).
 - La verificación en CPU pasó con 100 pruebas en 39,00 s. `scripts/controles.py` pasó los tres controles con salida temporal y `scripts/verificar_entrega.py` cotejó la entrega archivada. No se requieren celdas de Colab para S6.
-- Quedan PENDIENTE (run s3) para la comparación ampliada de UCB1 y uniforme y PENDIENTE (run s5) para el tiempo por tamaño de las piezas nuevas.
+- En el cierre de S6 quedaban por incorporar los resultados del barrido S3 y el contraste de tiempo por tamaño de las piezas nuevas.
 - Commits `84e9c6f` (informe), `c4ce316` (Word), `4040f90` (README), `a6a4edd` (manual), `7db577f` (sustentación), `9a48fab` (cambios rápidos) y `docs(s6): registrar el cierre de la fase` (este registro). La etiqueta local de cierre es `fase-s6`.
 
 ## 2026-12-06 — S3a. Preparación del barrido de reparto
@@ -13,7 +20,7 @@
 - El barrido reutiliza E5 con ocho candidatos, 50 instancias sintéticas y presupuestos de 16, 32, 64, 128 y 256 consultas. En cada repetición, uniforme y UCB1 reciben el mismo pool, lote y semilla, como dos equipos que parten de la misma lista de ejercicios. Cada B es múltiplo del tamaño del pool y cabe en el lote de todos los candidatos, así ambas políticas consumen B al comparar sus resultados.
 - El piloto en CPU guardó las tres primeras repeticiones con semillas `20261205` a `20261207` en 15,46 s, 15,60 s y 15,20 s. La media de 15,42 s proyecta 25,70 min para 100 repeticiones y 24,93 min para las 97 pendientes. Se conservaron los cinco valores de B y el tamaño del pool porque la proyección quedó por debajo de 30 min. El tiempo por repetición incluye las bitácoras. [CSV local del piloto](../resultados/segunda-entrega/s3_parcial/parcial.csv).
 - `parcial.csv` se publica al completar ambos métodos para todos los B de una repetición. Las bitácoras recuperan consultas confirmadas si el corte ocurre dentro de una repetición. La carpeta está excluida localmente con `.git/info/exclude`. El piloto reanudado con objetivo de tres dejó el CSV idéntico.
-- `pytest -q` aprobó 100 pruebas en 53,65 s. Commits `7779b78` (escenario E5), `281f7a7` (barrido), `d8eebbd` (pruebas) y `docs(s3): registrar el piloto y la reanudación` (este registro). PENDIENTE (run `s3_parcial`), completar el barrido y analizar las curvas e intervalos de S3. Esta preparación se ejecuta en CPU local.
+- `pytest -q` aprobó 100 pruebas en 53,65 s. Commits `7779b78` (escenario E5), `281f7a7` (barrido), `d8eebbd` (pruebas) y `docs(s3): registrar el piloto y la reanudación` (este registro). El barrido completo y el análisis se incorporaron en S3b.
 
 Desde la raíz, ejecutar en una terminal PowerShell aparte. Si se interrumpe, repetir el mismo comando con la misma salida, semilla y presupuestos. `--repeticiones 100` incluye las ya guardadas.
 

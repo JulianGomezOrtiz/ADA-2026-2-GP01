@@ -8,7 +8,7 @@ from oraculo_ada.espacio import RANURAS
 from oraculo_ada.medidor import PresupuestoAgotado
 
 
-def buscar(medidor, espacio, instancias, parametros, rng):
+def buscar(medidor, espacio, instancias, parametros, rng, *, registrar=None):
     """Cambia una ranura por paso y a veces acepta un descenso para explorar otra cima.
 
     El RNG fijado por el llamador controla el prefijo, las propuestas y la aceptación.
@@ -69,13 +69,18 @@ def buscar(medidor, espacio, instancias, parametros, rng):
             probabilidad = exp(delta / tau) if tau > 0 else 0.0
             sorteo = rng.random()
         aceptada = sorteo is None or sorteo < probabilidad
-        sesion.decisiones.append(dict(iteracion=iteracion, tau=tau, desde=estado, vecino=vecino,
-                                     ranura=RANURAS[i], delta=delta, probabilidad=probabilidad,
-                                     sorteo=sorteo, aceptada=aceptada))
+        decision = dict(iteracion=iteracion, tau=tau, desde=estado, vecino=vecino,
+                        ranura=RANURAS[i], delta=delta, probabilidad=probabilidad,
+                        sorteo=sorteo, aceptada=aceptada)
+        sesion.decisiones.append(decision)
         if aceptada:
             estado, actual = vecino, propuesta
             if actual["aciertos"] > mejor["aciertos"]:
                 mejor = actual
+        if registrar is not None:
+            registrar(dict(decision, vecino=propuesta["config"],
+                           mejor_hasta_ahora=dict(config=mejor["config"], precision=mejor["precision"]),
+                           consultas_acumuladas=medidor.consultas_usadas - consultas_previas))
         tau *= alfa
 
     fin_busqueda = medidor.consultas_usadas

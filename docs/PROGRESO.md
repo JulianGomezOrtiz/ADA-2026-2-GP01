@@ -1,5 +1,12 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-07 — S8. Trazas, entregas por algoritmo y correcciones
+
+- La rama `entrega-s8` parte de `a41e201`, cotejado con `origin/main`. La semilla `20261205` produjo seis [trazas](../resultados/segunda-entrega/logs/) que ocupan 103.170 bytes y cuatro [entregas sintéticas](../resultados/segunda-entrega/entregas/). El [árbol reducido](../resultados/segunda-entrega/logs/backtracking.jsonl) registró 177 nodos visitados, 41 podas y el camino hasta un óptimo observado en el lote.
+- Los registros de ejecución están en `befb7a4`, `4b14a9b` y `1f6512d`. El generador, el verificador y las pruebas están en `6b375aa`, `12afa00` y `736db40`. Las trazas se archivaron en `b1919d4`, `869b6fd`, `e679bb8`, `dae5f01`, `4282b68` y `209efc7`. Las entregas se archivaron en `0cee192`, `bf0bf55`, `5d17710` y `8a41979`.
+- La [tabla de correcciones](CORRECCION_FEEDBACK.md) distingue los cambios respaldados y los pendientes de evidencia histórica. La sección 8 del [informe](../informe/informe.md#correcciones-a-la-primera-entrega) enlaza a la tabla. Se revisaron las figuras, ecuaciones y páginas renderizadas del [Word](../informe/Informe_Final.docx). Los commits de documentación son `735420d`, `4c178a4`, `3746bbb`, `cf78eb3`, `b170a89` y `8f5e280`.
+- En CPU, `pytest -q` aprobó 109 pruebas en 72,30 s. Los tres controles dieron OK para 280.376, 841.428 y 1 / 3, con salida temporal. El verificador validó las cuatro entregas sintéticas y confirmó los 14/87 archivados del oráculo real. La verificación posterior a la publicación repite las comprobaciones en un clon limpio. S8 se ejecuta en CPU y requiere cero celdas de Colab.
+
 ## 2026-12-06 — S7. Cierre del hallazgo de reproducibilidad de S3
 
 - El [comando de regeneración](../scripts/s3_resumen.py) reconstruye la tabla y la figura desde las 1.000 filas versionadas, con 100 parejas por presupuesto y semilla de bootstrap 20261205. La comparación en una carpeta temporal dio diferencia máxima cero en las 23 columnas, incluidos los IC. El PNG coincidió byte a byte con el publicado. Queda cerrado el hallazgo de la auditoría local. [Consolidado](../resultados/segunda-entrega/s3_reparto.csv) · [Resumen](../resultados/segunda-entrega/s3_resumen.csv) · [Figura](../informe/figuras/s3_reparto.png).

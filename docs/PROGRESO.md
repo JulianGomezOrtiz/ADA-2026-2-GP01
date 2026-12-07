@@ -1,5 +1,13 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — S7. Auditoría local y ensayo grupal
+
+- En `5d088b4` se corrigieron el estado de S3 y S5, las referencias del manual y las marcas del contraejemplo PROVISIONAL y de Hajek (1988), por verificar. El informe, el README y la sustentación recuperaron los pendientes de la solución base. Se cotejaron los 213 párrafos con texto de la conversión del Markdown y las cuatro figuras incrustadas con los PNG del repositorio.
+- Pasaron 100 pruebas en CPU. Los tres controles reprodujeron 280.376, 841.428 y 1 / 3 con las trazas archivadas. El verificador reconstruyó los 14/87 de la validación visible. El diff contra `main` conserva el desempate, `entrega.json`, los notebooks y `resultados/f5-final/`. [Controles](../resultados/segunda-entrega/controles.json) · [Validación archivada](../resultados/f5-final/validacion.json).
+- En S5 se cotejaron las 75 corridas con las fórmulas de consultas únicas y evaluaciones brutas. En S3 se reprodujeron las medias y los intervalos emparejados a partir de las 100 parejas por presupuesto. Los cinco intervalos de la diferencia de arrepentimiento incluyen cero. [Mediciones S5](../resultados/segunda-entrega/s5_mediciones.csv) · [Resumen S3](../resultados/segunda-entrega/s3_resumen.csv).
+- En `f5eba3a` se documentó la ejecución en vivo. El ensayo con `.venv-f0` produjo un ZIP con el JSON de los tres controles y un log con los tres OK. [Comandos de PowerShell](../README.md#etapa-grupal-ejecución-en-vivo).
+- La publicación queda sujeta a la decisión sobre S3. El [comando del barrido](../scripts/exp_s3_reparto.py) escribe las filas en `parcial.csv`. Falta un comando entregado que reconstruya el resumen y la figura en sus formatos publicados. S7 se ejecuta en CPU y requiere cero celdas de Colab.
+
 ## 2026-12-06 — S5. Medición de tiempo frente al costo teórico
 
 - Se midieron 75 corridas secuenciales en CPU, con tres réplicas por tamaño y semilla 20261205. Los conteos medidos coincidieron con las fórmulas de las cinco series. Halving separó evaluaciones brutas y consultas únicas. Recocido comprobó prefijo y confirmación, y ambos repartos gastaron exactamente su presupuesto. [Réplicas](../resultados/segunda-entrega/s5_mediciones.csv) · [Medianas y residuos](../resultados/segunda-entrega/s5_medianas.csv).

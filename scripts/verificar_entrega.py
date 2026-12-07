@@ -1,4 +1,4 @@
-"""Coteja el esquema, la configuración publicada y la evidencia original."""
+"""Verifica la entrega real archivada y las entregas sintéticas por algoritmo."""
 
 from argparse import ArgumentParser
 import ast
@@ -16,23 +16,70 @@ from evidencia_f5 import GRUPO, ORIGEN, RAIZ, RUN_ID, SEMANA, leer, particiones,
 from oraculo_ada.espacio import RANURAS, Espacio
 
 
-def validar_config(config):
+VARIANTES = (
+    ("eliminacion_sucesiva_temperatura", "eliminacion_sucesiva", "temperatura", "halving_temperatura", None),
+    ("coordenadas_recocido", "coordenadas", "recocido", "recocido", ("base", "coordenadas")),
+    ("reparto_ucb1", "reparto", "ucb1", "ucb1", ("uniforme", "uniforme")),
+    ("backtracking_referencia", "backtracking", "referencia", "backtracking", None),
+)
+
+
+def validar_config(config, temperaturas=(0.0,)):
     """Exige los campos, tipos y valores del espacio de la corrida final."""
     if (not isinstance(config, dict)
             or any(type(config.get(campo)) is not int for campo in RANURAS)
             or type(config.get("temperatura")) not in (int, float)):
         raise ValueError("La configuración requiere cinco índices enteros y una temperatura numérica")
-    Espacio().indice_de_config(config)
+    Espacio(temperaturas=temperaturas).indice_de_config(config)
     return config
 
 
-def validar_entrega(datos):
+def validar_entrega(datos, *, temperaturas=(0.0,), campos_adicionales=()):
     """Devuelve la configuración de una entrega de GP01 para la semana 11."""
-    if (not isinstance(datos, dict) or datos.keys() != {"grupo", "semana", "config"}
+    if (not isinstance(datos, dict) or datos.keys() != {"grupo", "semana", "config", *campos_adicionales}
             or datos["grupo"] != GRUPO or type(datos["semana"]) is not int
             or datos["semana"] != SEMANA):
         raise ValueError(f"entrega.json requiere grupo {GRUPO}, semana entera {SEMANA} y config")
-    return validar_config(datos["config"])
+    return validar_config(datos["config"], temperaturas)
+
+
+def validar_variante(datos, algoritmo, variante, log, comparacion=None):
+    """Comprueba el contrato de una pieza y el de su base emparejada, si existe."""
+    adicionales = ("metadatos", "comparacion") if comparacion else ("metadatos",)
+    temperaturas = (0.0, 0.3, 0.7) if variante == "temperatura" else (0.0,)
+    validar_entrega(datos, temperaturas=temperaturas, campos_adicionales=adicionales)
+    meta = datos["metadatos"]
+    if (not isinstance(meta, dict) or meta.keys() != {
+            "algoritmo", "variante", "oraculo", "ruta_log", "semilla", "consultas_usadas",
+            "precision_estimada", "parametros"}
+            or (meta["algoritmo"], meta["variante"], meta["oraculo"], meta["ruta_log"])
+            != (algoritmo, variante, "sintetico", f"logs/{log}.jsonl")
+            or type(meta["semilla"]) is not int or meta["semilla"] < 0
+            or type(meta["consultas_usadas"]) is not int or meta["consultas_usadas"] <= 0
+            or type(meta["precision_estimada"]) not in (int, float)
+            or not 0 <= meta["precision_estimada"] <= 1
+            or not isinstance(meta["parametros"], dict) or not meta["parametros"]):
+        raise ValueError(f"Metadatos inválidos en {algoritmo} ({variante})")
+    if comparacion:
+        validar_variante(datos["comparacion"], algoritmo, *comparacion)
+        if datos["comparacion"]["metadatos"]["semilla"] != meta["semilla"]:
+            raise ValueError(f"Las dos piezas de {algoritmo} requieren la misma semilla")
+
+
+def comprobar_variantes(salida):
+    """Revisa las cuatro entregas y la existencia de los seis logs indicados."""
+    for archivo, algoritmo, variante, log, comparacion in VARIANTES:
+        ruta = salida / "entregas" / f"entrega_{archivo}.json"
+        try:
+            datos = leer(ruta)
+            validar_variante(datos, algoritmo, variante, log, comparacion)
+            piezas = (datos, datos["comparacion"]) if comparacion else (datos,)
+            for pieza in piezas:
+                traza = salida / pieza["metadatos"]["ruta_log"]
+                if not traza.is_file() or not traza.stat().st_size:
+                    raise ValueError(f"Falta una traza con datos en {traza}")
+        except (ValueError, OSError) as error:
+            raise ValueError(f"{ruta.name}: {error}") from error
 
 
 def config_informe(texto, nombre):
@@ -90,6 +137,8 @@ def comprobar_notebook(config):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("destino", nargs="?", type=Path, default=RAIZ / "resultados" / RUN_ID)
+    parser.add_argument("--variantes", type=Path, default=RAIZ / "resultados" / "segunda-entrega",
+                        help="carpeta que contiene entregas/ y logs/ sintéticos")
     args = parser.parse_args()
     destino = args.destino
     try:
@@ -105,10 +154,12 @@ def main():
         medida = reconstruir_validacion(destino, origen, *particiones(RAIZ))
         if leer(destino / "validacion.json") != medida:
             raise ValueError("validacion.json difiere de las consultas registradas")
+        comprobar_variantes(args.variantes)
     except (ValueError, TypeError, KeyError, OSError, SyntaxError, CalledProcessError,
             ElementTree.ParseError, BadZipFile) as error:
         raise SystemExit(f"Error al verificar la entrega: {error}") from None
     print(f"Entrega verificada. Validación visible: {medida['aciertos']}/{medida['n']}.")
+    print("Cuatro entregas sintéticas verificadas, con sus comparaciones y logs.")
 
 
 if __name__ == "__main__":

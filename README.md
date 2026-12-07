@@ -31,6 +31,21 @@ Cada comando usa la semilla `20261205` salvo que se indique otra mediante `--sem
 
 El control guía cobra el prefijo completo por ronda. El Medidor lleva por separado los triples nuevos de configuración, instancia y semilla. [Controles archivados](resultados/segunda-entrega/controles.json).
 
+## Trazas y entregas por algoritmo
+
+Desde la raíz, regenera las trazas en CPU o elige otra carpeta para cotejar los archivos publicados.
+
+```sh
+python scripts/generar_logs.py --semilla 20261205
+python scripts/generar_logs.py --semilla 20261205 --salida resultados/verificacion-s8
+python scripts/verificar_entrega.py --variantes resultados/verificacion-s8
+```
+
+- [`logs/`](resultados/segunda-entrega/logs/) guarda una fila JSONL por ronda, paso, tirada o nodo visitado. Las trazas funcionan como un cuaderno de ruta que permite seguir qué opciones avanzaron, cuáles se descartaron y cuánto se consultó. Para mantener la carpeta por debajo de 10 MB, halving parte de 32 configuraciones muestreadas por cada una de las tres temperaturas, reparto comparte ocho brazos y backtracking usa cuatro ranuras de cuatro opciones. Las trazas contienen todos los pasos de esas ejecuciones reducidas. Los controles de tamaño completo se reproducen con `scripts/controles.py`.
+- [`entregas/`](resultados/segunda-entrega/entregas/) guarda las cuatro piezas sintéticas con su configuración, precisión observada, consultas únicas, semilla y ruta de la traza. Coordenadas y reparto incluyen su ejecución de comparación. El [`entrega.json` raíz](entrega.json) registra la mejor configuración encontrada con el oráculo real.
+
+Las observaciones de la primera entrega se cotejan con los cambios y archivos de evidencia. [Tabla de correcciones](docs/CORRECCION_FEEDBACK.md).
+
 ## Etapa grupal: ejecución en vivo
 
 En Windows, abre PowerShell en la raíz del repositorio. Si ya tienes `.venv-f0` con las dependencias instaladas, pasa directamente al bloque **Ejecutar y guardar**.

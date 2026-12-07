@@ -1,0 +1,81 @@
+{
+  "grupo": "GP01",
+  "semana": 11,
+  "config": {
+    "rol": 6,
+    "estrategia": 6,
+    "formato": 2,
+    "estilo": 6,
+    "cierre": 6,
+    "temperatura": 0.0
+  },
+  "metadatos": {
+    "algoritmo": "coordenadas",
+    "variante": "recocido",
+    "oraculo": "sintetico",
+    "semilla": 20261205,
+    "consultas_usadas": 3700,
+    "precision_estimada": 0.24,
+    "parametros": {
+      "n0": 50,
+      "I": 120,
+      "tau0": 0.02,
+      "alfa": 0.9,
+      "inicial": {
+        "rol": 0,
+        "estrategia": 1,
+        "formato": 6,
+        "estilo": 6,
+        "cierre": 3,
+        "temperatura": 0.0
+      },
+      "B": 3736,
+      "n": 100,
+      "gamma": 0.15
+    },
+    "ruta_log": "logs/recocido.jsonl"
+  },
+  "comparacion": {
+    "grupo": "GP01",
+    "semana": 11,
+    "config": {
+      "rol": 0,
+      "estrategia": 6,
+      "formato": 0,
+      "estilo": 6,
+      "cierre": 6,
+      "temperatura": 0.0
+    },
+    "metadatos": {
+      "algoritmo": "coordenadas",
+      "variante": "base",
+      "oraculo": "sintetico",
+      "semilla": 20261205,
+      "consultas_usadas": 3700,
+      "precision_estimada": 0.25,
+      "parametros": {
+        "n0": 50,
+        "I": 2,
+        "inicial": {
+          "rol": 0,
+          "estrategia": 1,
+          "formato": 6,
+          "estilo": 6,
+          "cierre": 3,
+          "temperatura": 0.0
+        },
+        "B": 3736,
+        "n": 100,
+        "gamma": 0.15,
+        "orden": [
+          "rol",
+          "estrategia",
+          "formato",
+          "estilo",
+          "cierre"
+        ]
+      },
+      "ruta_log": "logs/coordenadas.jsonl"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "integrante": "Julián Gómez Ortiz",
+  "grupo": "GP01",
+  "revision": "8dabbcd39bcb345948243caea843f89eee00178c",
+  "variante": "coordenadas",
+  "espacio": 32768,
+  "temperatura": 0.0,
+  "fuente": "Qwen3-1.7B · reproducción con bitácora real f3-coordenadas",
+  "semilla": 1,
+  "semilla_mezcla": 20261204,
+  "consultas_originales": 3700,
+  "generaciones_nuevas": 0,
+  "datos": "datos_visibles.json",
+  "particion": "busqueda",
+  "config": {
+    "rol": 5,
+    "estrategia": 0,
+    "formato": 0,
+    "estilo": 1,
+    "cierre": 3,
+    "temperatura": 0.0
+  },
+  "n": 100,
+  "precision": 0.17,
+  "aciertos": 17
+}

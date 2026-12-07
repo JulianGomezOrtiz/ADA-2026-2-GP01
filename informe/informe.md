@@ -217,6 +217,10 @@ La entrega de GP01 para la semana 11 usa rol 5, estrategia 0, formato 0, estilo 
 
 El reinicio aleatorio de coordenadas queda PENDIENTE (run `f3-coordenadas`). Halving real, backtracking real y el pico de VRAM durante la generación siguen PENDIENTE (run `f5-final`). El barrido de tamaños en GPU queda PENDIENTE (run `f6-real-n`) y la evaluación privada del docente, PENDIENTE (run `evaluacion-f5`).
 
+### Correcciones a la primera entrega
+
+La formalización precisa la representación del evaluador y separa el tope de consultas del límite de memoria. La selección y la validación posteriores se pueden cotejar con sus registros de ejecución. La tabla identifica también las observaciones sobre el recorrido histórico cuyo respaldo primario sigue pendiente. [Correcciones y evidencia](../docs/CORRECCION_FEEDBACK.md).
+
 ## 9. Conclusiones
 
 La eliminación sucesiva con temperatura reproduce los totales brutos de la guía. El conteo de consultas únicas describe el consumo que limita el Medidor. El contraejemplo prueba el estancamiento de coordenadas y muestra cómo recocido puede atravesar una barrera. En la comparación emparejada, el intervalo incluye cero y la ventaja de recocido queda sin demostrar. En S3, los intervalos de las 100 parejas por presupuesto incluyen cero. La ventaja de UCB1 en la selección final queda sin demostrar. S5 confirmó los conteos exactos por tamaño. El contraste de tiempos mostró que el trabajo por consulta depende de la política, de las visitas a caché y de los costos de preparar y ordenar candidatos. [Resumen S3](../resultados/segunda-entrega/s3_resumen.csv) · [Controles](../resultados/segunda-entrega/controles.json) · [Comparación S2](../resultados/segunda-entrega/comparacion_s2.json) · [Ajustes S5](../resultados/segunda-entrega/s5_ajustes.csv).

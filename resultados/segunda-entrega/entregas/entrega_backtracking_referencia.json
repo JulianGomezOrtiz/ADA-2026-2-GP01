@@ -1,0 +1,36 @@
+{
+  "grupo": "GP01",
+  "semana": 11,
+  "config": {
+    "temperatura": 0.0,
+    "rol": 0,
+    "estrategia": 2,
+    "formato": 3,
+    "estilo": 3,
+    "cierre": 0
+  },
+  "metadatos": {
+    "algoritmo": "backtracking",
+    "variante": "referencia",
+    "oraculo": "sintetico",
+    "semilla": 20261205,
+    "consultas_usadas": 7080,
+    "precision_estimada": 0.35,
+    "parametros": {
+      "B": 13640,
+      "n": 40,
+      "k": 4,
+      "m": 4,
+      "orden": [
+        "rol",
+        "estrategia",
+        "formato",
+        "estilo"
+      ],
+      "gamma": 0.0,
+      "poda": true,
+      "cierre_fijo": 0
+    },
+    "ruta_log": "logs/backtracking.jsonl"
+  }
+}

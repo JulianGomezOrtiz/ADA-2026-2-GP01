@@ -1,0 +1,27 @@
+{
+  "integrante": "Julián Gómez Ortiz",
+  "grupo": "GP01",
+  "revision": "8dabbcd39bcb345948243caea843f89eee00178c",
+  "variante": "halving-pool",
+  "espacio": 32768,
+  "temperatura": 0.0,
+  "fuente": "Qwen3-1.7B · datos_visibles.json · partición de búsqueda",
+  "semilla": 20261205,
+  "candidatos": 32,
+  "B_seleccion": 3200,
+  "consultas_totales": 180,
+  "individual": false,
+  "datos": "datos_visibles.json",
+  "particion": "busqueda",
+  "config": {
+    "rol": 1,
+    "estrategia": 1,
+    "formato": 5,
+    "estilo": 4,
+    "cierre": 7,
+    "temperatura": 0.0
+  },
+  "n": 100,
+  "precision": 0.05,
+  "aciertos": 5
+}

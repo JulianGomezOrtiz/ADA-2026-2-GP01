@@ -6,7 +6,7 @@ Julián Gómez Ortiz
 
 **Coordenadas.** Reproduje la búsqueda con las respuestas reales archivadas de Qwen3-1.7B. La configuración rol=5, estrategia=0, formato=0, estilo=1, cierre=3, temperatura=0.0 obtuvo **17/100** en la partición de búsqueda.
 
-**Eliminación sucesiva.** PENDIENTE (run halving-pool).
+**Eliminación sucesiva.** La eliminatoria comenzó con 32 candidatos. La ganadora, rol=1, estrategia=1, formato=5, estilo=4, cierre=7, temperatura=0.0, acertó **5/100** con la semilla 20261205.
 
 ## Evidencia individual
 

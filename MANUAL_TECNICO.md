@@ -115,3 +115,17 @@ La eliminación sucesiva varía la temperatura del LLM. Coordenadas se compara c
 - Halving usa el costo bruto en el ajuste y coteja aparte las consultas únicas. Al variar el lote, el costo fijo del catálogo y la dispersión pesan en el resultado ($R^2$ proporcional −0,523 y afín 0,869). Recocido usa el costo exacto con $D$ visitas distintas y muestra curvatura porque incluso las propuestas repetidas requieren trabajo. Uniforme mejora con el intercepto, y UCB1 tiene un costo por turno mayor con el mismo pool fijo. [Lectura en el informe](informe/informe.md#ajustes-de-tiempo-de-las-tres-piezas).
 
 Para la etapa individual, consulta los puntos de edición y las comprobaciones en [Cambios rápidos](docs/CAMBIOS_RAPIDOS.md). Los comandos de ejecución están en el [README](README.md).
+
+### Generador de trazas y entregas por algoritmo
+
+`scripts/generar_logs.py` toma `--semilla` (20261205 por defecto) y `--salida` (`resultados/segunda-entrega` por defecto). Fija con esa semilla el simulador, el orden de las propuestas y las consultas. Cada método parte de su propio Medidor en memoria. Como en un cuaderno de ruta, el JSONL registra decisiones en el orden en que se toman. Se escribe cada archivo completo antes de reemplazar su copia en el destino.
+
+| Log | Cómo leer una fila |
+| --- | --- |
+| `halving_temperatura.jsonl` | `n_r` es el largo del prefijo. `evaluaciones_brutas` cuenta el prefijo completo para cada candidato. Los IDs de `sobrevivientes` son índices de `Espacio` sobre el catálogo completo con tres temperaturas. |
+| `coordenadas.jsonl` | `aciertos_filtro` cuenta el prefijo. `aciertos_lote` incluye a la incumbente y a las opciones confirmadas. Un valor `null` indica que la opción quedó fuera de la comparación sobre el lote completo. |
+| `recocido.jsonl` | `delta` y `mejor_hasta_ahora` se miden en el prefijo. `aceptada` indica si el vecino se convierte en el estado actual. La precisión y las consultas de la entrega incluyen la confirmación final. |
+| `ucb1.jsonl` y `uniforme.jsonl` | Una fila por asignación de una instancia a una configuración. `muestra` contiene su ID. El arranque de UCB1 tiene `indice_ucb: null` porque se inicializa cada brazo antes de calcular índices. `recompensa` vale 1 para un acierto y 0 para un fallo. |
+| `backtracking.jsonl` | `cota_U` es la precisión del prefijo. Un nodo interno se poda cuando `cota_U` es menor o igual que `mejor_actual`. `expandir` con `hoja: true` registra la evaluación terminal. La última fila resume los cortes y los prefijos desde la raíz hasta un óptimo observado en el lote. El campo `cierre` se fija en 0 al exportar el JSON de entrega. |
+
+`entregas/` guarda `grupo`, `semana` y `config`, con `metadatos` que describen el algoritmo, la variante, el oráculo sintético, la semilla, el consumo, la precisión y los parámetros. `ruta_log` es relativa a `--salida`. Cuando se incluye `comparacion`, tiene el mismo esquema para el método base. `scripts/verificar_entrega.py --variantes <salida>` valida estas piezas junto con la evidencia archivada del JSON raíz.

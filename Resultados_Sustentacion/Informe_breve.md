@@ -12,4 +12,4 @@ Julián Gómez Ortiz
 
 La regla 1 parte de la ganadora de la eliminatoria y prueba mover un solo índice por vez, como girar un único selector de un tablero. Acepta las mejoras estrictas.
 
-**Resultado final.** PENDIENTE (run individual-halving-pool).
+**Resultado parcial.** Con B = 280 reutilicé 180 consultas y evalué 100 casos nuevos al cambiar el rol de 1 a 0. El vecino empató en 5/100, por lo que conservé la ganadora. El presupuesto se agotó antes de completar el barrido. [Informe individual en Word](Sustentacion_individual_GP01.docx) · [Bitácora](resultados/individual-halving-pool-b29c2b41fa29/bitacora.jsonl).

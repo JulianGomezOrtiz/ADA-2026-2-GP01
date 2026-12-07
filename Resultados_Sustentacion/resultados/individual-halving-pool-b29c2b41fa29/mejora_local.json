@@ -1,0 +1,32 @@
+{
+  "config": {
+    "rol": 1,
+    "estrategia": 1,
+    "formato": 5,
+    "estilo": 4,
+    "cierre": 7,
+    "temperatura": 0.0
+  },
+  "metricas": {
+    "modo": "guia",
+    "parada": "presupuesto insuficiente para completar la regla 1",
+    "costo_bruto": 160,
+    "costo_incremental": 96,
+    "consultas_nuevas": 100
+  },
+  "decisiones": [
+    {
+      "etapa": "inicio",
+      "config": {
+        "rol": 1,
+        "estrategia": 1,
+        "formato": 5,
+        "estilo": 4,
+        "cierre": 7,
+        "temperatura": 0.0
+      },
+      "aciertos": 5,
+      "n": 100
+    }
+  ]
+}

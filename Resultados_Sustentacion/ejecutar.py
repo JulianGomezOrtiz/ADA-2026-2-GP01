@@ -130,6 +130,9 @@ def ejecutar(repo, destino, variante, tope_individual=None):
         if individual:
             guardar(ruta / "mejora_local.json", dict(config=resultado.config, metricas=resultado.metricas,
                     decisiones=[d for d in resultado.decisiones if "sobreviven" not in d]))
+            if "presupuesto" in resultado.metricas["parada"]:
+                print("Corrida parcial:", resultado.metricas["parada"], "| Evidencia en", ruta)
+                return 3
         if resultado.config is None or resultado.metricas["parada"] not in (
                 "eliminatoria completada", "reparto completado"):
             raise RuntimeError("La búsqueda quedó incompleta. Conserva la carpeta para reanudar.")
@@ -167,4 +170,4 @@ if __name__ == "__main__":
     parser.add_argument("--destino", type=Path, default=CARPETA)
     parser.add_argument("--tope-individual", type=int, help="B autorizado para la selección y la mejora individual.")
     opciones = parser.parse_args()
-    ejecutar(opciones.repo.resolve(), opciones.destino.resolve(), opciones.variante, opciones.tope_individual)
+    sys.exit(ejecutar(opciones.repo.resolve(), opciones.destino.resolve(), opciones.variante, opciones.tope_individual))

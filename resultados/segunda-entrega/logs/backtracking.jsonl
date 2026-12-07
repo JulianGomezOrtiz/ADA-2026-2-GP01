@@ -1,0 +1,178 @@
+{"profundidad": 0, "prefijo": {"temperatura": 0.0}, "cota_U": 1.0, "mejor_actual": null, "decision": "expandir", "hoja": false, "consultas": 40}
+{"profundidad": 1, "prefijo": {"temperatura": 0.0, "rol": 0}, "cota_U": 0.675, "mejor_actual": null, "decision": "expandir", "hoja": false, "consultas": 200}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2}, "cota_U": 0.575, "mejor_actual": null, "decision": "expandir", "hoja": false, "consultas": 360}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 3}, "cota_U": 0.475, "mejor_actual": null, "decision": "expandir", "hoja": false, "consultas": 520}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 3, "estilo": 0}, "cota_U": 0.25, "mejor_actual": 0.25, "decision": "expandir", "hoja": true, "consultas": 560}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 3, "estilo": 1}, "cota_U": 0.25, "mejor_actual": 0.25, "decision": "expandir", "hoja": true, "consultas": 600}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 3, "estilo": 2}, "cota_U": 0.3, "mejor_actual": 0.3, "decision": "expandir", "hoja": true, "consultas": 640}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 3, "estilo": 3}, "cota_U": 0.35, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 680}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 2}, "cota_U": 0.45, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 680}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 2, "estilo": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 720}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 2, "estilo": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 760}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 2, "estilo": 2}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 800}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 2, "estilo": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 840}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 0}, "cota_U": 0.425, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 840}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 0, "estilo": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 880}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 0, "estilo": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 920}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 0, "estilo": 2}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 960}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 0, "estilo": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1000}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 1}, "cota_U": 0.425, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 1000}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 1, "estilo": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1040}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 1, "estilo": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1080}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 1, "estilo": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1120}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 1, "estilo": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1160}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1}, "cota_U": 0.525, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 1160}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 2}, "cota_U": 0.425, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 1320}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 2, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1360}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 2, "estilo": 1}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1400}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 2, "estilo": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1440}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 2, "estilo": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1480}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 3}, "cota_U": 0.425, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 1480}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 3, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1520}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 3, "estilo": 1}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1560}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 3, "estilo": 2}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1600}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 3, "estilo": 3}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1640}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 0}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 1640}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 1, "formato": 1}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 1640}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 0}, "cota_U": 0.5, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 1640}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 0, "formato": 3}, "cota_U": 0.4, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 1800}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 0, "formato": 3, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1840}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 0, "formato": 3, "estilo": 1}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1880}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 0, "formato": 3, "estilo": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1920}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 0, "formato": 3, "estilo": 3}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 1960}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 0, "formato": 2}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 1960}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 0, "formato": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 1960}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 0, "formato": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 1960}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3}, "cota_U": 0.5, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 1960}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 3}, "cota_U": 0.425, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 2120}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 3, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2160}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 3, "estilo": 1}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2200}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 3, "estilo": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2240}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 3, "estilo": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2280}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 2}, "cota_U": 0.4, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 2280}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 2, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2320}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 2, "estilo": 1}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2360}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 2, "estilo": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2400}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 2, "estilo": 3}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2440}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 0}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 2440}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 0, "estrategia": 3, "formato": 1}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 2440}
+{"profundidad": 1, "prefijo": {"temperatura": 0.0, "rol": 3}, "cota_U": 0.625, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 2440}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2}, "cota_U": 0.55, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 2600}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 3}, "cota_U": 0.475, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 2760}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 3, "estilo": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2800}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 3, "estilo": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2840}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 3, "estilo": 2}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2880}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 3, "estilo": 3}, "cota_U": 0.325, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2920}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 0}, "cota_U": 0.425, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 2920}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 0, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 2960}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 0, "estilo": 1}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3000}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 0, "estilo": 2}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3040}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 0, "estilo": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3080}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 1}, "cota_U": 0.425, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 3080}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 1, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3120}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 1, "estilo": 1}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3160}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 1, "estilo": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3200}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 1, "estilo": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3240}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 2}, "cota_U": 0.425, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 3240}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 2, "estilo": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3280}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 2, "estilo": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3320}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 2, "estilo": 2}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3360}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 2, "formato": 2, "estilo": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3400}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 0}, "cota_U": 0.5, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 3400}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 0, "formato": 3}, "cota_U": 0.4, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 3560}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 0, "formato": 3, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3600}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 0, "formato": 3, "estilo": 1}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3640}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 0, "formato": 3, "estilo": 2}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3680}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 0, "formato": 3, "estilo": 3}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3720}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 0, "formato": 2}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 3720}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 0, "formato": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 3720}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 0, "formato": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 3720}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1}, "cota_U": 0.5, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 3720}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 3}, "cota_U": 0.425, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 3880}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 3, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3920}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 3, "estilo": 1}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 3960}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 3, "estilo": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4000}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 3, "estilo": 3}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4040}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 2}, "cota_U": 0.4, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 4040}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 2, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4080}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 2, "estilo": 1}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4120}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 2, "estilo": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4160}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 2, "estilo": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4200}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 0}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 4200}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 1, "formato": 1}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 4200}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 3}, "cota_U": 0.5, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 4200}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 3, "formato": 3}, "cota_U": 0.425, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 4360}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 3, "formato": 3, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4400}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 3, "formato": 3, "estilo": 1}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4440}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 3, "formato": 3, "estilo": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4480}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 3, "formato": 3, "estilo": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4520}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 3, "formato": 2}, "cota_U": 0.35, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 4520}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 3, "formato": 0}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 4520}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 3, "estrategia": 3, "formato": 1}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 4520}
+{"profundidad": 1, "prefijo": {"temperatura": 0.0, "rol": 1}, "cota_U": 0.575, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 4520}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2}, "cota_U": 0.525, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 4680}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 3}, "cota_U": 0.45, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 4840}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 3, "estilo": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4880}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 3, "estilo": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4920}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 3, "estilo": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 4960}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 3, "estilo": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5000}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 0}, "cota_U": 0.375, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 5000}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 0, "estilo": 0}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5040}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 0, "estilo": 1}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5080}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 0, "estilo": 2}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5120}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 0, "estilo": 3}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5160}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 2}, "cota_U": 0.375, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 5160}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 2, "estilo": 0}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5200}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 2, "estilo": 1}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5240}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 2, "estilo": 2}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5280}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 2, "estilo": 3}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5320}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 2, "formato": 1}, "cota_U": 0.35, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 5320}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 0}, "cota_U": 0.5, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 5320}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 0, "formato": 3}, "cota_U": 0.35, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 5480}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 0, "formato": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 5480}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 0, "formato": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 5480}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 0, "formato": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 5480}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 1}, "cota_U": 0.5, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 5480}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 1, "formato": 3}, "cota_U": 0.4, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 5640}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 1, "formato": 3, "estilo": 0}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5680}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 1, "formato": 3, "estilo": 1}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5720}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 1, "formato": 3, "estilo": 2}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5760}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 1, "formato": 3, "estilo": 3}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 5800}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 1, "formato": 2}, "cota_U": 0.3, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 5800}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 1, "formato": 0}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 5800}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 1, "formato": 1}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 5800}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 3}, "cota_U": 0.5, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 5800}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 3, "formato": 3}, "cota_U": 0.4, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 5960}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 3, "formato": 3, "estilo": 0}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 6000}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 3, "formato": 3, "estilo": 1}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 6040}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 3, "formato": 3, "estilo": 2}, "cota_U": 0.225, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 6080}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 3, "formato": 3, "estilo": 3}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 6120}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 3, "formato": 2}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6120}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 3, "formato": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6120}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 1, "estrategia": 3, "formato": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6120}
+{"profundidad": 1, "prefijo": {"temperatura": 0.0, "rol": 2}, "cota_U": 0.575, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 6120}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 2}, "cota_U": 0.5, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 6280}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 2, "formato": 3}, "cota_U": 0.425, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 6440}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 2, "formato": 3, "estilo": 0}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 6480}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 2, "formato": 3, "estilo": 1}, "cota_U": 0.2, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 6520}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 2, "formato": 3, "estilo": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 6560}
+{"profundidad": 4, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 2, "formato": 3, "estilo": 3}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "expandir", "hoja": true, "consultas": 6600}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 2, "formato": 2}, "cota_U": 0.35, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6600}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 2, "formato": 0}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6600}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 2, "formato": 1}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6600}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 1}, "cota_U": 0.475, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 6600}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 1, "formato": 3}, "cota_U": 0.35, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6760}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 1, "formato": 0}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6760}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 1, "formato": 1}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6760}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 1, "formato": 2}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6760}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 3}, "cota_U": 0.475, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 6760}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 3, "formato": 3}, "cota_U": 0.35, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6920}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 3, "formato": 2}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6920}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 3, "formato": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6920}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 3, "formato": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 6920}
+{"profundidad": 2, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 0}, "cota_U": 0.4, "mejor_actual": 0.35, "decision": "expandir", "hoja": false, "consultas": 6920}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 0, "formato": 3}, "cota_U": 0.275, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 7080}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 0, "formato": 0}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 7080}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 0, "formato": 1}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 7080}
+{"profundidad": 3, "prefijo": {"temperatura": 0.0, "rol": 2, "estrategia": 0, "formato": 2}, "cota_U": 0.25, "mejor_actual": 0.35, "decision": "podar", "hoja": false, "consultas": 7080}
+{"tipo": "resumen", "nodos_visitados": 177, "nodos_podados": 41, "camino_optimo": [{"temperatura": 0.0}, {"temperatura": 0.0, "rol": 0}, {"temperatura": 0.0, "rol": 0, "estrategia": 2}, {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 3}, {"temperatura": 0.0, "rol": 0, "estrategia": 2, "formato": 3, "estilo": 3}], "precision_optima_observada": 0.35, "consultas": 7080}

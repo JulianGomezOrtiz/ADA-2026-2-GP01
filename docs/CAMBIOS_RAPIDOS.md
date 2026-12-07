@@ -18,3 +18,37 @@ Cada fila indica el punto de edición y cómo comprobar el efecto. Ejecuta los e
 Si cambias el diseño, guarda la traza del caso nuevo y deduce su expectativa antes de ejecutarlo. Un fallo frente al valor publicado significa que el diseño modificado requiere su propio caso de comprobación. Para reanudar un experimento, conserva diseño, semilla y ruta.
 
 Al terminar, ejecuta `pytest -q`, el control afectado y `python scripts/verificar_entrega.py` para comprobar la solución base. El [resumen del reparto](../resultados/segunda-entrega/s3_resumen.csv) y los [ajustes de tiempo](../resultados/segunda-entrega/s5_ajustes.csv) recogen las mediciones de S3 y S5.
+
+## Etapa grupal: ejecución en vivo
+
+En Windows, abre PowerShell en la raíz del repositorio. Si ya tienes `.venv-f0` con las dependencias instaladas, pasa directamente al bloque **Ejecutar y guardar**.
+
+**Preparar un clon limpio.** Una vez publicada la rama, ejecuta este bloque con Git y Python 3.11 o posterior.
+
+```powershell
+$clon = Join-Path $env:TEMP ("oraculo-gp01-" + [guid]::NewGuid())
+git clone --origin origin --branch segunda-entrega https://github.com/JulianGomezOrtiz/ADA-2026-2-GP01.git $clon
+if ($LASTEXITCODE -ne 0) { throw "Falló el clon de segunda-entrega." }
+Set-Location -LiteralPath $clon
+py -3 -m venv .venv-f0
+if ($LASTEXITCODE -ne 0) { throw "Falló la creación del entorno." }
+& .\.venv-f0\Scripts\python.exe -m pip install -r .\requirements-dev.txt
+if ($LASTEXITCODE -ne 0) { throw "Falló la instalación de las dependencias." }
+```
+
+**Ejecutar y guardar.** El mismo bloque sirve en ambos entornos. Los controles usan el simulador en CPU y la semilla archivada. Como referencia, halving tardó unos 7,5 s con una temperatura y 24,9 s con tres. El contraejemplo PROVISIONAL tardó menos de un segundo. Los tiempos dependen del equipo.
+
+```powershell
+$sesion = Join-Path $env:TEMP ("gp01-en-vivo-" + [guid]::NewGuid())
+$salida = Join-Path $sesion 'resultados\segunda-entrega'
+New-Item -ItemType Directory -Path $salida -Force -ErrorAction Stop | Out-Null
+$log = Join-Path $sesion 'consola.log'
+& .\.venv-f0\Scripts\python.exe -u .\scripts\controles.py --semilla 20261205 --salida $salida 2>&1 | Tee-Object -FilePath $log
+if ($LASTEXITCODE -ne 0) { throw "Falló un control. Revisa $log." }
+$json = Join-Path $salida 'controles.json'
+$zip = Join-Path $sesion 'GP01-controles.zip'
+Compress-Archive -LiteralPath $json,$log -DestinationPath $zip -ErrorAction Stop
+Get-Item -LiteralPath $zip | Select-Object -ExpandProperty FullName
+```
+
+Comprueba que la consola muestra **OK** para 280376, 841428 y 1 / 3. Envía al docente el ZIP de la ruta impresa. Contiene el `resultados/segunda-entrega/controles.json` de esta ejecución y `consola.log`. Cada ejecución usa su propia carpeta temporal.

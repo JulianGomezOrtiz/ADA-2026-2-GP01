@@ -20,7 +20,7 @@ class Brazo:
         return self.aciertos / self.n
 
 
-def buscar(medidor, espacio, instancias, parametros, rng):
+def buscar(medidor, espacio, instancias, parametros, rng, *, registrar=None):
     """Distribuye la muestra en partes iguales o da más turnos a brazos prometedores."""
     sesion = Sesion(medidor, instancias)
     brazos = [Brazo(config) for config in preparar_pool(espacio, parametros, rng)]
@@ -37,11 +37,23 @@ def buscar(medidor, espacio, instancias, parametros, rng):
     m = min(len(lote), B // len(brazos))
     parada = "reparto completado"
 
-    def medir(brazo, cantidad):
+    tirada = 0
+
+    def medir(brazo, cantidad, indice_ucb=None):
+        nonlocal tirada
         muestra = lote[brazo.n:brazo.n + cantidad]
         registro = sesion.evaluar(brazo.config, muestra, desde=brazo.n)
         brazo.n += registro["n"]
         brazo.aciertos += registro["aciertos"]
+        if registrar is not None:
+            if modo == "ucb1":
+                tirada += 1
+                registrar(dict(tirada=tirada, brazo=brazo.config, indice_ucb=indice_ucb,
+                               recompensa=registro["aciertos"], muestra=muestra[0]["id"]))
+            else:
+                for instancia in muestra:
+                    tirada += 1
+                    registrar(dict(tirada=tirada, candidato=brazo.config, muestra=instancia["id"]))
 
     mejor = None
     if m:
@@ -52,8 +64,11 @@ def buscar(medidor, espacio, instancias, parametros, rng):
                 for total in range(len(brazos), min(B, len(brazos) * len(lote))):
                     disponibles = (b for b in brazos if b.n < len(lote))
                     exploracion = 2 * log(total)
-                    brazo = max(disponibles, key=lambda b: b.media + sqrt(exploracion / b.n))
-                    medir(brazo, 1)
+                    def indice(b):
+                        return b.media + sqrt(exploracion / b.n)
+
+                    brazo = max(disponibles, key=indice)
+                    medir(brazo, 1, indice(brazo) if registrar is not None else None)
         except PresupuestoAgotado:
             parada = "presupuesto restante insuficiente"
         if all(b.n for b in brazos):

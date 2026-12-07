@@ -54,6 +54,33 @@ def buscar(medidor, espacio, instancias, parametros, rng):
         if final:
             break
         anterior, muestra = muestra, min(2 * muestra, n)
+    if parametros.get("regla_individual") == 1 and parada == "eliminatoria completada":
+        from oraculo_ada.espacio import RANURAS
+
+        try:
+            mejor = sesion.evaluar(mejor["config"], lote)
+            sesion.decisiones.append(dict(etapa="inicio", config=mejor["config"],
+                                          aciertos=mejor["aciertos"], n=mejor["n"]))
+            while True:
+                vecinos = ((ranura, config) for ranura in RANURAS
+                           for config in espacio.vecinos(mejor["config"], ranura))
+                examinados = 0
+                for ranura, config in vecinos:
+                    propuesta = sesion.evaluar(config, lote)
+                    examinados += 1
+                    if propuesta["aciertos"] > mejor["aciertos"]:
+                        sesion.decisiones.append(dict(
+                            etapa="mejora", ranura=ranura, anterior=mejor["config"],
+                            nueva=config, antes=mejor["aciertos"], despues=propuesta["aciertos"]))
+                        mejor = propuesta
+                        break
+                else:
+                    sesion.decisiones.append(dict(
+                        etapa="barrido sin mejora", vecinos=examinados,
+                        config=mejor["config"], aciertos=mejor["aciertos"]))
+                    break
+        except PresupuestoAgotado:
+            parada = "presupuesto insuficiente para completar la regla 1"
     return sesion.resultado(mejor, modo=modo, parada=parada, costo_bruto=bruto,
                            costo_incremental=incremental,
                            consultas_nuevas=medidor.consultas_usadas - consultas_inicio)

@@ -1,5 +1,11 @@
 # Progreso del Proyecto Oráculo
 
+## 2026-12-06 — S7. Cierre del hallazgo de reproducibilidad de S3
+
+- El [comando de regeneración](../scripts/s3_resumen.py) reconstruye la tabla y la figura desde las 1.000 filas versionadas, con 100 parejas por presupuesto y semilla de bootstrap 20261205. La comparación en una carpeta temporal dio diferencia máxima cero en las 23 columnas, incluidos los IC. El PNG coincidió byte a byte con el publicado. Queda cerrado el hallazgo de la auditoría local. [Consolidado](../resultados/segunda-entrega/s3_reparto.csv) · [Resumen](../resultados/segunda-entrega/s3_resumen.csv) · [Figura](../informe/figuras/s3_reparto.png).
+- Pasaron 101 pruebas en CPU en 34,01 s. Los tres controles dieron OK para 280.376, 841.428 y 1 / 3. El verificador confirmó 14/87 en la validación archivada. Para S7 corresponden cero celdas de Colab.
+- Commits por archivo: `3daff21` (comando), `67f9b47` (prueba), `71624b9` (README), `6cc1ac0` (manual) y `558fdb9` (sustentación).
+
 ## 2026-12-06 — S7. Auditoría local y ensayo grupal
 
 - En `5d088b4` se corrigieron el estado de S3 y S5, las referencias del manual y las marcas del contraejemplo PROVISIONAL y de Hajek (1988), por verificar. El informe, el README y la sustentación recuperaron los pendientes de la solución base. Se cotejaron los 213 párrafos con texto de la conversión del Markdown y las cuatro figuras incrustadas con los PNG del repositorio.
